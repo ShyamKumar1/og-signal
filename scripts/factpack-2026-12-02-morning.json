@@ -1,0 +1,172 @@
+{
+  "edition": "morning",
+  "date": "2026-12-02",
+  "timezone": "Asia/Kolkata",
+  "note": "Published 2026-12-02T01:15:00+05:30 on every story. Five stories from announcements made on 1 December 2026, plus one arXiv preprint submitted on 30 November 2026. Lead is the Amazon Ergo release.",
+  "derived": [
+    "OpenAI GPT-6 Cyber 51 per cent relative gain: (48.5 - 32.1) / 32.1 = 0.5109, so 51.1 per cent"
+  ],
+  "stories": [
+    {
+      "slug": "amazon-ergo-1-1-trillion-open-weights",
+      "channel": "llm",
+      "lead": true,
+      "angle": "Amazon's first in-house open-weights model is a trillion-parameter mixture of experts sold on speed and price per task rather than on top-end scores. The licence is Amazon's own, not an OSI one, and every benchmark is Amazon's.",
+      "facts": [
+        "Amazon announced Amazon Ergo on 1 December 2026, describing it as an agentic reasoning model for software engineering and agentic workflows, released as a fully open-weights model.",
+        "Ergo is a mixture-of-experts transformer with 1.1 trillion parameters in total, of which 55 billion are used for each token.",
+        "The weights are released under the Amazon Ergo Open-Weights License, which is free of charge and permits running, fine-tuning, modifying and redistributing the model and building it into commercial products, subject to an acceptable use policy.",
+        "On Amazon Bedrock, served on AWS Trainium3, Ergo runs at more than 400 output tokens per second, which Amazon says is more than twice as fast as comparable models.",
+        "Bedrock pricing is 1 US dollar per million input tokens and 3 US dollars per million output tokens.",
+        "A Turbo mode pairs Trainium3 with Trainium3SR, an SRAM-based chip for the token generation phase, and reaches 2,200 output tokens per second, nearly five times the standard speed; it is in limited preview with pricing to be announced later.",
+        "Amazon says Ergo ranks first among US open-weights models on all seven coding benchmarks it reports, and first or second among all the open-weights models it compares against.",
+        "On a benchmark called AI SWE, Amazon says Ergo averages 14.3 minutes and 1.41 US dollars per task, which it calls 50 per cent faster than Kimi K3.1 Pro at about 10 per cent lower cost.",
+        "Amazon tested Ergo on held-out tasks drawn from its own businesses, from retail to chip design, with the task data kept out of training; it says Ergo outperforms every open-weights model tested there, as well as the previous-generation proprietary models GPT-5.5 and Opus 4.8.",
+        "Amazon estimates Ergo's base model is 19.6 times as compute-efficient as Kimi K2 Base on code and 5.9 times as efficient on documents, where efficiency is the ratio of compute needed to reach a fixed loss in nats per byte on two held-out datasets that are not public.",
+        "Amazon says the base model has lower loss on code than every model it scored from other labs, including the post-trained Kimi K3.1 Pro and Kimi K3, at 0.1559 against 0.1564 nats per byte, and is 0.0002 behind Kimi K3 on documents.",
+        "Amazon built the pretraining infrastructure from scratch in 11 months, with a fault-tolerant and bitwise deterministic system that reached 96 per cent goodput through pretraining, and the run had no loss spikes from start to finish.",
+        "Ergo was evaluated before release on harmful content, agentic behaviour and privacy, and third-party firms tested it under Amazon's Frontier Model Safety Framework, including offensive cyber operations, chemical, biological, radiological and nuclear capability, loss of control and harmful manipulation.",
+        "On Bedrock, Ergo runs with zero data retention, on infrastructure built on the AWS Nitro System with zero operator access, and Amazon says prompts and outputs are not stored or used to train models.",
+        "Ergo was available in Kiro on the day of the announcement."
+      ],
+      "sources": [
+        {
+          "title": "Introducing Amazon Ergo",
+          "url": "https://www.aboutamazon.com/news/aws/amazon-ergo",
+          "publisher": "Amazon",
+          "published": "2026-12-01"
+        },
+        {
+          "title": "Amazon-FMR/Ergo model repository and licence",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "publisher": "Hugging Face",
+          "published": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "nvidia-nemotron-4-super-early-2027",
+      "channel": "technology",
+      "lead": false,
+      "angle": "NVIDIA used GTC to name a flagship that will not ship until early 2027 and to publish no scores behind its headline throughput figure, while the models that are actually available this month are small industry-specific ones.",
+      "facts": [
+        "NVIDIA announced the Nemotron 4 family of open models at GTC Washington, D.C., on 1 December 2026.",
+        "Nemotron 4 is described as a family of open, frontier multimodal models built for long-running coding and knowledge-work agents.",
+        "Nemotron 4 Super will be the first to debut, expected in early 2027, followed by Ultra and Lightning models.",
+        "NVIDIA says Nemotron 4 Super achieves up to 5 times higher throughput across coding, math and multilingual benchmarks; the announcement does not name the models it was compared against and publishes no scores behind the figure, and the model is not yet available to test.",
+        "NVIDIA says the family has a new architecture that keeps agents running fast as context grows and serves more users per GPU.",
+        "Nemotron 3.5 Decision is a compact 8-billion-parameter open decision model, planned for release in mid-December, designed to choose from a defined set of options such as which tool or model to call, how to classify a ticket, or whether to escalate to a larger model or a person.",
+        "Model Risk Bench was introduced with contributions from NVIDIA, Alice, Cisco, Gray Swan, Hugging Face, Microsoft, MITRE, Reflection and Scale AI among others, covering cybersecurity, data protection, content, human-AI interaction and bias.",
+        "Artificial Analysis is aligning its Safety Index to NVIDIA's Enterprise Model Risk Management Taxonomy.",
+        "CodonFM 5B is an open BioNeMo model developed with the Arc Institute, a 5-times scale-up from a previous 1-billion-parameter release, and is available now.",
+        "GR00T 2 is an open world action model built on NVIDIA Cosmos that learns from human video and handheld demonstrations; NVIDIA says a reasoning agent driving it assembled each of three different toys in at least 97 per cent of trials, against 71 to 84 per cent without the reasoning agent.",
+        "Alpamayo 2 Edge is a 2-billion-parameter robotics model, available now on Hugging Face, extended by a mixture-of-experts training recipe with a learned router for off-road driving and parking.",
+        "NVIDIA says partners including CrowdStrike, Microsoft, Rockwell Automation and Salesforce reported accuracy gains of up to 60 per cent and up to 3 times faster inference after post-training Nemotron models with their own data.",
+        "The Nemotron Coalition includes Baseten, H Company, Mistral, NAVER, Nous Research and Perplexity, with Reversing Labs and Veracode joining for cybersecurity data, and Applied Compute, Cartesia, Cognition, Databricks, Inferact and RadixArk joining for software and data.",
+        "Kari Briski, vice president of open models and software at NVIDIA, said: \"Open models are essential to American leadership. They give developers the freedom to build with their own data and tailor technology to their needs.\"",
+        "NVIDIA's release states that many products described remain in various stages and will be offered on a when-and-if-available basis."
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA Open Models Advance Frontier for Enterprises and Industries",
+          "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Open-Models-Advance-Frontier-for-Enterprises-and-Industries",
+          "publisher": "NVIDIA",
+          "published": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "deepmind-cellgemma-open-biology-model",
+      "channel": "ai",
+      "lead": false,
+      "angle": "A one-sixth-size successor to DeepMind's 27-billion-parameter cell model, small enough for one workstation GPU, whose predictions were taken into a lab and used to make resistant tumour cells killable by CAR T therapy.",
+      "facts": [
+        "Google DeepMind introduced CellGemma on 1 December 2026, an open foundation model that predicts how human cells respond to candidate treatments.",
+        "CellGemma is built on the Gemma 4 E4B architecture and is released under the Apache 2.0 licence, with weights on Hugging Face, plus a Colab notebook, a demo Space and an entry in Google AI Studio.",
+        "DeepMind says the model's small footprint lets researchers run large-scale virtual screens on a single modern workstation GPU rather than on cloud clusters.",
+        "CellGemma was trained on more than 564 million cell states and predicts responses across four kinds of intervention: small-molecule drugs, cytokines, CRISPR genetic perturbations and real-world treatments from patient tumour datasets.",
+        "The model uses nearly 20,000 dedicated tokens so that each human gene is treated as a single unit rather than split into fragments.",
+        "CellGemma is one-sixth the size of DeepMind's 27-billion-parameter model from the previous year.",
+        "DeepMind says CellGemma captures nearly 50 per cent more true biological signal than a simple statistical average, and was the only model in its study to beat the population average across all 32 benchmark evaluations it ran on predicting changes in gene activity.",
+        "The model predicts deviation from the expected average response, listing only the genes that shift up or down rather than reconstructing thousands of unchanged background genes.",
+        "In an oncology test with academic partners, DeepMind ran more than a million virtual simulations across a genome-wide screen of nearly 20,000 human genes and a chemical screen of 15,000 drugs, looking for ways to raise expression of an antigen called GPNMB that CAR T cells can target.",
+        "Researchers then tested prioritised drugs in thyroid cancer cell lines with low or undetectable GPNMB; several raised GPNMB protein expression, and pretreating the cells with those drugs before adding human GPNMB CAR T cells eliminated the tumour cells, while CAR T cells alone could not.",
+        "DeepMind describes that result as a laboratory proof-of-concept in cell lines, published alongside a report titled \"Predicting Transcriptional Responses to Diverse Perturbations with CellGemma\".",
+        "DeepMind is inviting research teams to apply for collaboration on further uses."
+      ],
+      "sources": [
+        {
+          "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma",
+          "publisher": "Google DeepMind",
+          "published": "2026-12-01"
+        },
+        {
+          "title": "google/cellgemma-e4b model weights",
+          "url": "https://huggingface.co/google/cellgemma-e4b",
+          "publisher": "Hugging Face",
+          "published": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "millie-2-177b-model-on-a-phone",
+      "channel": "ml",
+      "lead": false,
+      "research": true,
+      "paper": {
+        "title": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
+        "venue": "arXiv preprint, cs.CL",
+        "id": "arXiv:2611.41874",
+        "url": "https://arxiv.org/abs/2611.41874"
+      },
+      "angle": "A single-author preprint argues that a 177-billion-parameter model can answer questions over a million-token document on a 12GB phone by streaming the parts it needs, at the cost of throughput rather than quality. It reports no absolute scores and no comparison with other on-device systems.",
+      "facts": [
+        "The preprint Millie 2 was submitted to arXiv on 30 November 2026 by Ben Krause, in cs.CL with a cross-listing in cs.LG.",
+        "Millie 2 runs a 177-billion-parameter language model with a million-token context on a phone with 12 GB of RAM.",
+        "At a million tokens, the model's compressed weights and attention data together occupy 69.5 GB, far more than the phone's memory.",
+        "On an iPhone 18 Pro the system generates 14.1 tokens per second at short context and 9.9 tokens per second when answering a question about a million-token document.",
+        "The model streams weights by predicting which experts a layer will use and favouring experts whose weights are already in RAM.",
+        "The paper proposes Residency-Biased Attention for streaming attention data: an earlier layer's state scores a compact index of the full history and gives a bonus to blocks whose keys and values are already resident, while missing blocks are fetched during earlier layers' compute.",
+        "To recover quality, the compressed weights are held fixed and their shared scales are trained under the same expert-selection constraints used on the phone.",
+        "The authors report the resulting model scores close to its parent across reasoning, coding, instruction-following and agentic benchmarks.",
+        "The paper also evaluates browser and Android agents with inference running on the phones.",
+        "The abstract reports no absolute benchmark scores, no comparison with other on-device runtimes, and no measurements of energy, thermal behaviour or battery life."
+      ],
+      "sources": [
+        {
+          "title": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
+          "url": "https://arxiv.org/abs/2611.41874",
+          "publisher": "arXiv",
+          "published": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "slug": "openai-daybreak-gpt-6-cyber-bedrock",
+      "channel": "ai",
+      "lead": false,
+      "angle": "OpenAI's cyber defence programme reaches Bedrock as three models with gated access, including an offensive-capability variant whose headline number is a 51 per cent relative gain over the previous cyber model.",
+      "facts": [
+        "AWS announced on 1 December 2026 that Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol and GPT-6 Luna from OpenAI are available on Amazon Bedrock to eligible customers.",
+        "All three are part of Daybreak, OpenAI's cyber defence initiative giving defenders governed access to frontier models for cybersecurity work.",
+        "Daybreak Blue provides GPT-6 Sol and GPT-6 Luna with safeguards for authorised defensive security work, covering vulnerability discovery, secure code review, malware analysis and patch validation.",
+        "Daybreak Red: GPT-6 Cyber is a specialised variant of GPT-6 Astra built for advanced security tasks, including vulnerability research, exploit reproduction, exploit chain analysis and mitigation development.",
+        "GPT-6 Cyber scores 48.5 per cent on ExploitGym, which measures whether a model can exploit a specified vulnerability, against 32.1 per cent for GPT-5.6 Cyber; AWS describes that as a 51 per cent relative improvement.",
+        "AWS describes the models as having fewer unnecessary refusals, matched by stronger identity verification, monitoring and access controls.",
+        "The models run on Bedrock's inference engine with zero-operator access enforced at the chip during inference.",
+        "GPT-6 Cyber supports Private Safety Processing in preview, in which inputs and outputs retained for automated safety review stay in the customer's own Amazon S3 bucket encrypted with their own AWS KMS key, and AWS and OpenAI personnel do not read them.",
+        "Access requires enrolment in Daybreak access through an OpenAI application form, and then a request through the customer's AWS account team.",
+        "The models are available in supported AWS Regions only."
+      ],
+      "sources": [
+        {
+          "title": "Daybreak Red: GPT-6 Cyber and Daybreak Blue: GPT-6 Sol & GPT-6 Luna from OpenAI are now available on Amazon Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock",
+          "publisher": "Amazon Web Services",
+          "published": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}
