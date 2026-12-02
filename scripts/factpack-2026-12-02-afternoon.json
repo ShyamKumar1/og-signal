@@ -1,0 +1,196 @@
+{
+  "edition": "afternoon",
+  "date": "2026-12-02",
+  "timezone": "Asia/Kolkata",
+  "note": "Published 2026-12-02T14:40:00+05:30 on every story. Five stories from announcements made on 1 and 2 December 2026, plus one preprint submitted on 1 December 2026. Lead is NVIDIA's Kyber Galaxy orbital rack.",
+  "derived": [
+    "Up to $25,000,000 divided by $50,000 per eligible customer = at most 500 customers can receive the full OpenAI-funded AWS credit: 25000000 / 50000 = 500.",
+    "AWS lists 7 regions for Greenlight in preview: US East (N. Virginia), US East (Ohio), US West (Oregon), Europe (Frankfurt), Europe (Ireland), Europe (Stockholm) and Asia Pacific (Sydney). Counting them gives 7.",
+    "Kyber Galaxy: 72 Rubin GPUs plus 36 Vera CPUs = 108 chips connected as one system per unit: 72 + 36 = 108."
+  ],
+  "stories": [
+    {
+      "slug": "nvidia-kyber-galaxy-orbital-rack",
+      "channel": "technology",
+      "lead": true,
+      "research": false,
+      "angle": "NVIDIA put a Vera Rubin NVL72 rack into orbit-ready form with SpaceX and named 2027 as the launch year",
+      "facts": [
+        "NVIDIA announced NVIDIA Space Computing on 1 December 2026 at GTC Washington, D.C., a full-stack accelerated computing platform featuring NVIDIA Kyber Galaxy AI infrastructure for orbital data centres.",
+        "Kyber Galaxy connects 72 NVIDIA Rubin GPUs and 36 NVIDIA Vera CPUs as one accelerated system using NVIDIA NVLink interconnect technology.",
+        "According to NVIDIA, Kyber Galaxy delivers the same compute density as its terrestrial counterpart in one-third the size, in a compact, cableless design.",
+        "NVIDIA says the design combines radiation tolerance, single-event upset recovery and low-outgas materials.",
+        "NVIDIA says orbital data centres powered by Kyber Galaxy are to be integrated with SpaceX satellites that are 100 percent solar powered and deployed to low Earth orbit, with liquid-cooling loops and deployable radiators releasing heat into the vacuum of space.",
+        "Kyber Galaxy was codesigned with SpaceX and is described by NVIDIA as a reference architecture for space-qualified systems, enabling partners to build orbital computing infrastructure.",
+        "NVIDIA says Kyber Galaxy is intended to add agentic inference capacity beyond the power and cooling limits of Earth-based infrastructure, and to bring accelerated compute closer to where satellite sensor data is collected for faster geospatial AI.",
+        "Ian Buck, NVIDIA vice president of hyperscale and high-performance computing, said in the announcement: 'Designed in partnership with SpaceX, Kyber Galaxy will bring Vera Rubin accelerated computing into orbit.'",
+        "Elon Musk, founder and chief executive of SpaceX, said in the same announcement: 'The most economically compelling place to put compute will be space.'",
+        "Musk also said that unlocking full rocket reuse with Starship will make it possible to deliver SpaceX's Starmind satellites with super-compute to orbit at a scale that was once unimaginable.",
+        "NVIDIA says developers can use the same CUDA models, libraries and tools to deploy workloads across Earth and orbit.",
+        "NVIDIA announced the launch for 2027, to be installed on SpaceX Starmind satellites.",
+        "At the same GTC session NVIDIA also announced NVIDIA GeoNeMo, an open toolkit for geospatial foundation models and agents, with accelerated libraries including cuGeo and cuRF for geospatial and radar processing.",
+        "NVIDIA announced Foxconn will be the first to manufacture NVIDIA DSX POD containers at its Houston, Texas, campus.",
+        "NVIDIA said it would send its Vera Rubin supercomputer into orbit next year, with the system launching in 2027."
+      ],
+      "sources": [
+        {
+          "title": "NVIDIA Launches Vera Rubin NVL72 Space Computing Platform in Partnership With SpaceX",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex",
+          "publisher": "NVIDIA",
+          "published": "2026-12-01"
+        },
+        {
+          "title": "NVIDIA's Ian Buck: America's SI Infrastructure Is Being Built at Home, and Headed to Orbit",
+          "url": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/",
+          "publisher": "NVIDIA Blog",
+          "published": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "openai-aws-cyber-credits-bedrock",
+      "channel": "ai",
+      "lead": false,
+      "research": false,
+      "angle": "OpenAI put its cyber models on Bedrock with $25 million of credits and the first jointly staffed forward-deployed engineering programme",
+      "facts": [
+        "OpenAI published 'OpenAI and AWS expand partnership at re:Invent' on 1 December 2026.",
+        "Under the expansion, eligible AWS customers can access GPT-6 Cyber through Daybreak Red, and GPT-6 Sol and GPT-6 Luna through Daybreak Blue, on Amazon Bedrock.",
+        "OpenAI said GPT-6.2 Cyber is coming soon to Bedrock, with stronger performance on cyber tasks and more efficient token use. The post gave no benchmark scores or price for GPT-6.2 Cyber.",
+        "OpenAI is offering up to $25 million in OpenAI-funded AWS credits to eligible AWS customers in essential services industries.",
+        "Each eligible customer can receive $50,000 in credits toward qualifying Daybreak models on Amazon Bedrock, and the credits expire 31 March 2027.",
+        "OpenAI said its models have grown faster than any other provider in less than six months running on Bedrock.",
+        "OpenAI will connect AWS Continuum for code vulnerabilities with Daybreak, so findings and their evidence can be brought into Codex.",
+        "AWS Continuum uses evidence from the customer's AWS environment, including network paths and access permissions, to validate which vulnerabilities are exploitable before prioritising them.",
+        "When Continuum proposes a patch, a developer can adapt it to the affected code and test whether it closes the vulnerability while preserving existing behaviour.",
+        "JPMorgan Chase is putting OpenAI cyber models to work on Amazon Bedrock for red teaming and penetration testing, and its security team decides what changes to make.",
+        "OpenAI and AWS introduced a joint engineering programme, with forward-deployed engineers from AWS, OpenAI and OpenAI Deployment Company working inside the customer's own AWS environment.",
+        "OpenAI said AWS and OpenAI are the first cloud provider and AI lab to jointly staff and deliver forward deployed engineering inside the customer's own environment.",
+        "Amazon Bedrock Managed Agents for OpenAI is available in public preview, and AWS engineering teams are using Codex to build internal tools."
+      ],
+      "sources": [
+        {
+          "title": "OpenAI and AWS expand partnership at re:Invent",
+          "url": "https://openai.com/index/openai-aws-reinvent-2026/",
+          "publisher": "OpenAI",
+          "published": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "aws-greenlight-agent-rules-outside-the-harness",
+      "channel": "ai",
+      "lead": false,
+      "research": false,
+      "angle": "AWS's answer to untrustworthy agents is to take the rules away from the model and check every action with automated reasoning",
+      "facts": [
+        "AWS announced AWS Greenlight in preview on 1 December 2026, described as a first-of-its-kind automated reasoning service that keeps an agent within bounds and on task.",
+        "Organisations define the rules their agents must follow in natural language, and Greenlight converts them into deterministic rules.",
+        "Greenlight deploys rules to an enforcement engine outside the agent's harness, where the agent cannot see or change them, and checks every action against the rules, blocking any action that breaks one.",
+        "Greenlight deploys policies to Strands Box, an open source agent sandbox, and to Amazon Bedrock AgentCore Gateway.",
+        "Greenlight starts each agent from a deny-by-default setup with no access to tools or network destinations that have not been approved.",
+        "Greenlight drafts rules from a customer's procedures, security standards, AWS Context graphs and past tool calls, and infers rules that were never written down from the agent's traces.",
+        "Greenlight uses automated reasoning to find gaps and conflicts in the rules, including combinations of access that could lead to unintended action.",
+        "As an agent takes on new tools and data, Greenlight proposes updated rules from its latest traces for teams to compare and approve.",
+        "Greenlight is available in preview as a power for Kiro and as a plugin for Claude Code and Codex.",
+        "AWS says it has used automated reasoning for more than a decade to prove that AWS Identity and Access Management, Amazon VPC and other critical systems work as intended.",
+        "Greenlight is available in preview in the following AWS Regions: US East (N. Virginia), US East (Ohio), US West (Oregon), Europe (Frankfurt), Europe (Ireland), Europe (Stockholm) and Asia Pacific (Sydney).",
+        "Developers can start by prompting 'govern my agent' for Greenlight to begin suggesting rules.",
+        "Delta Air Lines plans to use Greenlight to keep its agents within airline policies, and mortgage software firm LoanLogics plans to check loan actions against lending rules."
+      ],
+      "sources": [
+        {
+          "title": "AWS Greenlight lets organizations trust AI agents with their most complex work",
+          "url": "https://aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents",
+          "publisher": "Amazon",
+          "published": "2026-12-01"
+        },
+        {
+          "title": "AWS Greenlight (Preview)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview",
+          "publisher": "AWS",
+          "published": "2026-12-01"
+        },
+        {
+          "title": "AWS Greenlight uses maths to stop AI agents breaking company rules",
+          "url": "https://thenextweb.com/news/aws-greenlight-automated-reasoning-ai-agents",
+          "publisher": "The Next Web",
+          "published": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "apple-amended-complaint-481-trade-secrets-openai",
+      "channel": "technology",
+      "lead": false,
+      "research": false,
+      "angle": "Apple's amended filing turns a hiring dispute into a specific list of 481 alleged trade secrets, with a cloned laptop at the centre",
+      "facts": [
+        "Apple filed a First Amended Complaint in Apple Inc. v. Liu, Tan, OpenAI Foundation, OpenAI Group PBC and io Products, LLC, Case No. 5:26-cv-07078-EJD, in the United States District Court for the Northern District of California, San Jose Division, on 1 December 2026.",
+        "The amended complaint identifies at least 481 trade secrets that Apple alleges the defendants misappropriated, up from 104 in Apple's preliminary identification supplied on 3 August 2026.",
+        "The complaint brings claims for trade secret misappropriation and breach of contract and demands a jury trial.",
+        "Apple alleges that Tang Yew Tan, OpenAI's Chief Hardware Officer and a 24-year Apple veteran who was formerly Vice President of Product Design for iPhone and Apple Watch, used Apple's Migration Assistant to make a clone of his Apple-issued work MacBook before his last day in the office on 2 February 2024.",
+        "Apple alleges the clone included tens of thousands of confidential Apple files and his entire work email account, and that he transferred the material to a personal MacBook Air.",
+        "Apple alleges the retained files included presentations showing concept mock-ups of future Apple products, Apple's component and material costs across product generations, pricing and strategic direction presentations, and compilations of Apple employee salaries and ratings.",
+        "Apple alleges that Chang Liu, an OpenAI member of technical staff who departed Apple on 22 January 2026, used a retained Apple-issued work iMac to exploit a network authentication bug and download dozens of confidential Apple files describing power management and unannounced products, and ran simulations with an Apple circuit file.",
+        "Apple alleges that more than five hundred former Apple employees now work at OpenAI.",
+        "Apple alleges OpenAI acquired the hardware startup io for $6.5 billion, and that Tan co-founded io.",
+        "Apple is seeking injunctions, return of its property, compensatory and exemplary damages and attorneys' fees.",
+        "The defendants filed an answer and counterclaims on 27 November 2026 denying the allegations; OpenAI's counterclaims allege that Apple used contractual restrictions and pressure on shared suppliers to impede it, and that a former OpenAI employee took confidential hardware information back to Apple.",
+        "Apple states in the filing that it has had limited discovery and does not have complete visibility into what has been happening at OpenAI and io.",
+        "The allegations in the amended complaint are Apple's claims. No court has made findings on them."
+      ],
+      "sources": [
+        {
+          "title": "Apple Inc. v. Liu et al., First Amended Complaint (Doc. 220, Case No. 5:26-cv-07078-EJD)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.474095/gov.uscourts.cand.474095.220.0.pdf",
+          "publisher": "US District Court, Northern District of California",
+          "published": "2026-12-01"
+        },
+        {
+          "title": "Apple filed an amended complaint in its trade secrets lawsuit against OpenAI",
+          "url": "https://www.theverge.com/tech/1048513/apple-filed-an-amended-complaint-in-its-trade-secrets-lawsuit-against-openai",
+          "publisher": "The Verge",
+          "published": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "slug": "grace-off-policy-rl-bias-floor",
+      "channel": "ml",
+      "lead": false,
+      "research": true,
+      "paper": {
+        "title": "Refresh or Reweight? Two Kinds of Training-Inference Mismatch in LLM Reinforcement Learning",
+        "venue": "arXiv",
+        "id": "2612.02058",
+        "url": "https://arxiv.org/abs/2612.02058"
+      },
+      "angle": "A preprint splits the mismatch between trainer and inference engine into two measurable parts and claims one correction beats every baseline across nine settings",
+      "facts": [
+        "The preprint 'Refresh or Reweight? Two Kinds of Training-Inference Mismatch in LLM Reinforcement Learning' was submitted to arXiv on 1 December 2026 as arXiv:2612.02058 in cs.LG, with cross-listing in cs.AI and cs.CL.",
+        "The authors are Runguo Li of the University of Illinois Urbana-Champaign, Dezhen Lu of the University of Tübingen and Lingxiang Gao of Swan College, Central South University of Forestry and Technology.",
+        "The paper states that reinforcement learning for language models draws rollouts from an inference engine that runs older weights at lower precision than the trainer, so every update is off-policy.",
+        "The authors argue existing corrections each repair one failure and expose another: truncated importance sampling slows learning under quantized rollouts, score centering over-sharpens the policy late in training, and trust regions on the lag need a second forward pass.",
+        "The paper separates the mismatch into two kinds: a lag, which a weight refresh removes, and an engine discrepancy, which survives every refresh.",
+        "The authors prove that every estimator with bounded importance weights has a bias floor set by the leak, the trainer's probability mass above the weight cap.",
+        "They show that the leak at a refresh and its growth afterwards separate the two kinds online, using the top-K log-probabilities the engine already returns.",
+        "The resulting method, GRACE, centers every update, refreshes the sampler when the lag part of the leak exceeds a budget, and switches on truncation when the engine discrepancy grows.",
+        "Across nine settings spanning stale, quantized and asynchronous FP8 and NVFP4 rollouts with Qwen3 models up to 8B parameters, the authors report GRACE is the only correction that attains the highest accuracy in every one.",
+        "The authors report GRACE matches on-policy training with 7 to 9 times fewer refreshes under a stale sampler.",
+        "The authors report GRACE improves on centered truncated importance sampling by up to 4.4 points under NVFP4 rollouts.",
+        "The authors report GRACE matches the lag-ratio trust region at 11 percent lower cost per step.",
+        "The paper is 17 pages with 7 figures and 13 tables, and the authors state that code will be released.",
+        "The results cover models up to 8B parameters only, and the comparisons are the authors' own; no independent reproduction is reported in the preprint."
+      ],
+      "sources": [
+        {
+          "title": "Refresh or Reweight? Two Kinds of Training-Inference Mismatch in LLM Reinforcement Learning",
+          "url": "https://arxiv.org/abs/2612.02058",
+          "publisher": "arXiv",
+          "published": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}
