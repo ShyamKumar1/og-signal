@@ -1,0 +1,201 @@
+{
+  "edition": "afternoon",
+  "date": "2026-12-04",
+  "timezone": "Asia/Kolkata",
+  "note": "Published 2026-12-04T14:15:00+05:30 on every story. Five stories: Qwen4-35B-A3B open weights (4 December), MiniMax M4 (3 December), MedGemma 2 (3 December), Baseten's $3B Series G (3 December) and one preprint submitted on 2 December. Lead is Qwen4-35B-A3B, the first open-weight Qwen4 model.",
+  "derived": [
+    "Qwen4-35B-A3B has 40 layers in ten blocks of four, one Qwen Sparse Attention layer per block, so 10 of 40 layers keep a KV cache: 40 / 4 = 10.",
+    "vLLM reports 80 GiB for a 1M-token BF16 KV cache against 8 GiB in NVFP4, so the cache is 10 times smaller: 80 / 8 = 10.",
+    "Baseten's $30B valuation against the $13B valuation of its June round is about 2.3 times: 30 / 13 = 2.31.",
+    "MiniMax M4 activates 66B of its 2.74T parameters per token, which is about 2.4 per cent: 66,000 / 2,740,000 = 0.0241."
+  ],
+  "stories": [
+    {
+      "slug": "qwen4-35b-a3b-open-weights-local",
+      "channel": "llm",
+      "lead": true,
+      "research": false,
+      "angle": "Alibaba put a 1M-token multimodal Qwen4 model on Hugging Face under Apache 2.0, with serving support ready the same day",
+      "facts": [
+        "The Alibaba Qwen Team published Qwen4-35B-A3B on Hugging Face on 4 December 2026 under the Apache-2.0 licence, the first open-weight model of the Qwen4 series.",
+        "Qwen4-35B-A3B is a natively multimodal mixture-of-experts model with about 35B main parameters, about 3.8B active parameters per token and about 20.5B per-layer n-gram embedding parameters, for roughly 56B in total, according to the Hugging Face release post.",
+        "It accepts text, image and video inputs and produces text, with a native context window of 1,048,576 tokens.",
+        "The text decoder is 40 layers arranged as ten repeats of a four-layer block: three Gated DeltaNet layers, which update a fixed-size memory state, followed by one Qwen Sparse Attention layer.",
+        "The Qwen Sparse Attention indexer groups tokens in blocks of four and averages their keys, and each query selects up to 512 blocks, giving up to 2,048 selected tokens plus any tokens in the last unfinished block.",
+        "Each token carries four residual streams of its 2,048-dimensional embedding, and learned gates mix the streams before each attention or expert block and scale the shared output back into each stream.",
+        "The model has 256 routed experts, of which eight are selected per token alongside one shared expert.",
+        "Checkpoints are published in BF16, FP8, OMLX and GGUF formats, and the model exposes reasoning effort levels named xhigh, high, low and off.",
+        "Hugging Face said it worked with the Qwen team on day-0 support in transformers, llama.cpp, the Llama App, vLLM, SGLang, TRL, MLX, Inference Providers and Inference Endpoints.",
+        "The Qwen team published its benchmarks in the model card, and Hugging Face reports the model as comparable to the larger Qwen3.8-Flash-Next, or better on some tasks, which are vendor claims rather than independent results.",
+        "vLLM published day-0 support on 4 December 2026 for NVIDIA Blackwell and Hopper, AMD MI350X and MI355X, and Alibaba T-Head Zhenwu PPUs.",
+        "vLLM reports 514 output tokens per second for a single request on one B300 GPU using the FP8 checkpoint on SPEED-Bench prompts at temperature 1.0, top-p 0.95 and top-k 20, with 2.25 of three drafted tokens accepted per step on average.",
+        "vLLM keeps the 20.5B n-gram embedding table in pinned host memory rather than GPU memory, so the model and a 1M-token context fit on one GPU.",
+        "Only the ten Qwen Sparse Attention layers keep a KV cache, in NVFP4, and vLLM reports 8 GiB of cache for a 1M-token context, against 80 GiB if all 40 layers used BF16 full attention.",
+        "The FP8 checkpoint is a 39.7 GB model plus a 20.5 GB n-gram table, and the BF16 checkpoint is 72.7 GB plus 41 GB, according to vLLM.",
+        "Qwen4-Max, released in November, stayed closed, and Qwen4-35B-A3B is the first Qwen4 model whose weights are downloadable."
+      ],
+      "sources": [
+        {
+          "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+          "url": "https://huggingface.co/blog/qwen4",
+          "publisher": "Hugging Face",
+          "published": "2026-12-04"
+        },
+        {
+          "title": "Qwen/Qwen4-35B-A3B model card",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "publisher": "Alibaba Qwen Team on Hugging Face",
+          "published": "2026-12-04"
+        },
+        {
+          "title": "Qwen4-35B-A3B on vLLM: Day-0 Support",
+          "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+          "publisher": "vLLM Team and Inferact",
+          "published": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "slug": "minimax-m4-compute-constrained-2-74t",
+      "channel": "llm",
+      "lead": false,
+      "research": false,
+      "angle": "MiniMax built a 2.74-trillion-parameter model to run on Huawei accelerators and has not yet published the weights it calls open",
+      "facts": [
+        "MiniMax published a repository and a technical report for MiniMax M4 on GitHub on 3 December 2026, and the repository says the weights will be released soon.",
+        "MiniMax describes M4 as an open-weight, natively multimodal mixture-of-experts model with 2.74 trillion total parameters, 66 billion active parameters per token and a 1-million-token context window.",
+        "The technical report is titled 'Scaling Intelligence Under Compute Constraints' and describes deep model-system co-design to raise compute utilisation across a broader range of accelerators.",
+        "M4 introduces MiniMax Sparse Attention 2 and MFlashKV, which MiniMax says enables runtime KV caches to be offloaded directly to SSDs to mitigate HBM capacity limits across hardware.",
+        "MiniMax says it scaled out across multiple clusters to train specialised models in parallel with domain experts, then consolidated them into one model through multi-teacher on-policy distillation.",
+        "MiniMax says that on the Huawei Ascend 950DT accelerator, M4 achieves higher throughput and lower latency than many smaller open-weight models running on NVIDIA GB300.",
+        "The repository claims M4 advances the intelligence frontier of open-weight models on long-horizon coding and agentic tasks. These are vendor claims from MiniMax's own technical report.",
+        "No licence has been announced for M4 and no weights were available on Hugging Face at the time of publication.",
+        "MiniMax lists M4 through its own API, its M Plan subscription and its MiniMax Code product under the model identifier MiniMax-M4."
+      ],
+      "sources": [
+        {
+          "title": "MiniMax-AI/MiniMax-M4 repository and technical report",
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "publisher": "MiniMax",
+          "published": "2026-12-03"
+        },
+        {
+          "title": "MiniMax M4 technical report (PDF)",
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf",
+          "publisher": "MiniMax",
+          "published": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "slug": "medgemma-2-clinical-tool-calling",
+      "channel": "ai",
+      "lead": false,
+      "research": false,
+      "angle": "Google's open health model can now query records, run guideline formulas and cite literature, and it still cannot be used for diagnosis",
+      "facts": [
+        "Google Research announced general availability of MedGemma 2 on 3 December 2026, built on Gemma 4, with native medical tool calling and grounding capabilities.",
+        "MedGemma 2 comes in two bfloat16 base sizes: a 26B mixture-of-experts model that activates 4B parameters per token, and the smaller E4B model.",
+        "The 26B MoE model runs at 16-bit precision with about 58 GB of inference memory on a single 80 GB or larger GPU such as an NVIDIA RTX PRO 6000, H100 or A100.",
+        "MedGemma 2 E4B runs at 16-bit precision in about 18 GB on a single 24 GB GPU such as an L4 or RTX 4090, or a 24 GB or larger MacBook Pro.",
+        "A mixed-precision 4-bit build of E4B uses about 4 to 5 GB and runs on Android and iOS phones and tablets, desktops, and Google's Pixel TPU through LiteRT-LM.",
+        "Google says the model can generate SQL and FHIR queries to retrieve and reason over a patient's longitudinal history.",
+        "On MedAgentBench, a virtual FHIR electronic health record benchmark, Google reports MedGemma 2 improving relative accuracy over Gemma 4 by 6 per cent for the 26B MoE and 9 per cent for E4B.",
+        "On AgentEHR, an SQL-based record benchmark, Google reports an F1 improvement over Gemma 4 of 31 per cent relative for the 26B MoE and more than 2.5 times the F1 score for E4B.",
+        "MedGemma 2 can write Python that developers run in a sandbox to compute clinical scores and formulas, and on the MedCalc-Bench-Verified subset Google reports 10 per cent relative accuracy improvement for the 26B MoE and 56 per cent for E4B over Gemma 4.",
+        "On an internal grounded clinical question-answering benchmark, Google reports relative grounding accuracy improvements of 5 per cent for the 26B MoE and 11 per cent for E4B over Gemma 4.",
+        "MedGemma, released in 2025, has been downloaded more than 10 million times by more than 60,000 unique users, who have contributed more than 1,000 derivative models, according to Google.",
+        "Google says the research behind MedGemma was published in Nature Medicine, and that the model has been referenced in more than 2,000 publications.",
+        "Google's terms state the models are not intended to be used without validation and adaptation, and that their outputs are not intended to directly inform clinical diagnosis, patient management or treatment recommendations.",
+        "MedGemma 2 is available on Hugging Face, LiteRT-LM, llama.cpp, Ollama, Unsloth and MLX, and through Google Cloud Model Garden, under the Health AI Developer Foundations terms of use rather than an open-source software licence."
+      ],
+      "sources": [
+        {
+          "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+          "publisher": "Google Research",
+          "published": "2026-12-03"
+        },
+        {
+          "title": "Introducing MedGemma 2: our most advanced open model for healthcare",
+          "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+          "publisher": "Google",
+          "published": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slug": "baseten-series-g-3-billion-inference",
+      "channel": "technology",
+      "lead": false,
+      "research": false,
+      "angle": "Baseten raised $3 billion at a $30 billion valuation as enterprises moved from closed models to open weights they host themselves",
+      "facts": [
+        "Baseten announced a $3 billion Series G on 3 December 2026, valuing the company at $30 billion, in a post on its own blog.",
+        "The round was led by Sands Capital and Altimeter Capital, with participation from Battery Ventures, Blackbird, BOND, CapitalG, Conviction, D. E. Shaw Ventures, Diffusion, Durable Capital Partners, General Atlantic, Greylock, IVP, NVIDIA, Sapphire Ventures, Sound Ventures, South Park Commons, Spark Capital, WCM, Wellington Management and 01A.",
+        "Capital was raised in two tranches, at valuations of $26 billion and $30 billion respectively, according to Baseten's press release.",
+        "Baseten says the round brings its total capital raised to more than $5 billion.",
+        "Baseten's previous round was a $1.5 billion Series F in June 2026 at valuations of $11 billion and $13 billion, as reported by TechCrunch, and Bloomberg reported the company was last valued at $13 billion.",
+        "Baseten says it has grown annual recurring revenue three times since its last fundraise, maintained net dollar retention above 400 per cent over the past 12 months, and grown its enterprise business six times quarter on quarter.",
+        "Baseten named Canva, Cognition, Coinbase, Datadog and HubSpot among customers running open models on its platform.",
+        "Baseten recently launched three products: Grid, a gateway, router and guardrail platform for governing model use; Sandboxes, stateful VM-isolated environments for agents to run code; and Loops, serverless training infrastructure for supervised fine-tuning and reinforcement learning on open-weight models.",
+        "Baseten says it operates across more than 20 clouds and 100 clusters globally and reports 99.99 per cent uptime.",
+        "Baseten claims companies that switch to open models on its platform save up to 70 per cent in total cost of ownership, which is a vendor claim.",
+        "Chief executive Tuhin Srivastava said in the announcement that open models have hit an inflection point and that enterprises are rebuilding their infrastructure around them for ownership of the resulting model."
+      ],
+      "sources": [
+        {
+          "title": "Announcing our Series G",
+          "url": "https://www.baseten.co/blog/announcing-our-series-g/",
+          "publisher": "Baseten",
+          "published": "2026-12-03"
+        },
+        {
+          "title": "Baseten Raises $3 Billion to Help Companies Build Durable Intelligence",
+          "url": "https://www.generalatlantic.com/media-article/baseten-raises-3-billion-to-help-companies-build-durable-intelligence",
+          "publisher": "General Atlantic, re-posting Baseten's press release",
+          "published": "2026-12-03"
+        },
+        {
+          "title": "Inference startup Baseten raises $3B at $30B valuation",
+          "url": "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation",
+          "publisher": "TechCrunch",
+          "published": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "slug": "freelong-speculative-decoding-distance",
+      "channel": "ml",
+      "lead": false,
+      "research": true,
+      "angle": "A preprint finds long-context speculative decoding fails by distance rather than length, and fixes it by moving the needed text closer",
+      "paper": {
+        "title": "Far, Not Just Long: What Limits Long-Context Speculative Decoding",
+        "venue": "arXiv",
+        "id": "2612.03576",
+        "url": "https://arxiv.org/abs/2612.03576"
+      },
+      "facts": [
+        "The preprint 'Far, Not Just Long: What Limits Long-Context Speculative Decoding' by Xiaolin Lin, Kai-Chiang Wu, Freddy Gabbay, Shaoyi Huang, Bing Li and Grace Li Zhang was submitted to arXiv on 2 December 2026 as arXiv:2612.03576.",
+        "Speculative decoding uses a small drafter model to propose several tokens that a larger target model verifies in one step.",
+        "The authors report that acceptance of widely used drafters drops sharply on long inputs that the target model handles well.",
+        "They attribute most of that drop to distance rather than length: a drafter keeps its acceptance while the text it needs lies within its effective range, the farthest distance it met in training and can attend to, and loses much of it once the text lies farther back.",
+        "They report observing this proximity law in EAGLE-3, DFlash and DSpark drafters across several target models, whether training or an attention window sets the range.",
+        "The proposed method, FreeLong, is training-free and described by the authors as lossless: the target model selects the needed sentences with its own attention, and the drafter reads only those sentences and the most recent tokens in a 2,000-token working set.",
+        "Across ten released drafters at 32K and 128K token contexts, FreeLong raises acceptance to 1.8 to 2.6 times that of the original drafters on RULER and 1.2 to 2.6 times on AgentLongBench.",
+        "In SGLang, the authors report decoding 1.6 to 6.6 times faster than the target model alone and 1.2 to 2.3 times faster than the original drafters.",
+        "The evaluation uses ten released drafters and reports results on RULER and AgentLongBench only, at 32K and 128K token contexts, and does not report results for proprietary drafters, for contexts beyond 128K, or for serving stacks other than SGLang.",
+        "The paper does not report whether the acceptance gains hold on production traffic, and it relies on the target model's attention to choose which sentences the drafter sees."
+      ],
+      "sources": [
+        {
+          "title": "Far, Not Just Long: What Limits Long-Context Speculative Decoding",
+          "url": "https://arxiv.org/abs/2612.03576",
+          "publisher": "arXiv",
+          "published": "2026-12-02"
+        }
+      ]
+    }
+  ]
+}
