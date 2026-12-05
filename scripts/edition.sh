@@ -61,7 +61,7 @@ npm run build
 if [[ $DEPLOY -eq 1 ]]; then
   echo "→ committing"
   git add -A
-  git commit -m "wire: $(date +%F) $SLOT — $(ls "$WORK"/stories | wc -l | tr -d ' ') stories" || echo "nothing to commit"
+  git commit -m "wire: $(date +%F) $SLOT — $(find "$WORK/stories" -maxdepth 1 -name '*.md' | wc -l | tr -d ' ') stories" || echo "nothing to commit"
   git push origin HEAD || echo "push skipped"
   echo "→ deploying"
   netlify deploy --prod --dir=dist --message "wire $(date +%F) $SLOT"
