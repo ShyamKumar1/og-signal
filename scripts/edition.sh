@@ -26,8 +26,12 @@ mkdir -p "$WORK/stories"
 cp "$REPO/scripts/BRIEF-ARTICLES.md" "$WORK/BRIEF-ARTICLES.md"
 cp "$FACT" "$WORK/factpack.json"
 
+OPENCODE_BIN="${OPENCODE_BIN:-$(command -v opencode || true)}"
+[[ -x "$OPENCODE_BIN" ]] || OPENCODE_BIN="$HOME/.opencode/bin/opencode"
+[[ -x "$OPENCODE_BIN" ]] || { echo "✗ opencode not found — install it or set OPENCODE_BIN"; exit 1; }
+
 echo "→ writing with opencode (deepseek-v4.1-flash)"
-( cd "$WORK" && ~/.opencode/bin/opencode run --auto --archived \
+( cd "$WORK" && "$OPENCODE_BIN" run --auto --archived \
     -m opencode-go/deepseek-v4.1-flash \
     "Read BRIEF-ARTICLES.md and factpack.json in this folder completely. Then write one markdown file per story in the factpack, exactly as the brief specifies, in ./stories/ named <slug>.md, with frontmatter matching the brief's shape and sourced only from factpack.json. Do not write any other files. Do not invent facts." \
     > opencode.log 2>&1 ) || echo "⚠ opencode exited non-zero — judging by artifacts, not by exit code"

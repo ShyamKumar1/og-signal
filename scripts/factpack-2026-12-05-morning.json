@@ -1,0 +1,199 @@
+{
+  "edition": "morning",
+  "date": "2026-12-05",
+  "timezone": "Asia/Kolkata",
+  "note": "Published 2026-12-05T06:00:00+05:30 on every story. Four stories: Anthropic's pacing note of 4 December (lead), AWS IAM agent and workload identity in preview (4 December), Google retiring three video models from Flow on 5 December, and the Caesura text-to-speech preprint. Nothing published on the site covers any of these.",
+  "derived": [
+    "Anthropic reports AECI of 127 for GPT-4o and 149 for o3, a gap of 22 points while loss moved from about 0.904 to 0.902: 149 - 127 = 22, which is about 17 per cent of the GPT-4o score, 22 / 127 = 0.173.",
+    "An X.509-SVID at its 12-hour default outlives a 60-second JWT-SVID by a factor of 720: 12 x 3,600 / 60 = 720.",
+    "Veo 3.1 Quality cost 100 credits for an 8-second clip against 10 credits for Veo 3.1 Lite on the same plan, ten times as much: 100 / 10 = 10.",
+    "Caesura's best single take scored a word error rate of 0.025 against 0.002 for the better commercial single take, 12.5 times the error rate: 0.025 / 0.002 = 12.5.",
+    "Caesura masks silence after 7 silent frames at 12.5 frames per second, which is 0.56 seconds: 7 / 12.5 = 0.56."
+  ],
+  "stories": [
+    {
+      "slug": "anthropic-pacing-loss-curve-capability-measures",
+      "channel": "ai",
+      "lead": true,
+      "research": false,
+      "angle": "Anthropic published its pretraining loss curve and argued that a loss-based limit would have blocked a weaker model before a stronger one",
+      "facts": [
+        "Anthropic published a research note titled 'Measuring model capabilities for pacing the frontier' on 4 December 2026, written by co-founder and chief science officer Jared Kaplan.",
+        "The note responds to OpenAI chief scientist Jakub Pachocki, who published OpenAI's pretraining loss trend going back to GPT-3.5 and proposed that labs adopt 'common limits' based on loss and other measurements, not crossing each limit until their ability to understand and monitor AI behaviour had reached a particular milestone.",
+        "Kaplan wrote that labs rarely share this kind of data, called Pachocki's article a valuable contribution, and said he was responding in kind by sharing Anthropic's pretraining loss curve.",
+        "Kaplan wrote that given uncertainties about alignment, 'we must avoid recursive self-improvement without human oversight'.",
+        "Kaplan defines pretraining loss, often expressed as perplexity, as a measure of how well a raw pretrained model compresses information in text, and notes that it does not depend on the reinforcement learning stage that follows.",
+        "Kaplan lists three drawbacks to using loss as the basis for a limit: it misses what reinforcement learning adds to capability, it is easy to game or Goodhart, and limiting pretraining loss would incentivise labs to do more reinforcement learning instead.",
+        "On OpenAI's loss plot, GPT-4o and o1 were presented as a single point with a loss of about 0.904, and o3's loss was just slightly lower at 0.902, while the AECI score rose from 127 for GPT-4o to 142.5 for o1 and 149 for o3.",
+        "GPT-4.5 had a lower loss than o3, about 0.876 against 0.902, but an AECI score of 137 against 149 for o3, so a limit based on loss would have blocked GPT-4.5 before it blocked o3.",
+        "Kaplan reports the same pattern inside Anthropic: Claude 3.5, 3.6 and 3.7 Sonnet have near-identical pretraining losses but AECI scores of 130, 133 and 140.",
+        "Each lab measures loss on its own codebase, so the heights of the two curves cannot be compared, but the two labs' best released models have stayed within about ten points of each other on the AECI.",
+        "Kaplan writes that most of the Claude models Anthropic released in 2026, including models that pushed the frontier of capabilities, were trained with less compute than 1e26 FLOPs, and in many cases considerably less.",
+        "Kaplan cites METR's estimate that OpenAI's loss has been falling roughly 4 to 10 times faster since early 2026 without a comparable acceleration in ECI.",
+        "Kaplan argues loss is still a far better measure of capability than total training compute, because algorithmic progress has dominated the growth in model capabilities over the last few years.",
+        "Kaplan lists examples of training choices that could raise measured loss without weakening the final model: how the learning rate is brought down at the end of training, training on auxiliary losses or objectives other than cross-entropy, and distribution shifts in the evaluation data.",
+        "Anthropic's proposal is to track overall capability after training with something like the Epoch Capabilities Index, to measure directly whether models can evade monitors with internal evasion evaluations, and to track how much AI is speeding up AI research and how far humans remain in the loop.",
+        "Kaplan writes that embedded evaluators with employee-like access to audit a developer's measures and commitments are one of the most critical things labs can do.",
+        "Kaplan points to a proposal in Dario Amodei's essay 'We must pace the frontier, part 2', in which AI companies would not use frontier-advancing internal models for research and development on AI capabilities for a set number of days after training.",
+        "Kaplan writes that a pacing regime will need to combine several measures and methods, and that the indications he discusses are preliminary and circumstantial.",
+        "The note says the Epoch Capabilities Index and Anthropic's internal version of it, the AECI, combine many capability benchmarks into one scale but that many of the benchmarks they include are becoming saturated."
+      ],
+      "sources": [
+        {
+          "title": "Measuring model capabilities for pacing the frontier",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "publisher": "Anthropic",
+          "published": "2026-12-04"
+        },
+        {
+          "title": "Perplexity and intelligence",
+          "url": "https://openai.com/index/perplexity-and-intelligence/",
+          "publisher": "OpenAI",
+          "published": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "slug": "aws-iam-agent-workload-identity-preview",
+      "channel": "technology",
+      "lead": false,
+      "research": false,
+      "angle": "AWS started issuing verifiable, attested identities to individual agents so that a role no longer has to stand in for every workload that uses it",
+      "facts": [
+        "AWS introduced IAM agent and workload identity in preview, described on the AWS Security Blog and in an AWS what's-new entry filed under December 2026.",
+        "Under the preview, AWS Identity and Access Management acts as an identity provider for AI agents and workloads, and each one gets a verifiable identity in a namespace the customer owns.",
+        "No password or API key backs the identity; AWS issues it only after the service running the workload attests where it runs, which version of it runs, and which instance or session it is.",
+        "The identity is added to the workload's IAM role session rather than replacing the role: the role defines what the workload can do, and the identity says which workload is using the role.",
+        "Attestation is configured by attaching an attestation policy to each workload identity template; the policy is a resource-based policy naming the attesting service, such as Amazon EKS, and the facts that the service must report.",
+        "On Amazon EKS the facts are supplied by the pod and cannot be changed by it, and AWS Security Token Service evaluates them against the template's attestation policy, refusing an identity when they do not match.",
+        "Outside AWS the workload presents the same identity as a JSON Web Token or an X.509 certificate, following the Secure Production Identity Framework for Everyone, or SPIFFE, so any SPIFFE or OpenID Connect service can verify it without AWS credentials.",
+        "The preview covers workloads and agents on Amazon Elastic Kubernetes Service, Amazon Bedrock AgentCore Runtime and Amazon Bedrock AgentCore Gateway.",
+        "The JSON Web Token form, or JWT-SVID, is requested with sts:GetWebIdentityToken and lives from 60 to 3,600 seconds, never longer than the remaining role session, signed by an IAM-managed key using ES384 or RS256.",
+        "The X.509 form, or X.509-SVID, is requested with sts:GetCertificate, lives from 1 to 12 hours with a default of 12 hours, and requires the customer to attach their own AWS Private Certificate Authority.",
+        "A provider has a trust domain such as corp.example.com, and path prefixes let an organisation give accounts or teams their own part of the identity namespace through templates.",
+        "AWS STS publishes the provider's OpenID Connect discovery document, public JWT signing keys and SPIFFE trust bundle so that services outside AWS can verify a workload's credentials.",
+        "AWS CloudTrail records the workload's identifier next to its role, so an audit trail names the agent that made a call rather than only the role.",
+        "The feature is available in preview at no additional charge in AWS commercial Regions; AWS says the identity can be set up once per account or organisation and scale to millions of agents and workloads, which is a vendor claim.",
+        "AWS lists two related pieces of IAM for agents alongside this preview: the IAM Credential Broker, also in preview, which gets agents credentials for external services, and Enterprise-Managed Authorization for AWS Sign-In."
+      ],
+      "sources": [
+        {
+          "title": "AWS IAM now gives each AI agent and workload its own identity (preview)",
+          "url": "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview",
+          "publisher": "AWS Security Blog",
+          "published": "2026-12-04"
+        },
+        {
+          "title": "Agent and workload identity (Preview)",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html",
+          "publisher": "AWS Documentation",
+          "published": "2026-12-04"
+        },
+        {
+          "title": "AWS Identity and Access Management (IAM) announces support for agent and workload identity (preview)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity",
+          "publisher": "AWS",
+          "published": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "slug": "google-flow-retires-three-video-models",
+      "channel": "llm",
+      "lead": false,
+      "research": false,
+      "angle": "Google's own help pages set 5 December as the day two Veo 3.1 tiers and Omni Flash 1.1 leave Flow, leaving two video models behind",
+      "facts": [
+        "Google's Flow help pages state that on 5 December 2026, Veo 3.1 Fast, Veo 3.1 Quality and Omni Flash 1.1 will be retired.",
+        "The same notice says users could keep generating with the three models until that date at standard credit rates, and recommends switching to Omni Flash 1.2 or Veo 3.1 Lite for future projects.",
+        "After the retirement, Flow runs two video models: Omni Flash 1.2 and Veo 3.1 Lite.",
+        "Without a Google AI subscription, Omni Flash 1.2 generates clips of 3 to 10 seconds from text, from frames, from reference images Google calls ingredients, or as edits of existing video.",
+        "With a Google AI Plus, Pro or Ultra subscription, Omni Flash 1.2 generates clips of 3 to 15 seconds and adds extending a clip by 3 to 10 seconds and upscaling 360p output to 1080p, or 4K for Ultra subscribers.",
+        "Omni models can generate at 360p for one-third of the credit cost of 720p, and they allow a preset voice to be restyled with a written prompt.",
+        "Veo 3.1 Lite makes 4, 6 or 8 second clips at 720p from text, a first frame, a first and last frame, or ingredients at 8 seconds only, and it cannot edit video or extend a clip.",
+        "On the Flow credits page, Veo 3.1 Lite costs 10 credits per generation, or 5 for Ultra subscribers, and Veo 3.1 Fast cost 20 credits, or 10 for Ultra subscribers.",
+        "Veo 3.1 Quality cost 100 credits for an 8-second clip for every user, and it did not support ingredients, video editing or extending.",
+        "Omni Flash 1.1 cost 7, 10, 12 or 15 credits for 4, 6, 8 or 10 second clips at 720p, 4, 5, 6 or 7 credits at 360p, and 40 credits to edit an uploaded or generated video.",
+        "Veo Extend was retired on 5 November 2026, and extending a clip now requires a Google AI Plus, Pro or Ultra subscription and Omni Flash 1.2.",
+        "Google's Gemini deprecations page lists veo-3.1-generate-preview, veo-3.1-fast-generate-preview and veo-3.1-lite-generate-preview as shut down on 22 October 2026, with gemini-omni-1.2-flash as the replacement.",
+        "The same page lists gemini-omni-1.1-flash as shut down on 3 December 2026, from which date the endpoint routes requests automatically to gemini-omni-1.2-flash, and lists gemini-omni-1.2-flash as released on 5 November 2026 with no shutdown date announced.",
+        "Google's notice covers generating new clips in Flow and says nothing about deleting videos users have already made.",
+        "The retirement list names three models but only two Veo tiers, because Omni Flash 1.1 is a Gemini model rather than a Veo one."
+      ],
+      "sources": [
+        {
+          "title": "Learn about Google Flow models & supported features",
+          "url": "https://support.google.com/flow/answer/16352836",
+          "publisher": "Google Flow Help",
+          "published": "2026-12-05"
+        },
+        {
+          "title": "Manage your Google Flow credits",
+          "url": "https://support.google.com/flow/answer/16526234",
+          "publisher": "Google Flow Help",
+          "published": "2026-12-05"
+        },
+        {
+          "title": "Gemini deprecations",
+          "url": "https://aistudio.google.com/docs/deprecations",
+          "publisher": "Google AI Studio",
+          "published": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "slug": "caesura-conversational-speech-pretraining-tts",
+      "channel": "ml",
+      "lead": false,
+      "research": true,
+      "paper": {
+        "title": "Learning to Speak Before Learning to Read: Conversational Speech Pretraining for Text-to-Speech",
+        "venue": "arXiv",
+        "id": "2612.05410",
+        "url": "https://arxiv.org/abs/2612.05410"
+      },
+      "angle": "A single-author preprint trains a small speech model on unscripted conversation before teaching it to read, and releases the weights under a permissive licence",
+      "facts": [
+        "The preprint 'Learning to Speak Before Learning to Read: Conversational Speech Pretraining for Text-to-Speech' by Bagzhan Karl was submitted to arXiv on 3 December 2026 as arXiv:2612.05410.",
+        "The paper presents Caesura, an English text-to-speech model built in two stages, with code and weights released under the Apache-2.0 licence.",
+        "The first stage pretrains a 515M speech language model without any text on about 96k hours of conversational speech, represented as Mimi codec tokens.",
+        "The second stage fine-tunes the same model on 7,053 hours of transcribed speech, placing the script, a voice prompt and an optional turn of the other speaker before the target speech in one sequence, with new inputs initialised at zero so fine-tuning starts exactly from the pretrained model.",
+        "With equal reading budgets, starting from the pretrained model gives a validation loss 0.19 nats lower on the first codebook and 0.86 nats lower on the acoustic codebooks than starting from scratch, and predicted naturalness measured by UTMOS 0.9 higher, although single takes are not read more accurately.",
+        "The authors find that text normalisation, rather than phoneme input or model changes, fixes most reading errors on hard words.",
+        "The authors find that the voice prompt is used strongly while the other speaker's turn is hardly used, so the generated reply does not yet take its manner from the other speaker.",
+        "A manner level from calm to lively, applied with classifier-free guidance at inference, sets how many fillers the model adds.",
+        "The temporal transformer runs 2 prelude layers, a 4-layer core repeated 4 times with shared weights, and 2 coda layers at width 2048 with 16 heads, and predicts the first of 8 Mimi codebooks one frame at a time at 12.5 frames per second.",
+        "A separate 6-layer depth transformer of width 1024 predicts codebooks 1 to 7 from the temporal state and the codebooks before them, with the acoustic codebooks running one frame behind the first.",
+        "Each text token also carries the ARPAbet phonemes of its word, encoded by a small transformer and added to the token embedding, so that rare words and names are read from how they sound rather than from byte-pair pieces.",
+        "Silence is masked after 7 silent frames in a row, which removes the long dead air that sampling otherwise produces without changing the word error rate.",
+        "Long texts are spoken in pieces of up to 25 words at sentence boundaries, each continuing the previous piece's audio so that intonation and tempo run on across the boundary.",
+        "On a 30-text comparison set, with the best of five takes chosen by a different recogniser than the one that scores it, and with no manner level, Caesura reached a word error rate of 0.016, or 0.025 with a single take, against 0.014 and 0.002 for single takes of two commercial systems at the same speaking rate.",
+        "The project's released checkpoint is about 620M parameters and the text-free pretrained model is 515M, both on Hugging Face; the README reports that 16 seconds of speech take about 5.5 seconds to generate on one NVIDIA RTX PRO 6000 with level guidance on.",
+        "The README reports filler counts of 0.1, 2.4 and 3.3 per 100 words at manner levels 0, 1 and 2, with word error rates of 0.053, 0.043 and 0.066 on 30 held-out texts.",
+        "The stated limitations are that the model is English only, that one voice per checkpoint works best and zero-shot voice cloning is not part of the release, that liveliness comes mostly from fillers and pauses because pitch and tempo vary less than in real speech, and that rare proper names remain the main source of errors.",
+        "The paper also reports what did not work, including an earlier line built on a full-duplex dialogue model.",
+        "The released package is installable from PyPI as caesura-tts, and the voice prompt is a 3 to 10 second 24 kHz mono WAV."
+      ],
+      "sources": [
+        {
+          "title": "Learning to Speak Before Learning to Read: Conversational Speech Pretraining for Text-to-Speech",
+          "url": "https://arxiv.org/abs/2612.05410",
+          "publisher": "arXiv",
+          "published": "2026-12-03"
+        },
+        {
+          "title": "Manifestro/caesura repository and model card",
+          "url": "https://github.com/Manifestro/caesura",
+          "publisher": "Manifestro on GitHub",
+          "published": "2026-12-03"
+        },
+        {
+          "title": "manifestro/caesura-0.6B model weights",
+          "url": "https://huggingface.co/manifestro/caesura-0.6B",
+          "publisher": "Hugging Face",
+          "published": "2026-12-03"
+        }
+      ]
+    }
+  ]
+}
