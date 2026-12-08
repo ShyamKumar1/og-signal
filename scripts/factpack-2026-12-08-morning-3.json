@@ -1,0 +1,152 @@
+{
+  "edition": "morning",
+  "date": "2026-12-08",
+  "timezone": "Asia/Kolkata",
+  "note": "Published 2026-12-08T06:00:00+05:30 on every story. The 06:00 check found four items not yet on the site: Reflection AI's Beam 2 pretraining report, Alibaba Cloud's HappyWan video model, KANRoute, an arXiv preprint on adaptive expert routing, and DatologyAI's $100 million Series B. An earlier filing today at 01:15 already published six stories, so every story here carries lead: false and the existing lead stands. Nothing on the site covers Reflection AI, HappyWan, KANRoute or DatologyAI.",
+  "derived": [
+    "Beam 2's active share is 4.6 per cent of total parameters: 39 / 839 = 0.046.",
+    "Beam 2's overall validation loss is 0.0167 bits per byte lower than Beam Base's: 0.3990 - 0.3823 = 0.0167.",
+    "KANRoute's 6.15 experts per token is 76.9 per cent of the 8 the router can choose: 6.15 / 8 = 0.769.",
+    "The 7.24-expert training-free baseline runs 90.5 per cent of the 8 available experts: 7.24 / 8 = 0.905.",
+    "DatologyAI's $100 million round is 10 per cent of its $1 billion valuation: 100 / 1000 = 0.10."
+  ],
+  "stories": [
+    {
+      "slug": "reflection-ai-beam-2-pretraining-complete",
+      "channel": "llm",
+      "lead": false,
+      "research": false,
+      "angle": "Reflection AI finished pretraining an 839-billion-parameter open-weight model, published a recipe for keeping a deep transformer stable at that size, and used the same post to argue that cross-lab perplexity comparisons are mostly measuring the evaluation set",
+      "facts": [
+        "Reflection AI published a research post titled Pretraining Beam 2 on 8 December 2026 stating that pretraining of Beam 2 is complete and that midtraining and post-training are under way.",
+        "Beam 2 is a sparse mixture-of-experts model with 839 billion total parameters and 39 billion active parameters per token, up from 501 billion and 23 billion in Beam, the model Reflection released in October 2026.",
+        "It has 60 layers that interleave local and global attention, and each mixture-of-experts layer activates eight of its 256 experts per token.",
+        "Reflection pretrained Beam 2 on 30.7 trillion tokens at a 32K context length, up from 23.8 trillion tokens in Beam.",
+        "Reflection reports an overall validation loss of 0.3823 bits per byte for Beam 2 Base against 0.3990 for Beam Base, averaged equally across three held-out sets: private code, arXiv paper excerpts after 1 November 2026, and web text from after 14 October 2026.",
+        "Reflection reports that Beam 2 Base reaches a given held-out validation loss with 2.03 times the compute efficiency of Beam Base.",
+        "Reflection says Beam 2 Base outperforms every other open-weight base model it evaluated on those three sets, including Kimi K3.1 Pro, Inkling 2 Small and Amazon Ergo; for models without public base checkpoints it fine-tunes each on a small set of pretraining-formatted documents before scoring, a technique it calls base recovery.",
+        "Beam 2 replaces Beam's single residual stream with four residual streams whose L2 norms are pinned per token; Reflection reports Beam's stream grew from about 2 to about 200 across layers while Beam 2's four streams stayed at unit norm across all 60 layers.",
+        "The four-stream design gave a 20 to 25 per cent compute-efficiency gain across Reflection's scaling ladder for under 0.1 per cent extra parameters.",
+        "Reflection replaced Beam's AdamC optimizer with MuonH; in a 5.6-billion-parameter scaling-ladder comparison, loss spikes fell from 63 to zero and gradient-norm spikes from 25 to one, which let the global batch size rise from 50 million to 134 million tokens.",
+        "Goodput on Reflection's NVIDIA GB300 cluster rose from 76.9 per cent to 92.4 per cent, median recovery time fell from 9.5 minutes to 6.3 minutes, and Beam 2 finished with zero rewinds against nine for Beam.",
+        "A power law fitted to the three smaller scaling-ladder tiers predicted an overall loss of 0.3784 bits per byte against 0.3823 observed, a relative error of about 1 per cent over a 360.9-fold extrapolation in training floating-point operations.",
+        "In an experiment that built validation sets from its own training corpus and then fuzzy-decontaminated the remaining training data, final loss fell below the scaling-law prediction, giving apparent compute-efficiency multipliers of 3.41 times for source code, 10.77 times for English web text and 18.17 times for English Wikipedia. Reflection treats these as evidence of memorisation of residual contaminants, not as real gains.",
+        "Changing only how code files were presented, as raw files, path-prefixed files or files packed with neighbouring files, changed model rankings: Beam 2 Base led the formatted settings while Amazon Ergo led on raw files.",
+        "Reflection calls for an independent process that tests all models on the same held-out dataset with the same contamination controls, to supplement existing independent evaluations of finished models.",
+        "Reflection published no weights, pricing or release date for Beam 2, and the 32K context length applies to pretraining; Beam's one-million-token window came from a later midtraining stage that Beam 2 has not yet completed."
+      ],
+      "sources": [
+        {
+          "title": "Pretraining Beam 2",
+          "url": "https://reflection.ai/blog/pretraining-beam2",
+          "publisher": "Reflection AI",
+          "published": "2026-12-08"
+        },
+        {
+          "title": "Pretraining for Beam 2 is complete",
+          "url": "https://x.com/reflection_ai/status/2130038467321380880",
+          "publisher": "Reflection AI on X",
+          "published": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "slug": "alibaba-happywan-45-second-video-model",
+      "channel": "technology",
+      "lead": false,
+      "research": false,
+      "angle": "Alibaba merged its two video model lines into one API that produces clips up to 45 seconds long in a single pass and accepts up to 70 reference images, clips and audio files",
+      "facts": [
+        "Alibaba Cloud announced HappyWan on 7 December 2026, describing it as the next-generation video model from ATH at Alibaba and as a combination of its existing Wan and HappyHorse video lines.",
+        "Alibaba Cloud's Model Studio documentation describes HappyWan as an all-in-one video model that supports text-to-video, image-to-video with a first frame, a last frame or both, reference-to-video generation, video editing and video extension.",
+        "The documentation states that HappyWan generates videos up to 45 seconds long at a default frame rate of 24 fps.",
+        "A requested duration must be a whole number of seconds between 2 and 45, or the caller can set a value of minus one to let the model choose a duration from the prompt and the supplied assets.",
+        "Output resolution can be 1080P, 720P or 480P, and 1080P is the default.",
+        "HappyWan accepts up to 70 reference inputs: 50 images, 10 video clips and 10 audio clips. Each reference video and audio clip must run between 2 and 45 seconds, and each of those two types is capped at 45 seconds in total.",
+        "Prompts can be written in English or Chinese and run up to 25,000 characters; in reference mode a prompt addresses assets by their order in the request, such as Image 1, Video 1 or Audio 1.",
+        "Audio is on by default and the documentation states the price is the same whether audio is enabled or disabled; a watermark is off by default.",
+        "For a video editing task the ratio must be set to adaptive and the duration to minus one, and Alibaba notes the output can be about 0.2 seconds shorter than the input video.",
+        "Alibaba Cloud lists two model identifiers, happywan as the standard version and happywan-prime as a faster version with the same capabilities, served from endpoints in Beijing, Singapore, Tokyo, Frankfurt, Virginia and Hong Kong.",
+        "Alibaba's announcement claims 45 seconds in a single pass as a first for AI video models and describes up to 70 omni-modal references across subjects, scenes, renders and shot grids.",
+        "Alibaba did not publish independent benchmark results for HappyWan, and the length, reference and consistency claims in its announcement are the company's own."
+      ],
+      "sources": [
+        {
+          "title": "HappyWan - Video Generation API reference",
+          "url": "https://help.aliyun.com/en/model-studio/happywan-video-generation-api-reference",
+          "publisher": "Alibaba Cloud Model Studio",
+          "published": "2026-12-07"
+        },
+        {
+          "title": "Introducing HappyWan",
+          "url": "https://x.com/alibaba_cloud/status/2129975796445970693",
+          "publisher": "Alibaba Cloud on X",
+          "published": "2026-12-07"
+        },
+        {
+          "title": "AlibabaCloud-Official/HappyWan",
+          "url": "https://github.com/AlibabaCloud-Official/HappyWan",
+          "publisher": "GitHub",
+          "published": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "slug": "kanroute-expert-routing-energy-savings",
+      "channel": "ml",
+      "lead": false,
+      "research": true,
+      "paper": {
+        "title": "KANRoute: Learned Adaptive Expert Routing for Energy-Efficient Mixture-of-Experts Language Models",
+        "venue": "arXiv preprint",
+        "id": "arXiv:2612.06719",
+        "url": "https://arxiv.org/abs/2612.06719"
+      },
+      "angle": "A small learned correction bolted onto a frozen router lets a mixture-of-experts model skip experts on easy tokens, trading a fixed perplexity budget for measurable energy savings on both a data-centre GPU and an embedded board",
+      "facts": [
+        "Walaa Amer and Fadi Kurdahi posted KANRoute to arXiv on 4 December 2026 as arXiv:2612.06719.",
+        "KANRoute adds a small Kolmogorov-Arnold Network layer to the frozen router of a pretrained mixture-of-experts model and learns a correction to the router scores, so that top-p routing stops earlier on tokens that need fewer experts.",
+        "The selected experts keep their original weights, and a single threshold sets the trade-off between quality and computation at inference time.",
+        "On Qwen3-30B-A3B, interpolated to a matched five per cent perplexity increase, KANRoute ran 6.15 of 8 experts per token against 7.24 for the best training-free baseline, and the authors report it saved the most decoding energy of all methods tested.",
+        "On an NVIDIA Jetson AGX Orin embedded platform at about a two per cent perplexity increase, KANRoute saved 12.0 per cent and 11.3 per cent of the energy per token on Qwen1.5-MoE-A2.7B and OLMoE-1B-7B at batch size 1, and 23.1 per cent and 13.4 per cent at batch size 8.",
+        "On an NVIDIA A100 GPU at a five per cent perplexity increase, KANRoute removed up to 23 per cent, 36 per cent and 50 per cent of the experts on Qwen3-30B-A3B, Gemma-4-26B-A4B and ERNIE-4.5-21B-A3B, and saved up to 13.6 per cent, 19.6 per cent and 32.0 per cent of the decoding energy per token on those three models.",
+        "The abstract reports results only as energy per token and expert count under stated perplexity budgets; it does not report wall-clock latency, throughput or benchmark accuracy scores for the routed models."
+      ],
+      "sources": [
+        {
+          "title": "KANRoute: Learned Adaptive Expert Routing for Energy-Efficient Mixture-of-Experts Language Models",
+          "url": "https://arxiv.org/abs/2612.06719",
+          "publisher": "arXiv",
+          "published": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "slug": "datologyai-100m-series-b-data-curation",
+      "channel": "technology",
+      "lead": false,
+      "research": false,
+      "angle": "DatologyAI raised $100 million at a $1 billion valuation on the argument that curating an enterprise's own data is now cheaper than renting frontier capability, and put a Thomson Reuters legal model forward as the proof",
+      "facts": [
+        "DatologyAI announced on 7 December 2026 that it raised $100 million in Series B funding co-led by Bain Capital Ventures and New Enterprise Associates, with new participation from Battery Ventures and HRT Ventures and continued support from Amplify Partners, Felicis and Radical Ventures.",
+        "The company said the investment brings its valuation to $1 billion.",
+        "DatologyAI said its revenue grew tenfold over the past year to the mid-eight figures and that it doubled its team.",
+        "DatologyAI describes its product as a data refinery that curates public, licensed and proprietary data into training datasets, and says it can make specialised models up to 100 times more compute-efficient.",
+        "DatologyAI says Thomson Reuters used curated data from its legal and news resources to train Thomson-1, a proprietary model built on an open-weight foundation, with 100-fold lower inference costs.",
+        "DatologyAI says that in blind head-to-head evaluations of legal tasks, experts preferred Thomson-1 over GPT-5.6 Sol by two to one, and that the final training run cost $450,000 in compute.",
+        "Datology Curation Studio runs inside the customer's private cloud or on-premises; the company says it removes poor and duplicate material, identifies relevant information for intended tasks, generates synthetic examples grounded in source documents and optimises data mixes across training stages.",
+        "Named customers include Thomson Reuters, Deepgram, Unconventional AI and Hudson River Trading, which is both a customer and an investor.",
+        "DatologyAI was co-founded by Ari Morcos, who is chief executive, with Bogdan Gaza and Matthew Leavitt, and is headquartered in San Mateo, California.",
+        "The efficiency, cost and preference figures are DatologyAI's own and were not independently verified in the announcement."
+      ],
+      "sources": [
+        {
+          "title": "DatologyAI Raises $100M Series B at a $1B Valuation to Help Every Business Build and Own Intelligence Powered by Its Own Data",
+          "url": "https://www.prnewswire.com/news-releases/datologyai-raises-100m-series-b-at-a-1b-valuation-to-help-every-business-build-and-own-intelligence-powered-by-its-own-data-302958381.html",
+          "publisher": "PR Newswire",
+          "published": "2026-12-07"
+        }
+      ]
+    }
+  ]
+}
