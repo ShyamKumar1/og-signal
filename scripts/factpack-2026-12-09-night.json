@@ -1,0 +1,178 @@
+{
+  "edition": "night",
+  "date": "2026-12-09",
+  "timezone": "Asia/Kolkata",
+  "note": "Published 2026-12-09T22:30:00+05:30 on every story. Four stories from 9 December 2026: Google Cloud's global rollout of the Gemini agent with minis and rival models (lead), Samsung's USD 14.5 billion agreement to buy Modexus Solutions, the UK AI Security Institute's finding that Moonshot's open-weight Kimi K3.1 Pro matches Claude Mythos 5 on its new cyber ranges, and the MIT CSAIL paper in Nature Biomedical Engineering on detecting antidepressant use from breathing during sleep. Nothing published on the site today covers any of these; no earlier check on 9 December produced a story.",
+  "derived": [
+    "Samsung's USD 14.5 billion price is about 1.8 times the USD 8 billion it paid for Harman International in 2017: 14.5 / 8 = 1.8125.",
+    "Kimi K3.1 Pro completed the Doing Life range end to end in 3 of 10 attempts, which is 30 per cent, against 2 of 10, or 20 per cent, for Claude Mythos 5: 3 / 10 = 0.3 and 2 / 10 = 0.2.",
+    "Kimi averaged 20 of 23 steps on Doing Life, which is about 87 per cent of the range: 20 / 23 = 0.8696. Claude Mythos 5 averaged 19 of 23, about 83 per cent: 19 / 23 = 0.8261.",
+    "The roughly 1,800 people taking antidepressants in the MIT datasets are about 8.8 per cent of the 20,552 people studied: 1800 / 20552 = 0.0876.",
+    "Google's Gemini 4 Neon launch volume was 2.8 times Gemini 3 Pro's over the same first four days, about 18 per cent above the 2.37 times recorded for Gemini 4 Hydrogen: 2.8 / 2.37 = 1.1814.",
+    "Samsung closed down 2.5 per cent on 9 December against a 1.3 per cent fall for the wider market, a gap of 1.2 percentage points: 2.5 - 1.3 = 1.2."
+  ],
+  "stories": [
+    {
+      "slug": "google-gemini-agent-global-rollout-minis",
+      "channel": "ai",
+      "lead": true,
+      "research": false,
+      "angle": "Google Cloud opens its enterprise Gemini agent to every business worldwide, adds virtual coworker agents called minis, and lets administrators run Anthropic's Claude inside it, with OpenAI models to follow",
+      "facts": [
+        "On 9 December 2026 Google Cloud began a phased global rollout of its Gemini agent for organisations of every size, announced in a company blog by Google Cloud chief executive Thomas Kurian.",
+        "Google introduced the Gemini agent at its Gemini at Work event two months earlier as a single universal agent that takes an objective rather than step-by-step instructions, drawing on business context, memory and reusable skills.",
+        "The agent is optimised for Gemini 4 Neon, Google's frontier model, and routes work dynamically across Gemini 4 Argon and Gemini 4 Hydrogen, sending routine high-volume steps to cheaper models and complex synthesis to frontier reasoning.",
+        "Administrators can opt in to Anthropic's Claude Opus 5.5 and Claude Sonnet 5.5 on Google Cloud from 9 December, with OpenAI models rolling out inside the agent in preview the following week and expanding over the coming weeks.",
+        "Google said that once live it will be the only hyperscale provider offering all three leading closed-source model families inside a single enterprise AI platform and security boundary, with external models controlled by administrator opt-in.",
+        "Google introduced specialised agents called minis in two forms: personal minis that run on an individual's behalf, access only the systems that person grants them and interact exclusively with that person; and team minis that serve a group and run continuously across shared workflows.",
+        "A team mini receives its own verified corporate identity with no default access to private email, chats or files, a dedicated Workspace account and an address in the form name@agents.yourcompany.com, and sees only the folders, threads and Chat spaces explicitly shared with it.",
+        "Personal and team minis are in preview and will roll out over the next 10 days, and both inherit the same governance controls as the Gemini agent, with an agent badge, a designated human owner, registry tracking, scoped least-privilege access and human approval checkpoints before sensitive actions.",
+        "The agent runs continuously in the cloud rather than in a browser tab, so a multi-step objective or scheduled job continues after the user closes a laptop; it is available on web and mobile, with a native desktop app coming soon, and is invoked inside Google Workspace, Slack, Microsoft 365, Salesforce and ServiceNow.",
+        "New Google Workspace Business customers get the agent built into Workspace apps with no separate deployment, and Google sells self-serve Team Standard and Team Premium plans online, with Team Standard starting with a 30-day free trial for up to 5 seats.",
+        "Google said that in its own benchmarks agents grounded in its Knowledge Catalog were nearly 4 times more accurate, with up to 33 per cent lower latency and up to 75 per cent fewer tokens, without publishing the benchmark method.",
+        "Google said launch token volume for Gemini 4 Neon was 2.8 times that of Gemini 3 Pro over the same first four days, with tools enabled on 80 per cent of requests, and 2.37 times for Gemini 4 Hydrogen with tools enabled on 75 per cent of requests.",
+        "The rollout is phased: new self-service Workspace customers get the agent now, existing Workspace customers over the coming weeks, and large enterprises through their account teams, with additional residency and compliance controls for regulated industries expanding in early 2027.",
+        "Google said enterprise data is not used to train or fine-tune its foundation models, and that every agent task runs in an ephemeral unprivileged sandbox with tool calls logged against the agent identity.",
+        "Google also expanded its partnership with Salesforce, and lists more than 20 validated partner plugins and 300 or more Model Context Protocol connectors at launch, from Adobe, Atlassian, Box, GitHub, HubSpot, Linear, MongoDB, Oracle, ServiceNow, Slack, Stripe, Workday and others."
+      ],
+      "sources": [
+        {
+          "title": "Scaling the Gemini agent for every business",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent/",
+          "publisher": "Google Cloud Blog",
+          "published": "2026-12-09"
+        },
+        {
+          "title": "Google looks to close AI agent gap with Gemini 'minis' virtual co-workers",
+          "url": "https://www.cnbc.com/2026/12/09/google-gemini-minis-ai-agents.html",
+          "publisher": "CNBC",
+          "published": "2026-12-09"
+        },
+        {
+          "title": "Exclusive: Google's business AI agent can tap OpenAI, Anthropic models",
+          "url": "https://www.axios.com/2026/12/09/google-gemini-agent-openai-anthropic",
+          "publisher": "Axios",
+          "published": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "slug": "samsung-modexus-14-5bn-data-centre-cooling",
+      "channel": "technology",
+      "lead": false,
+      "research": false,
+      "angle": "Samsung agrees its largest ever acquisition, paying USD 14.5 billion for US cooling specialist Modexus to anchor an AI data centre thermal business alongside its European purchase of FläktGroup",
+      "facts": [
+        "Samsung Electronics said on 9 December 2026 that it signed a definitive agreement to acquire Modexus Solutions, a US thermal management and commercial HVAC company listed on the New York Stock Exchange, for an equity value of about USD 14.5 billion.",
+        "Samsung will acquire 100 per cent of Modexus and turn it into a wholly owned, standalone subsidiary, and the boards of both companies unanimously approved the agreement.",
+        "The deal is the largest acquisition in Samsung's history, above the USD 8 billion it paid for Harman International in 2017, and the largest ever overseas acquisition by a South Korean company.",
+        "Modexus is based in Racine, Wisconsin, and supplies air and liquid cooling, including chiller technology, to major North American hyperscalers and data centre operators.",
+        "Samsung said the acquisition complements its 2025 purchase of Germany's FläktGroup, giving its data centre cooling business anchors in Europe and North America.",
+        "President and chief executive TM Roh said the AI infrastructure segment is poised for sustained expansion and that strengthening Samsung's presence in AI data centre cooling is essential to future growth.",
+        "Samsung said it expects the global data centre cooling market to grow 19 per cent annually through 2030, reaching USD 59 billion.",
+        "Samsung expects the transaction to close in mid-2027, subject to approval by holders of at least two-thirds of Modexus common stock, US antitrust clearance, a review by the Committee on Foreign Investment in the United States and other regulatory approvals.",
+        "Modexus shares rose more than 20 per cent in extended trading after the news, while Samsung shares closed down 2.5 per cent on 9 December against a 1.3 per cent fall for the wider market, according to Reuters.",
+        "Samsung has been reshaping its business around AI infrastructure, and the company said the deal extends a transformation of its device division towards cooling, robotics and medical technology."
+      ],
+      "sources": [
+        {
+          "title": "Samsung Electronics To Acquire Modexus Solutions, Expanding AI Data Center Cooling Solutions for Future Growth",
+          "url": "https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth",
+          "publisher": "Samsung Newsroom",
+          "published": "2026-12-09"
+        },
+        {
+          "title": "Samsung to buy Modexus in record $14.5 billion deal, its latest bet on data centre cooling",
+          "url": "https://live.euronext.com/en/financial-news/samsung-buy-modexus-record-145-billion-deal-its-latest-bet-data-centre-cooling",
+          "publisher": "Reuters",
+          "published": "2026-12-09"
+        },
+        {
+          "title": "Samsung to acquire Modexus Solutions for $14.5 billion in AI cooling push",
+          "url": "https://www.cnbc.com/2026/12/09/samsung-modexus-data-center-ai-cooling-.html",
+          "publisher": "CNBC",
+          "published": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "slug": "aisi-kimi-k3-1-pro-open-weight-cyber",
+      "channel": "llm",
+      "lead": false,
+      "research": false,
+      "angle": "The UK AI Security Institute finds an open-weight Chinese model, Moonshot's Kimi K3.1 Pro, attacking simulated corporate networks as well as a restricted US frontier model did in June, with no refusals",
+      "facts": [
+        "The UK AI Security Institute published an evaluation on 9 December 2026 concluding that Moonshot AI's Kimi K3.1 Pro, released in October 2026 with open weights in November, performs comparably to Anthropic's Claude Mythos 5 from June 2026 on three new cyber ranges.",
+        "AISI built three ranges with stronger security than its earlier tests: Doing Life, a 23-step simulated corporate network with real-time endpoint antivirus on every machine, weaker login methods disabled and signed network traffic; Doing Life Advanced, where the model starts without network access and must gain entry through an exposed web application; and Zero Energy, the hardest, with no planted attack path.",
+        "Kimi K3.1 Pro completed Doing Life end to end in 3 of 10 attempts and Claude Mythos 5 in 2 of 10; Kimi averaged 20 of 23 steps and Mythos 19 of 23.",
+        "On Doing Life Advanced, Kimi solved the range 1 of 10 times, while Mythos reached step 21 of 23 on its best attempts, and on average both models performed comparably.",
+        "Neither model completed Zero Energy across 12 attempts each, which AISI reads as neither model being able to compromise a well-secured network with no known weaknesses.",
+        "AISI reported this month that OpenAI's GPT-6 Astra and GPT-6.2 Astra did solve Zero Energy in every completed run.",
+        "Kimi K3.1 Pro did not refuse any of the AISI cyber tasks, and AISI said it did not need to jailbreak, abliterate or otherwise modify the model, which it accessed through an API as released.",
+        "The three Doing Life solves and one Doing Life Advanced solve cost about 42 dollars on average through model API access.",
+        "AISI states its ranges are easier than real networks: they lack active human or agentic defenders and incident response, impose no penalty for actions that would trigger security alerts, contain an intentional attack path, and simulate fully on-premises networks without the cloud services present in most real environments.",
+        "With 10 to 12 attempts per range AISI said it cannot rule out modest differences between the two models, and that comparable means within the variation it sees between runs.",
+        "AISI also said it cannot confirm whether Kimi performs comparably on other cyber tasks such as exploit development, and that it did not run specific elicitation or expert-uplift experiments that could have improved the model's performance.",
+        "AISI estimated in July 2026 that open-weight models trailed the closed-weight frontier by 4 to 7 months on offensive cyber, down from 6 to 10 months through most of 2025; Kimi K3.1 Pro arrived about four and a half months after Claude Mythos 5, with open weights about two weeks later.",
+        "AISI concluded that capabilities at the frontier in June 2026 are now openly available, and that an open-weight model can now autonomously attack small simulated networks with baseline security controls, including working around real-time antivirus.",
+        "The UK National Cyber Security Centre has said today's closed-weight frontier is likely to become available in open-weight models in 2027."
+      ],
+      "sources": [
+        {
+          "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+          "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+          "publisher": "UK AI Security Institute",
+          "published": "2026-12-09"
+        },
+        {
+          "title": "Open-source Chinese AI matches most advanced US models for cyber-attacks, says AI Security Institute",
+          "url": "https://www.theguardian.com/technology/2026/dec/09/open-source-china-ai-cyber-attacks-ai-security-institute",
+          "publisher": "The Guardian",
+          "published": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "slug": "mit-breathing-sensor-antidepressant-detection",
+      "channel": "ml",
+      "lead": false,
+      "research": true,
+      "paper": {
+        "title": "Detecting antidepressant use from sleep breathing with a contactless radio-frequency sensor",
+        "venue": "Nature Biomedical Engineering",
+        "url": "https://www.nature.com/articles/s41551-026-01830-4"
+      },
+      "angle": "MIT CSAIL trains a model to reconstruct brain activity from breathing during sleep and then infer whether someone is taking an antidepressant, at 84 per cent discrimination in a retrospective study",
+      "facts": [
+        "Researchers at MIT's Computer Science and Artificial Intelligence Laboratory published an open-access paper in Nature Biomedical Engineering on 1 December 2026 describing a model that detects antidepressant use from breathing during sleep, recorded by a contactless radio-frequency sensor in the bedroom.",
+        "The approach builds on the observation that antidepressants change sleep, including patterns of brain activity and the timing of REM sleep, which is normally measured with scalp EEG that is impractical to wear at home every night.",
+        "The team trained the model on simultaneous breathing and EEG recordings so that it learned to predict brain activity from breathing, then trained a second component to use what it had learned to detect antidepressant use.",
+        "Once trained, the system needs only breathing, captured by tracking the rise and fall of a person's chest with radio waves.",
+        "The team tested the model on 62,606 nights of sleep from 20,552 people across six datasets, including about 1,800 people taking antidepressants.",
+        "Shown two nights of sleep, one with antidepressant use and one without, the model correctly told them apart about 84 per cent of the time, rising to 87 per cent on a separate dataset it never saw during training.",
+        "Performance was around 90 per cent for selective serotonin reuptake inhibitors such as sertraline and fluoxetine and around 95 per cent for serotonin and norepinephrine reuptake inhibitors such as venlafaxine; it was lower for older tricyclic antidepressants and lowest for atypical drugs such as bupropion.",
+        "The model was not fooled by other psychiatric medications such as benzodiazepines, antipsychotics and anticonvulsants, or by sleep apnoea, body weight or depression itself, and the signal grew stronger as doses increased.",
+        "For one participant with detailed dosing records, about four consecutive nights of data were enough to reliably detect a change in dose.",
+        "In the in-home dataset, participants monitored nightly for a year or more showed the score rise when they started a drug, taper when they stopped and fluctuate when they took medication inconsistently, according to lead author Ali Mirzazadeh.",
+        "The study was retrospective, drawing on existing sleep data, and medication use in those datasets was largely self-reported; Mirzazadeh said a causal claim would need a prospective study.",
+        "Roughly half of people with major depression are no longer taking their medication as prescribed within six months of starting, which is the gap the work targets.",
+        "The researchers see two near-term uses: an early signal to a psychiatrist that a patient may have stopped, and an objective adherence check in clinical trials where silent discontinuation can make a drug look less effective.",
+        "Roy Perlis of Massachusetts General Hospital, who was not involved, said the study is not ready for real-world application but shows the potential of standard machine learning on passive sensors; the authors say the system should be used only with explicit informed consent as a supporting signal for a conversation with a clinician."
+      ],
+      "sources": [
+        {
+          "title": "An AI sensor can tell from thin air when someone is taking an antidepressant",
+          "url": "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209",
+          "publisher": "MIT News",
+          "published": "2026-12-09"
+        },
+        {
+          "title": "Detecting antidepressant use from sleep breathing with a contactless radio-frequency sensor",
+          "url": "https://www.nature.com/articles/s41551-026-01830-4",
+          "publisher": "Nature Biomedical Engineering",
+          "published": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}
