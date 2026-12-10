@@ -1,0 +1,195 @@
+{
+  "edition": "night",
+  "date": "2026-12-10",
+  "timezone": "Asia/Kolkata",
+  "note": "Published 2026-12-10T22:30:00+05:30 on every story. Five stories from 10 December 2026: Palantir and Thinking Machines Lab bringing Inkling open-weights models and the Tinker fine-tuning platform into Palantir AIP, with customers owning the tuned weights (lead); Ai2's early look at the next Olmo, a 72.6 billion parameter mixture-of-experts model pretrained on Google Cloud TPU v4; the UK AI Security Institute's first three voluntary technical best practices for frontier AI development; the University of Basel's Basil 1B diffusion language model trained from scratch on 89 billion tokens; and Opera adding WebMCP page-tools support to four browsers. Nothing published on the site today covers any of these, and no earlier check on 10 December produced a story.",
+  "derived": [
+    "Palantir: Inkling 2 Small and Inkling 2 Mini are the two models named in the release, so the AIP catalogue described here is two models.",
+    "Ai2: 4.1 billion of 72.6 billion parameters active per token is about 5.6 per cent of the model, from 4.1 / 72.6 = 0.056.",
+    "Ai2: 14 trillion tokens over 17.8 days is about 786.5 billion tokens per day, from 14000000000000 / 17.8 = 786516853932.",
+    "Ai2: of 422 wall-clock hours, 406.5 / 422 = 96.3 per cent went to training steps.",
+    "Basil: the unweighted average of 71.6, 47.6, 37.0 and 42.7 is 49.725, reported by the lab as 49.71.",
+    "Basil: 2 trillion tokens divided by 89 billion tokens is about 22.5 times, which the lab rounds to at least 22 times.",
+    "Basil: 1,900 GPU-hours split as about 1,500 for pre-training and fine-tuning and about 410 for reinforcement learning.",
+    "UK AISI: three technical best practices were published, each marked version 1.0 as a document for discussion.",
+    "Basil: the spread between its best and worst benchmark is 71.6 minus 37.0 = 34.6 points, about 35."
+  ],
+  "stories": [
+    {
+      "slug": "palantir-thinking-machines-inkling-tinker-aip",
+      "channel": "ai",
+      "lead": true,
+      "research": false,
+      "angle": "Palantir and Thinking Machines Lab put open-weights Inkling models and the Tinker fine-tuning service inside Palantir AIP, with the commercial customer keeping the fine-tuned weights",
+      "facts": [
+        "Palantir Technologies Inc. (NASDAQ: PLTR) and Thinking Machines Lab, Inc. announced on 10 December 2026 a partnership that brings Thinking Machines' Inkling open-weights models and its Tinker fine-tuning platform to Palantir's commercial customers through the Palantir Artificial Intelligence Platform, or AIP.",
+        "The companies made the announcement at AIPCon, Palantir's flagship customer conference.",
+        "Thinking Machines Lab ships open-weights Inkling models and offers Tinker, a managed platform for fine-tuning models on customers' own data.",
+        "Under the partnership, customers curate decision traces into training sets in Palantir Foundry, use that data to fine-tune an Inkling model on Tinker, and run the resulting model in AIP under the permissions and audit controls they already use.",
+        "The customer owns the fine-tuned model weights, and the underlying data, traces and other assets, according to the release.",
+        "Palantir's Ontology records how people and agents make decisions across an organisation, and those records are what the release calls decision traces.",
+        "At AIPCon the companies demonstrated the workflow with a wildfire prevention example built around a utility's public safety power shutoff decisions.",
+        "The release names clinical operations in hospitals, material allocation in supply chains and underwriting in insurance as other areas where the same workflow applies.",
+        "Inkling 2 Small and Inkling 2 Mini are available in AIP today, according to the release.",
+        "Tinker will be offered to commercial customers who opt in.",
+        "The release states that Thinking Machines Lab was founded on the belief that people should be able to work alongside AI systems that they adapt and own.",
+        "The release gives no pricing, no customer names, no number of models trained and no performance figures for the fine-tuned models."
+      ],
+      "sources": [
+        {
+          "title": "Palantir and Thinking Machines Lab Partner to Enable Commercial Customers to Train and Own Their AI Models",
+          "url": "https://investors.palantir.com/news-details/2026/Palantir-and-Thinking-Machines-Lab-Partner-to-Enable-Commercial-Customers-to-Train-and-Own-Their-AI-Models",
+          "publisher": "Palantir Technologies",
+          "published": "2026-12-10"
+        },
+        {
+          "title": "Palantir and Thinking Machines Lab Partner to Enable Commercial Customers to Train and Own Their AI Models",
+          "url": "https://www.businesswire.com/news/home/20261210962984/en/",
+          "publisher": "Business Wire",
+          "published": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "slug": "ai2-next-olmo-72-6b-moe-tpu-v4",
+      "channel": "llm",
+      "lead": false,
+      "research": false,
+      "angle": "Ai2 previews the next Olmo as a 72.6 billion parameter mixture-of-experts model pretrained on Google Cloud TPU v4 in 17.8 days, claiming parity with Olmo 3 32B at roughly 70 per cent less training compute",
+      "facts": [
+        "Ai2 shared an early look at the next version of Olmo at NeurIPS 2026 in Atlanta, in collaboration with Google Cloud, presenting at Google's booth, number 316, on 10 December 2026 at 10:00am Eastern time.",
+        "The model is a mixture-of-experts model with 72.6 billion total parameters and 4.1 billion active per token.",
+        "Ai2 pretrained it on 14 trillion tokens in 17.8 days using a single slice of 3,072 Cloud TPU v4 chips.",
+        "In preliminary evaluations the model performed on par with or better than Olmo 3 32B while using roughly 70 per cent less training compute, according to Ai2.",
+        "Each mixture-of-experts layer routes a token to 8 of its 256 routed experts, plus a shared expert that processes every token.",
+        "Every eighth layer uses full attention and the remaining layers use Kimi Delta Attention, a form of linear attention that keeps a fixed-size summary of earlier tokens.",
+        "Of 422 wall-clock hours of pretraining, 406.5 hours went to training steps, 7.0 hours to checkpointing and evaluation and 8.4 hours to recovery from unplanned restarts.",
+        "Peak model FLOPs utilisation rose from 12 per cent in early October to about 30 per cent on the final pretraining run.",
+        "Ai2 converted checkpoints between its PyTorch-based Olmo-core trainer and Google Cloud's MaxText trainer and found matching loss curves and evaluation results before scaling up.",
+        "Ai2 designed the architecture, built the Dolma training data and developed the training recipe and evaluations; Google Cloud supplied the TPU capacity and collaborated on hardware-aware architecture co-design, including ablations on expert granularity and the 7:1 hybrid attention ratio.",
+        "Six days into pretraining Ai2 changed its routing strategy so that the expert pool for each token was selected only from text the model had already seen, after finding that document-level expert selection hurt performance on early tokens and short documents.",
+        "Pretraining finished on 18 November 2026; mid-training and supervised fine-tuning ran on the same TPU slice, and reinforcement learning is now underway.",
+        "Ai2 is targeting an early 2027 release and has not published full benchmark results, context window or serving costs.",
+        "Researchers can request early access to checkpoints for noncommercial research.",
+        "Every Olmo release since February 2024 has included its weights, training data and code, according to Ai2.",
+        "Iz Beltagy, director of AI research at Ai2, said: \"Our goal with Olmo has always been to democratize understanding of how language models are built, and allow the community to develop new approaches of their own.\""
+      ],
+      "sources": [
+        {
+          "title": "Training the next Olmo with Google Cloud TPUs",
+          "url": "https://allenai.org/blog/google-cloud-neurips",
+          "publisher": "Ai2",
+          "published": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "slug": "uk-aisi-frontier-ai-best-practice-drafts",
+      "channel": "technology",
+      "lead": false,
+      "research": false,
+      "angle": "The UK AI Security Institute published the first three voluntary technical best practices for frontier AI development, ahead of the G20 summit in Miami",
+      "facts": [
+        "The UK's AI Security Institute published the first versions of three voluntary technical best practices for frontier AI development on 10 December 2026.",
+        "The three documents cover monitoring of high-risk internal deployments, transparency about AI research and development automation, and risk documentation for high-stakes activities.",
+        "Each document is marked version 1.0 and published as a document for discussion rather than a final product.",
+        "The government said the practices are not binding rules and create no new legal obligations.",
+        "They were developed following engagement with Anthropic, Google DeepMind, Meta and OpenAI, with input on earlier drafts from METR and Guidelight AI Standards.",
+        "Each practice asks developers to state testable safety claims, justify them with evidence and independent verification, and share claims and evidence with governments and the public as far as security and commercial sensitivity allow.",
+        "The monitoring practice covers training, evaluation and internal deployment at frontier developers, and states that external deployment is outside the scope of this version.",
+        "The transparency practice proposes consistent measures covering how fast capabilities are improving, how much of AI research and development is automated, and how developers would respond if progress accelerated.",
+        "The risk documentation practice asks developers to document the risks and safeguards of a high-stakes activity before it starts, have the assessment independently reviewed, and make a named senior person accountable for accepting the risk.",
+        "AISI said that following the practices would not on its own be enough to manage frontier AI risks and would not certify a developer as safe.",
+        "The documents were published a week before the G20 summit in Miami, and support commitments in the White House Accord on Super Intelligence and the earlier Bletchley Declaration.",
+        "On 30 November 2026 the Prime Minister set out a core principle that humans must remain in control of AI, with four guardrails, and the government plans to push for a Manchester Compact on AI when the UK takes the G20 presidency.",
+        "UK AI Minister Kanishka Narayan said: \"Last week, the Prime Minister drew his line in the sand: humans must stay in control of AI. Today is about starting the hard work, of finding the practical solutions that make it possible.\"",
+        "AISI said it will refine the drafts over the coming months with frontier AI companies, government partners and independent experts."
+      ],
+      "sources": [
+        {
+          "title": "UK drives global conversation on AI safety as AISI sets out best practice",
+          "url": "https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice",
+          "publisher": "GOV.UK",
+          "published": "2026-12-10"
+        },
+        {
+          "title": "Towards safer frontier AI development: our first technical best practices",
+          "url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices",
+          "publisher": "AI Security Institute",
+          "published": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "slug": "basil-1b-basel-diffusion-language-model",
+      "channel": "ml",
+      "lead": false,
+      "research": true,
+      "paper": {
+        "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+        "url": "https://basil.rhinelab.ai"
+      },
+      "angle": "Researchers at the University of Basel trained a one-billion-parameter diffusion language model from scratch on 89 billion tokens and report parity with similarly sized models at a fraction of the data",
+      "facts": [
+        "Researchers in the Rhine AI Lab at the University of Basel developed Basil 1B, a diffusion language model for reasoning, and announced it on 10 December 2026.",
+        "Basil 1B is a looped uniform block diffusion language model with 1,000,251,648 parameters, trained from random weights with no pretrained weights in its lineage.",
+        "It was trained from scratch on about 89 billion tokens in about 1,900 GPU-hours, at roughly 2.0 to 2.1 times 10 to the 21st power FLOPs.",
+        "About 1,500 of those GPU-hours went to pretraining and fine-tuning on the 89 billion tokens and about 410 to reinforcement learning.",
+        "On the full GSM8K, MATH-500, MBPP and HumanEval test sets the recommended FP8 checkpoint scores 71.6, 47.6, 37.0 and 42.7 per cent respectively, for an unweighted average of 49.71 per cent.",
+        "That configuration generates 1,185 tokens per second on a single NVIDIA H200 with batch size 1.",
+        "A companion checkpoint, Basil 1B TSD, reaches 1,459 tokens per second at its fastest setting.",
+        "The lab says the average is level with Gemma-3-1B at 48.2 per cent, and that every model in its comparison was trained on at least 2 trillion tokens, at least 22 times more data than Basil.",
+        "The architecture has a 2-block prelude, a 5-block core reused up to four times and a 7-block coda, for 14 physical layers and 29 block executions per forward pass, with a block size of 32 tokens.",
+        "Basil generates text left to right in blocks of 32 tokens; each block starts as random tokens, the model commits the position it is most confident about at every pass and re-predicts the rest.",
+        "The team released the weights and inference code publicly, including on Hugging Face.",
+        "The lab is looking for partners in pharmaceutical research, chemistry, finance and other fields to build specialised versions trained on each field's own data.",
+        "The reported scores are the lab's own measurements and have not been independently audited; the token counts for the comparison models are the lab's estimates rather than figures copied from other developers' training logs.",
+        "The benchmarks cover grade-school mathematics, competition mathematics, short Python problems and function-level code generation, and the lab's material does not report results on long-horizon agentic tasks, multilingual evaluation or safety testing."
+      ],
+      "sources": [
+        {
+          "title": "Basil 1B: An AI large language model from Basel for math and coding",
+          "url": "https://unibas.ch/en/News-Events/News/Uni-Research/Basil-1B-Basel-AI-Model-for-Math-Code-Diffusion-Reasoning-data-efficient.html",
+          "publisher": "University of Basel",
+          "published": "2026-12-10"
+        },
+        {
+          "title": "Basil 1B",
+          "url": "https://basil.rhinelab.ai",
+          "publisher": "Rhine AI Lab, University of Basel",
+          "published": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "slug": "opera-webmcp-page-tools-four-browsers",
+      "channel": "technology",
+      "lead": false,
+      "research": false,
+      "angle": "Opera becomes the first browser maker to let its built-in AI call tools that websites declare on the page, using the draft WebMCP standard",
+      "facts": [
+        "Opera announced on 10 December 2026 that its built-in AI can work with AI tools that websites provide, through WebMCP, in Opera One, Opera GX, Opera Air and Opera Neon.",
+        "Opera AI and Neon Chat are the built-in AI chats in Opera's browsers and can now interact with a website's own declared tools rather than only reading page content.",
+        "WebMCP is a draft standard proposed for standardisation in the World Wide Web Consortium and is not an Opera technology.",
+        "WebMCP differs from the Model Context Protocol used to connect AI systems to company backends: the website declares tools on the page and the AI uses them in the page the user has opened.",
+        "Opera says the AI does not get access to the user's login or cookies through WebMCP.",
+        "When a page offers WebMCP tools, Opera's browsers show an indication in the chat, and users can ask what the page can do or ask it to perform a task such as searching for a product.",
+        "Tools that act on the page rather than read it request the user's permission each time by default, according to the release.",
+        "Neon users can also use page tools with voice mode.",
+        "Using page tools with Local AI requires turning on Web AI first, and local AI performance depends on the user's hardware.",
+        "Opera published 11 interactive examples and games at next.opera.com for users and developers to try.",
+        "Opera says WebMCP is still early and not many web pages support it yet, though a growing number of e-commerce sites have declared tools; a list of live sites is tracked at webmcp.com.",
+        "Monika Kurczynska, AI research and development lead at Opera, said: \"WebMCP changes how AI works with a page. Instead of guessing from what's on the screen, it uses the tools the site itself provides, with both cloud and local models.\"",
+        "Opera described this as its first step with WebMCP and said more is to come."
+      ],
+      "sources": [
+        {
+          "title": "Opera is the first browser company to let its built-in AI work with websites' AI tools through WebMCP",
+          "url": "https://prnewswire.com/news-releases/opera-is-the-first-browser-company-to-let-its-built-in-ai-work-with-websites-ai-tools-through-webmcp-302963470.html",
+          "publisher": "PR Newswire",
+          "published": "2026-12-10"
+        }
+      ]
+    }
+  ]
+}
