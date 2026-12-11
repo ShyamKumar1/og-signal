@@ -1,0 +1,235 @@
+{
+  "edition": "afternoon",
+  "date": "2026-12-11",
+  "timezone": "Asia/Kolkata",
+  "note": "Published 2026-12-11T14:20:00+05:30 on every story. Five stories gathered on 11 December 2026 from the previous evening and morning: Google DeepMind's AlphaFold Kinome and the preprint behind it (lead); Kakao's open-weight Kanana-2-o-1.3b on-device omnimodal model; a Hong Kong-led arXiv preprint on converting pretrained autoregressive models into semi-continuous diffusion language models; Google's Gemini Transcribe 1 and Gemini Transcribe Live 1 speech models; and Grafana Labs' open-weight observability model O11y-1 Flash with its Gavel-1 judge models. Nothing published on the site today covers any of these, and no earlier check on 11 December produced a story.",
+  "derived": [
+    "AlphaFold Kinome: a median true-kinase rank of 12 against 33 for peptide screens is 12 / 33 = 0.364, so the list is about 63.6 per cent shorter, which DeepMind rounds to nearly two-thirds.",
+    "AlphaFold Kinome: 154,683,151 predictions over 1,303 kinases is about 118,714 site predictions per kinase, from 154683151 / 1303 = 118713.9.",
+    "Kakao: the listed components add up to 1.29 + 0.0987 + 0.0068 + 0.122 + 0.011 = 1.5285 billion parameters, which the model card rounds to 1.53 billion.",
+    "Kakao: 74.1 minus 65.6 is a 8.5 point gap between the Korean image and Korean audio scores.",
+    "SC-dLLM: 1.1 billion tokens is one forty-first of about 45.1 billion tokens, from 1100000000 * 41 = 45100000000, which is the ELF OpenWebText training budget the paper compares against.",
+    "SC-dLLM: the overall score gap between the 7B model and the 1.5B model is 63.89 - 46.8 = 17.09 points.",
+    "Gemini Transcribe: 2.6 per cent falling to 2.2 per cent is a 0.4 percentage point reduction.",
+    "Gemini Transcribe: 19 of 25 languages below 5 per cent error is 19 / 25 = 76 per cent of the tested languages.",
+    "Grafana: 52 of 64 tasks is 52 / 64 = 81.25 per cent, and 41 of 64 is 41 / 64 = 64.06 per cent, a gap of 17.19 percentage points.",
+    "Grafana: Gavel-1 at 88.2 against Haiku 5.5 at 66.0 is a 22.2 point gap, which Grafana describes as 22 points."
+  ],
+  "stories": [
+    {
+      "slug": "alphafold-kinome-kinase-signalling-network",
+      "channel": "ai",
+      "lead": true,
+      "research": true,
+      "paper": {
+        "title": "Structure-based prediction of kinase signalling across evolution",
+        "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf"
+      },
+      "angle": "DeepMind releases a model that predicts which kinase phosphorylates which protein site, putting 154.7 million predictions into the AlphaFold Database while the peer-reviewed paper, the code and the weights are still to come",
+      "facts": [
+        "Google DeepMind introduced AlphaFold Kinome on 10 December 2026, a molecular biology model built on AlphaFold 3 that predicts which kinase enzymes phosphorylate which sites on target proteins.",
+        "Kinases attach chemical phosphate tags to specific residues on proteins, changing their activity, localisation and interactions in response to cues such as temperature, lack of food, cell stress and DNA damage.",
+        "More than 90 per cent of known phosphorylation sites sit on serine or threonine residues, according to the preprint.",
+        "The responsible kinase is unknown for more than 95 per cent of known phosphorylation sites, according to the preprint, which is the gap the model is meant to close.",
+        "The model represents the kinase, the full-length target protein and the chemical cofactors the reaction needs together in three dimensions, and gives each kinase and site pair an interaction probability.",
+        "The preprint names the cofactors as a magnesium ion and ADP.",
+        "Because the model scores the whole protein rather than a short peptide, it can pick up docking contacts far from the phosphorylation site.",
+        "DeepMind evaluated the model on 617 held-out human phosphorylation sites against all 372 catalytically competent human serine and threonine kinases.",
+        "On that test the median rank of the true kinase was 12 for AlphaFold Kinome, 33 for peptide-based position-specific scoring matrix screens, 44 for KolossuS, 46 for DARKIN, 100 for a frozen-trunk AlphaFold 3 Pairformer probe and 131 for an AlphaFold 3 interface-predicted-aligned-error baseline.",
+        "DeepMind says the top 12 result against the top 33 of wet-lab peptide screening would cut the typical shortlist of candidates a biologist needs to test by nearly two-thirds.",
+        "Each prediction carries a pairwise interaction probability and a site trust score, and the trust score sorts sites into five tiers from Very Low to Very High.",
+        "The top four trust tiers contain roughly 80 per cent of catalogued human protein sites.",
+        "In the Very High trust tier the true kinase reaches a median rank of 5.",
+        "On Very Low trust sites the score is designed to flag predictions for abstention rather than push a weak guess, and low trust scores correlated with noisy mass-spectrometry detections.",
+        "The model was trained only on human and mouse data, and in fission yeast it placed the true kinase at a median rank of 4 across 109 active yeast kinases without further training.",
+        "With Sir Paul Nurse's lab at the Francis Crick Institute, live-cell experiments confirmed newly predicted targets of the cell-division kinase Ark1 in fission yeast.",
+        "With EMBL's European Bioinformatics Institute, DeepMind released 154,683,151 kinase and site predictions covering 548,045 sites and 1,303 kinases across six species: human, mouse, fruit fly, nematode worm, budding yeast and fission yeast.",
+        "The predictions are free for non-commercial research in the AlphaFold Database under a CC BY-NC 4.0 licence.",
+        "DeepMind also published an AlphaFold Kinome Science Skill for Google Antigravity.",
+        "The preprint has 18 authors from Google DeepMind and the Francis Crick Institute, including Demis Hassabis, John Jumper and Paul Nurse.",
+        "The preprint states that the full manuscript is still under peer review, and that complete methodological details, code and model weights will be released on final publication.",
+        "The model itself, its weights and its code have not been released.",
+        "The blog post announcing the model is dated 10 December 2026."
+      ],
+      "sources": [
+        {
+          "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+          "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+          "publisher": "Google DeepMind",
+          "published": "2026-12-10"
+        },
+        {
+          "title": "Structure-based prediction of kinase signalling across evolution",
+          "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf",
+          "publisher": "Google DeepMind preprint",
+          "published": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "slug": "kakao-kanana-2-o-on-device-omnimodal",
+      "channel": "llm",
+      "lead": false,
+      "angle": "Kakao puts a 1.53 billion parameter model that reads text, images and audio on Hugging Face under a commercial-use licence, with a quantised branch and a draft model for speculative decoding",
+      "facts": [
+        "Kakao released kanana-2-o-1.3b as open weights on Hugging Face on 11 December 2026.",
+        "The model takes text, image and audio input in a single request and responds in text, and supports Korean and English.",
+        "The release is about 1.53 billion parameters in total, made up of a 1.29 billion parameter language model, a 98.7 million parameter vision encoder, a 122 million parameter audio encoder, a 6.8 million parameter vision projector and an 11 million parameter audio projector.",
+        "The model is built on Kakao's kanana-2-1.3b-instruct language model with its tiny vision and audio encoders.",
+        "Kakao also published a 4-bit W4A16 quantised checkpoint that it says reduces memory use to about one third.",
+        "Kakao published a third checkpoint, kanana-2-o-1.3b-dflash2, a draft model of about 259 million parameters for speculative decoding.",
+        "The model transcribes and translates between Korean and English while audio is still arriving, emitting text in short blocks for live captions and interpretation.",
+        "It transcribes conversations of up to 7 speakers and up to 20 minutes with speaker labels and timestamps.",
+        "Functions can be called from typed or spoken requests through the standard OpenAI tools interface.",
+        "Kakao says inference on the device means photos and audio do not have to be sent to an external server, and the model works where network connections are unstable.",
+        "In Kakao's internal evaluation of 52 benchmark items across six categories, the model scored 74.1 on Korean image understanding and 65.6 on Korean audio understanding, the highest averages among the models compared.",
+        "The Korean image score was 13.1 points above Naver's HyperCLOVAX-SEED-Omni-8B, and the Korean audio score was 0.3 points above Krafton's Raon-Speech-9B.",
+        "On the model card's general benchmarks against LiquidAI's LFM3-Omni-2B, the model scored 45.11 on MMMU, 29.71 on MMMU-Pro, 68.30 on MathVista mini, 92.08 on ScienceQA, 74.23 on MMBench English and 69.80 on RealWorldQA.",
+        "On text benchmarks against the same 2 billion parameter comparison model it scored 6.71 on MT-Bench, 6.64 on KoMT-Bench, 36.67 on IFBench, 71.52 on BFCL-v3 live, 66.14 on MBPP, 57.76 on GSM-Plus, 39.44 on KMMLU, 42.61 on HAERAE-Bench and 14.35 on KoSimpleQA.",
+        "The model weights are released under the Kanana Open License, which allows commercial use under set conditions.",
+        "Kakao says safety evaluations were run on the original BF16 model and the quantised version was not evaluated separately.",
+        "The model card says the model is not designed for medical, legal or other high-stakes domains, and is not intended for identifying people from images or voice.",
+        "Kakao's Noh Byung-seok, who leads performance on its unified foundation models, said the company developed every component in-house, from the vision and audio encoders to the audio tokenizer, decoder and speech synthesis module, and optimised them for Korean.",
+        "Kakao said in October 2026 at its if(kakao)26 developer event that it would release the components of its omnimodal model in stages, publishing a vision encoder in October and an audio encoder in December before the combined model.",
+        "Kakao says it plans to improve real-time transcription, translation accuracy and response latency, and to apply the model in its own services."
+      ],
+      "sources": [
+        {
+          "title": "카카오, 온디바이스 옴니모달 AI 모델 오픈소스 공개…기기에서 텍스트·이미지·음성 이해",
+          "url": "https://www.kakaocorp.com/page/detail/12224",
+          "publisher": "Kakao",
+          "published": "2026-12-11"
+        },
+        {
+          "title": "kakaocorp/kanana-2-o-1.3b model card",
+          "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+          "publisher": "Hugging Face",
+          "published": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "slug": "sc-dllm-semi-continuous-diffusion-conversion",
+      "channel": "ml",
+      "lead": false,
+      "research": true,
+      "paper": {
+        "title": "Into the Continuum: Efficient Semi-Continuous Diffusion LLMs",
+        "venue": "arXiv preprint",
+        "id": "arXiv:2612.16310",
+        "url": "https://arxiv.org/abs/2612.16310"
+      },
+      "angle": "A preprint says a pretrained autoregressive model can be turned into a blockwise semi-continuous diffusion model with roughly 1.1 billion extra training tokens, and reports modest throughput gains on two code benchmarks",
+      "facts": [
+        "The preprint is titled Into the Continuum: Efficient Semi-Continuous Diffusion LLMs, by Xinyang Zhou, Zigeng Chen, Qi Li and Xinchao Wang.",
+        "It was submitted to arXiv on 10 December 2026 and is listed under computation and language.",
+        "The authors present SC-dLLM and describe it as the first low-data conversion of pretrained autoregressive language models to blockwise continuous-state generation.",
+        "The method combines joint endpoint reconstruction with interior denoising so that one predictor handles masked inputs, continuous states and clean-token context.",
+        "Each block starts from discrete masks, unresolved predictions are refined through stochastic continuous states, and confident predictions are committed to discrete tokens.",
+        "The 7B conversion used about 1.1 billion additional training tokens, which the paper puts at about one forty-first of the OpenWebText training budget used by ELF, an earlier diffusion language model.",
+        "Across seven benchmarks covering code generation, mathematics, instruction following and knowledge-intensive question answering, the authors report overall scores of 46.8 for their 1.5B model and 63.89 for their 7B model.",
+        "The authors say those scores beat the autoregressive models they started from, autoregressive fine-tuning controls, Fast-dLLM v2 and Fast-dLLM v2-FT.",
+        "On HumanEval Plus the 7B model beats Fast-dLLM v2 by 1.83 points at 1.27 times the throughput.",
+        "On MBPP Plus the 7B model beats Fast-dLLM v2 by 8.47 points at 1.14 times the throughput.",
+        "The paper links code at github.com/xyangzhou/SC-dLLM and checkpoints at huggingface.co/xyangzhou/SC-dLLM.",
+        "The reported comparisons in the abstract are against the autoregressive initialisers, fine-tuning controls and two Fast-dLLM variants; no comparison against production autoregressive models from major labs appears in the abstract.",
+        "The paper reports results for two model sizes, 1.5B and 7B.",
+        "The authors do not report wall-clock cost or training cost in the abstract, only the additional token budget.",
+        "The abstract describes throughput gains of 1.27 times and 1.14 times, measured on HumanEval Plus and MBPP Plus."
+      ],
+      "sources": [
+        {
+          "title": "Into the Continuum: Efficient Semi-Continuous Diffusion LLMs",
+          "url": "https://arxiv.org/abs/2612.16310",
+          "publisher": "arXiv",
+          "published": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "slug": "gemini-transcribe-1-live-1-speech-models",
+      "channel": "ai",
+      "lead": false,
+      "angle": "Google ships batch and streaming speech-to-text models with lower word error rates, custom vocabulary and a wider rollout into YouTube captions",
+      "facts": [
+        "Google announced Gemini Transcribe Live 1 and Gemini Transcribe 1 on 10 December 2026.",
+        "Google describes them as the first Gemini Audio models to use a new naming system, replacing the Gemini 3.5 Transcribe names.",
+        "Gemini Transcribe Live 1 handles real-time streaming for cascaded voice agents and live phone calls, including compressed 8 kHz telephony audio.",
+        "Google says Live 1 has stronger recognition for short, noisy spoken replies and for alphanumeric strings such as account codes.",
+        "Gemini Transcribe 1 handles batch transcription of pre-recorded audio up to 8 hours long in one request.",
+        "Transcribe 1 returns word-level timestamps and can label up to 8 speakers on recordings under 15 minutes.",
+        "Transcribe 1 supports 93 languages and Live 1 supports 88 languages.",
+        "Both models accept up to 1,000 custom terms for contextual biasing.",
+        "Google says Transcribe 1 processes pre-recorded audio about 30 per cent faster than Gemini 3.5 Transcribe.",
+        "On Voice Arena, Google says Live 1 ranks first for streaming on both word error rate and entity accuracy, and third for pre-recorded audio.",
+        "On Artificial Analysis, Google cites a 2.6 per cent streaming word error rate for Live 1, third overall, and 2.2 per cent for Transcribe 1 on non-streaming audio, down from 2.6 per cent for Gemini 3.5 Transcribe.",
+        "On FLEURS, Google says both models deliver low error rates across 25 major languages, with 19 below 5 per cent word or character error rate.",
+        "Both models identify and return language tags for the spoken audio so applications can route calls or apply regional formatting without manual language selection.",
+        "Google says Live 1 holds up on the Simple Voice Queries streaming benchmark across 12 locales, staying close to its clean-speech accuracy under background noise.",
+        "Pipecat, Agora, LiveKit and Stream are integrating Gemini Transcribe Live 1, according to Google.",
+        "Developers can use both models through the Gemini API and Google AI Studio, and enterprises get general availability in Gemini for business through the API and console.",
+        "For consumers the models are live in the Gemini app and in YouTube automatic captions on all videos including Shorts, and are rolling out on Chrome and Google Antigravity.",
+        "Google says the published word error rates come from external benchmarks and its own comparisons; they are vendor-reported figures."
+      ],
+      "sources": [
+        {
+          "title": "Gemini Transcribe 1: Higher-accuracy AI speech-to-text",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "publisher": "Google",
+          "published": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "slug": "grafana-o11y-1-flash-gavel-1-open-weights",
+      "channel": "technology",
+      "lead": false,
+      "angle": "Grafana Labs fine-tunes a 27 billion parameter model for dashboards and incident work and releases it under Apache 2.0, alongside small judge models that score whether an AI agent did the job",
+      "facts": [
+        "Grafana Labs introduced Grafana O11y-1 Flash and the Grafana Gavel-1 family of decision models on 10 December 2026.",
+        "O11y-1 Flash is a fine-tune of Qwen3.8-27B, a 27 billion parameter open-weight vision-language model.",
+        "Grafana trained it on 11,976 assistant-turn examples drawn from complete agent sessions generated by running Grafana Assistant through internal evaluation tasks with synthetic data.",
+        "The weights are published in BF16 and FP8 versions on Hugging Face under Apache 2.0, the same licence as the base model.",
+        "The model is self-hosted only. It is not available in Grafana Cloud and Grafana Assistant does not use it.",
+        "It is designed to work through the open-source Grafana MCP server, which gives an agent tools to query Grafana and its data sources.",
+        "Grafana says the model is designed for research and development and that its output should be validated before anyone acts on it.",
+        "The model is tuned for teams running the LGTM stack of Loki, Grafana, Tempo and Mimir.",
+        "On Grafana's o11y-bench, a public benchmark of 64 dashboarding, investigation, query and Grafana API tasks, O11y-1 Flash solved 52 tasks in all three attempts, or 81.3 per cent.",
+        "The highest-ranking Qwen3.8-27B result on the o11y-bench 1.1 leaderboard solved 41 of 64 tasks in all three attempts, or 64.1 per cent.",
+        "Grafana excluded o11y-bench from the fine-tuning data.",
+        "Grafana says O11y-1 Flash performs comparably to open models 20 to 100 times larger, including Kimi-K3 at 2.8 trillion parameters.",
+        "Grafana says the base model and the fine-tune were served through different providers, so the comparison does not fully isolate the effect of the weights, and that the benchmark covers a limited set of tasks.",
+        "Grafana reports that some tasks regressed and that the FP8 checkpoint has not yet completed a full o11y-bench run.",
+        "O11y-1 Flash scored 79 on IFBench and 30.2 on Humanity's Last Exam, against 79.5 and 30.8 reported for Qwen3.8-27B, differences Grafana calls within evaluation noise.",
+        "The Gavel-1 family reads AI agent conversations and returns the likelihood that the agent failed, partly succeeded or passed.",
+        "The largest model, Gavel-1, is fine-tuned from Perplexity's Decider 1.3 and is in private preview in Grafana Cloud Agent Observability.",
+        "Gavel-1 Flash, about 5 billion parameters and fine-tuned from Decider Flash 1.3, and Gavel-1 Nano, about 2 billion parameters and fine-tuned from d3-nano, are open weight under Apache 2.0.",
+        "On JudgeBench, Grafana's internal test of hundreds of sessions across 94 tasks, the largest Gavel-1 scored 88.2 on a 100-point scale against 66.0 for Claude Haiku 5.5.",
+        "Grafana says Gavel-1 scored 22 points higher than its previous decision model at less than a quarter of the cost per session and more than 4 times the speed.",
+        "On the hardest sessions in JudgeBench, Gavel-1 scored 90.7 against 50.3 for Haiku 5.5.",
+        "Grafana notes that JudgeBench is an internal benchmark whose scores cannot be independently reproduced.",
+        "Grafana was already using Gavel-1 internally to judge its own agent conversations with Agent Observability."
+      ],
+      "sources": [
+        {
+          "title": "Grafana Labs Introduces Specialized Open Weight and Decision Models for Observability to Help Teams Run and Trust AI Agents",
+          "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+          "publisher": "Grafana Labs",
+          "published": "2026-12-10"
+        },
+        {
+          "title": "Introducing Grafana O11y-1 Flash: an open weight model for OSS observability",
+          "url": "https://grafana.com/blog/introducing-grafana-o11y-1-flash/",
+          "publisher": "Grafana Labs",
+          "published": "2026-12-10"
+        },
+        {
+          "title": "Introducing Grafana Gavel-1: a decision model for observing your AI agents in Grafana Cloud and beyond",
+          "url": "https://grafana.com/blog/introducing-gavel-1/",
+          "publisher": "Grafana Labs",
+          "published": "2026-12-10"
+        }
+      ]
+    }
+  ]
+}
