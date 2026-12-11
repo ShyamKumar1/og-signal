@@ -9,7 +9,7 @@ export const SITE = {
   timezone: 'Asia/Kolkata',
 } as const;
 
-export type ChannelSlug = 'ai' | 'llm' | 'ml' | 'technology';
+export type ChannelSlug = 'ai' | 'llm' | 'ml' | 'technology' | 'open-source';
 
 export const CHANNELS: Record<
   ChannelSlug,
@@ -38,6 +38,12 @@ export const CHANNELS: Record<
     label: 'Technology',
     short: 'Tech',
     blurb: 'Chips, data centres, platforms and the industry around the models.',
+  },
+  'open-source': {
+    slug: 'open-source',
+    label: 'Open Source',
+    short: 'OSS',
+    blurb: 'The repositories worth reading, explained from first principles.',
   },
 };
 

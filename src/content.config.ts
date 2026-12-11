@@ -25,7 +25,7 @@ const stories = defineCollection({
   schema: z.object({
     title: z.string().min(12).max(110),
     dek: z.string().min(30).max(260),
-    channel: z.enum(['ai', 'llm', 'ml', 'technology']),
+    channel: z.enum(['ai', 'llm', 'ml', 'technology', 'open-source']),
     research: z.boolean().default(false),
     paper: paperSchema.optional(),
     publishedAt: z.coerce.date(),

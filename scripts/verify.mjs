@@ -40,7 +40,7 @@ const BANNED = [
 ];
 
 const REQUIRED = ['title', 'dek', 'channel', 'publishedAt', 'readingTime', 'tags', 'sources'];
-const CHANNELS = ['ai', 'llm', 'ml', 'technology'];
+const CHANNELS = ['ai', 'llm', 'ml', 'technology', 'open-source'];
 
 const errors = [];
 const warnings = [];

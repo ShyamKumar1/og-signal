@@ -665,6 +665,11 @@ const schema = {
     overflow: hidden;
   }
 
+  /* An odd number of topics leaves one cell alone on the last row. */
+  .topic:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .topic {
     display: grid;
     align-content: start;
@@ -982,7 +987,7 @@ const schema = {
 
 <script>
   const KEY = 'og-brief-filter';
-  const CHANNELS = ['ai', 'llm', 'ml', 'technology'];
+  const CHANNELS = ['ai', 'llm', 'ml', 'technology', 'open-source'];
 
   const initFilters = () => {
     const group = document.querySelector<HTMLElement>('[data-filters]');

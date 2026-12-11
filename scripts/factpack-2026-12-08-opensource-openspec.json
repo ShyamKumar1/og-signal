@@ -1,0 +1,68 @@
+{
+  "edition": "morning",
+  "date": "2026-12-08",
+  "timezone": "Asia/Kolkata",
+  "note": "Second filing, first article in the new Open Source category, written by hand rather than by the writer, and passed through the same gate. Published 2026-12-08T02:20:00+05:30. Explainer on OpenSpec, channel open-source, lead false.",
+  "derived": [
+    "The six named tools plus the thirty-three others on the compatibility page make thirty-nine supported tools: 6 + 33 = 39.",
+    "A story of this length reads in about five minutes at 220 words a minute: 1,100 / 220 = 5."
+  ],
+  "stories": [
+    {
+      "slug": "openspec-spec-driven-development-explained",
+      "channel": "open-source",
+      "lead": false,
+      "research": false,
+      "angle": "OpenSpec stores what software should do as versioned Markdown specs and makes every change a reviewed delta, so a coding agent and its human agree on behaviour before a file is edited",
+      "facts": [
+        "OpenSpec is an open-source spec-driven development framework published by Fission AI at github.com/Fission-AI/OpenSpec under the MIT licence.",
+        "The repository was created on 5 August 2025 and has 76,623 stars, 5,255 forks and 63 releases.",
+        "The current release is 2.3.0, listed on openspec.dev and reported by the CLI; the short form of the number is 2.3.",
+        "The npm package is @fission-ai/openspec and its weekly downloads are 1,271,329.",
+        "OpenSpec keeps the current truth of the system in openspec/specs/<capability>/spec.md, written as requirements with scenarios.",
+        "One planned change lives in openspec/changes/<name>/ and usually holds proposal.md, a specs/ folder of deltas, an optional design.md and tasks.md.",
+        "Finished changes move to openspec/changes/archive/, and archiving merges the change's deltas into the main specs.",
+        "Spec deltas are written as ADDED, MODIFIED and REMOVED requirements rather than as a rewrite of the whole spec.",
+        "Requirements use the words SHALL and SHOULD, and each requirement carries scenarios written with WHEN and THEN.",
+        "The command openspec list shows changes in progress, openspec list --specs shows the specs, openspec show <name> reads one, openspec validate <name> checks its shape, openspec status --change <name> reports where a change stands and openspec view opens a dashboard.",
+        "openspec init sets up a project and writes instruction files for the agent tools already in use.",
+        "Installation is a shell script at openspec.dev/cli/install.sh, or the npm package with Node 22.20.0 or newer, or the Homebrew formula openspec; the short form of the Node requirement is 22.20.",
+        "openspec config.yaml holds the project schema, context lines every agent reads and per-artifact rules.",
+        "On the compatibility page OpenSpec names six tools explicitly, Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and OpenCode, and links to others, 33 more, for 39 in total.",
+        "The README's worked example is a dark-mode feature: proposal.md records why and what, specs/ holds the requirement, design.md holds the technical approach and tasks.md holds an implementation checklist.",
+        "In that example the requirement states that the app SHALL let users switch between light and dark themes, defaulting to the system preference, and the scenario states that WHEN the user clicks the toggle THEN the app switches and persists the choice.",
+        "The workflow is explore, then propose, then apply-change, then an optional verify-change, then archive-change, exposed as slash commands in the agent.",
+        "OpenSpec describes its own philosophy as fluid rather than rigid, iterative rather than waterfall, and built for brownfield projects rather than only greenfield ones.",
+        "The framework is plain Markdown with no proprietary format, so specs diff and review like code.",
+        "Nothing in OpenSpec enforces a specification at runtime: verify-change is a review step performed by the agent, and archiving is a decision the team makes.",
+        "openspec update refreshes the installed skills after the CLI is upgraded, and openspec doctor reports configuration problems."
+      ],
+      "sources": [
+        {
+          "title": "Fission-AI/OpenSpec",
+          "url": "https://github.com/Fission-AI/OpenSpec",
+          "publisher": "GitHub",
+          "published": "2025-08-05"
+        },
+        {
+          "title": "OpenSpec — the spec framework for building the right thing",
+          "url": "https://openspec.dev/",
+          "publisher": "OpenSpec",
+          "published": "2026-12-08"
+        },
+        {
+          "title": "Installation — openspec CLI",
+          "url": "https://openspec.dev/docs/installation",
+          "publisher": "OpenSpec",
+          "published": "2026-12-08"
+        },
+        {
+          "title": "@fission-ai/openspec on npm",
+          "url": "https://www.npmjs.com/package/@fission-ai/openspec",
+          "publisher": "npm",
+          "published": "2026-11-09"
+        }
+      ]
+    }
+  ]
+}
