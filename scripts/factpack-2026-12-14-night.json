@@ -1,0 +1,223 @@
+{
+  "edition": "night",
+  "date": "2026-12-14",
+  "timezone": "Asia/Kolkata",
+  "note": "Story window 14 December 2026. publishedAt is the filing time, 2026-12-14T19:10:00+05:30. South Korea's national AI service is the lead. The slot label is bookkeeping only and never reaches the site.",
+  "derived": [
+    "South Korea: the 2027 budget line is about 250 billion won, of which about 170 billion won is for computing such as GPUs, leaving 250 - 170 = 80 billion won for everything else.",
+    "South Korea: 170 / 250 = 0.68, so about 68 per cent of the 2027 budget line is computing.",
+    "South Korea: Artificial Analysis scored the underlying models at 8 to 11 on its intelligence index against 65 for the top-ranked Anthropic model, so 11 / 65 = 0.169, about 17 per cent of that score at best.",
+    "DeepSeek: Terminal-Bench 4.1 rose from 39.2 on the 1017 checkpoint to 61.1, a gain of 61.1 - 39.2 = 21.9 points.",
+    "DeepSeek: Terminal-Bench Science went from 11.3 to 46.5, which is 46.5 / 11.3 = 4.12 times the earlier score.",
+    "DeepSeek: SWE-sweep went from 4.9 to 13.1, which is 13.1 / 4.9 = 2.67 times the earlier score.",
+    "DeepSeek: THU-ResearchMath went from 42.7 to 65.7, a gain of 65.7 - 42.7 = 23.0 points.",
+    "DeepSeek: on Terminal-Bench 4.1, 61.1 is 66.4 - 61.1 = 5.3 points behind Claude Opus 5.5 and 68.2 - 61.1 = 7.1 points behind Kimi K3.1 Pro.",
+    "DeepSeek: on THU-ResearchMath, 65.7 is 86.2 - 65.7 = 20.5 points behind GPT 6.2 Sol.",
+    "Omantel: the campus is planned at 150 MW with a first 50 MW phase, leaving 150 - 50 = 100 MW without a dated phase.",
+    "Omantel: 50 / 150 = 0.33, so the first phase is one third of the planned capacity.",
+    "Anticipated Feedback: the four B300 cards finished in 16.39 hours against 25.83 hours for AF, so the AF run took 25.83 / 16.39 = 1.58 times as long in wall-clock terms even though its per-step projection was 2.63 times faster.",
+    "Anticipated Feedback: 1.20411 / 1.14575 = 1.0509, matching the reported 5.09 per cent higher prediction loss for AF-124M.",
+    "Anticipated Feedback: four RTX 4090s at 19.09 GiB peak on the busiest card hold 4 x 19.09 = 76.36 GiB of weights and state.",
+    "AWS: 11.5 billion Singapore dollars through 2023 plus 12 billion from 2024 to 2028 is 11.5 + 12 = 23.5 billion Singapore dollars, which AWS rounds to more than 23 billion.",
+    "AWS: power usage effectiveness fell from 1.32 to 1.3, a fall of 1.32 - 1.3 = 0.02; water usage effectiveness fell from 1.68 to 1.57 litres per kilowatt hour, a fall of 0.11.",
+    "Anticipated Feedback: 76.36 GiB across four cards is 76 GiB to the nearest GiB.",
+    "AWS: a fall from 1.68 to 1.57 litres per kilowatt hour is 0.11 / 1.68 = 0.065, or 6.5 per cent in a year.",
+    "DeepSeek: the Hugging Face parameter count of 763.21 billion is 763 billion to the nearest billion.",
+    "DeepSeek: 61.5 - 61.1 = 0.4 points behind GPT 6.2 Sol on Terminal-Bench 4.1, and 61.1 - 56.6 = 4.5 points ahead of MiniMax M4."
+  ],
+  "stories": [
+    {
+      "slug": "south-korea-ai-for-all-national-service",
+      "channel": "ai",
+      "lead": true,
+      "angle": "A national AI service that reaches people by phone call, text message and television rather than through an app. The ministry's own comparison to foreign services is unusable, and the benchmark scores published by a third party put the underlying models far behind the frontier.",
+      "facts": [
+        "South Korea's Ministry of Science and ICT held a launch event for its national AI service, branded AI for All, at 14:00 on 14 December 2026 at the Pi Factory in Gwangjin-gu, Seoul.",
+        "The event was held jointly with SK Telecom, Kakao and KT, and about 300 people attended, including deputy prime minister and science minister Bae Kyung-hoon and the chief executives of the three companies.",
+        "The services open to the public at 10:00 on 15 December 2026 and are free of charge, according to the ministry and the programme website ai4all.go.kr.",
+        "SK Telecom's service is called A.ll and can be reached by calling or texting 1532-1000 without installing an application.",
+        "With the user's approval and identity verification, SK Telecom's agent can place calls on the user's behalf, obtain public certificates and book KTX high-speed rail tickets.",
+        "KT's service is called Eeum Cube and connects users to specialist agents in seven areas of daily life, including real estate, finance, education, welfare and public administration.",
+        "KT's service is reachable by dialling 100, through a television and through a mobile application.",
+        "Kakao's service is called TokTalk Doctor, runs inside the KakaoTalk messenger and is built on Kakao's Kanana model and LG AI Research's EXAONE model.",
+        "Kakao's agent can book KTX tickets, edit documents in the Hangul word processor, obtain certificates and reserve public facilities.",
+        "The ministry will run a public trial from 15 December to 30 December 2026, a period of 16 days, collecting feedback on accuracy, bias, safety and usefulness.",
+        "The public trial has two tracks: one for suggested improvements, centred on an AI Safety Guardians group of 80 people formed in November 2026, and one for documenting useful applications that is open to any citizen.",
+        "The government earmarked about 250 billion won for the service in its 2027 budget, including about 170 billion won for computing resources such as graphics processing units, Reuters reported.",
+        "Science minister Bae Kyung-hoon told a cabinet meeting in December that the service had reached a capability almost 90 per cent of the performance of paid foreign AI services, without naming the services or the criteria used.",
+        "Artificial Analysis, a model benchmarking platform, scored the models underlying the three services at between 8 and 11 on its intelligence index, against 65 for the top-ranked Anthropic model as of 14 December 2026, Reuters reported.",
+        "Bae said tokens, mileage or vouchers for users could be introduced only after the services move to paid or more advanced tiers, and that the commitment to provide the service free of charge was unchanged."
+      ],
+      "sources": [
+        {
+          "title": "국민과 함께 만들어 가는 '모두의 AI'가 여러분의 일상에 찾아옵니다 (AI for All launch release)",
+          "url": "https://msit.go.kr/bbs/md.do?bbsSeqNo=94&nttSeqNo=3188092",
+          "publisher": "Ministry of Science and ICT, Republic of Korea",
+          "published": "2026-12-14"
+        },
+        {
+          "title": "모두의 AI — official programme website",
+          "url": "https://ai4all.go.kr/",
+          "publisher": "Ministry of Science and ICT and NIPA",
+          "published": "2026-12-14"
+        },
+        {
+          "title": "South Korea to launch free homegrown AI service in challenge to foreign rivals",
+          "url": "https://www.investing.com/news/stock-market-news/south-korea-to-launch-free-homegrown-ai-service-in-challenge-to-foreign-rivals-5084366",
+          "publisher": "Reuters",
+          "published": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "slug": "deepseek-v4-1-flash-1214-checkpoint",
+      "channel": "llm",
+      "lead": false,
+      "angle": "DeepSeek re-released the same architecture with a new checkpoint and the agent scores moved further than most full model launches do. The gains are on DeepSeek's own table, one benchmark is private, and the licence stays MIT.",
+      "facts": [
+        "DeepSeek published DeepSeek-V4.1-Flash-1214 on Hugging Face on 14 December 2026.",
+        "The model card describes it as an upgraded release building on DeepSeek-V4.1-Flash and DeepSeek-V4.1-Flash-1017, not as a new architecture.",
+        "The model card states that the repository and the model weights are licensed under the MIT License.",
+        "The model card lists a context window of 1 million tokens and recommends a maximum output of at least 256K tokens.",
+        "The Hugging Face model details list the model at 763.21 billion parameters, in BF16, F32, F8_E4M3 and I8 tensor types.",
+        "On DeepSeek's own table, Terminal-Bench 4.1 scores 61.1 for the 1214 checkpoint against 39.2 for the 1017 checkpoint.",
+        "On the same table, Terminal-Bench Science 0.1 scores 46.5 for the 1214 checkpoint against 11.3 for 1017.",
+        "On the same table, SWE-sweep scores 13.1 for the 1214 checkpoint against 4.9 for 1017.",
+        "On the same table, OSWorld V2.1 scores 83.3 for the 1214 checkpoint against 74.9 for 1017.",
+        "On the same table, THU-ResearchMath scores 65.7 for the 1214 checkpoint against 42.7 for 1017.",
+        "The same table lists MiniMax M4 at 56.6, Kimi K3.1 Pro at 68.2, GPT 6.2 Sol at 61.5 and Claude Opus 5.5 at 66.4 on Terminal-Bench 4.1.",
+        "The same table lists GPT 6.2 Sol at 67.1 and Claude Opus 5.5 at 63.3 on Terminal-Bench Science 0.1.",
+        "The same table lists Claude Opus 5.5 at 87.2 and Kimi K3.1 Pro at 79.6 on OSWorld V2.1.",
+        "The same table lists GPT 6.2 Sol at 86.2 and Claude Opus 5.5 at 81.3 on THU-ResearchMath.",
+        "The model card states that coding-agent benchmarks for the 1214 checkpoint were evaluated using the Claude Code harness.",
+        "The model card states that THU-ResearchMath is a private benchmark from Tsinghua University comprising 65 research-level mathematics problems.",
+        "The model card states that, compared with the 1017 checkpoint, the 1214 checkpoint keeps total output length comparable while using parallel tool calling to reduce tool-call round trips and end-to-end task completion time.",
+        "The model card states that across DeepSeek's benchmarks the checkpoint achieves overall performance on par with open-source models several times its size, though it still trails leading proprietary models.",
+        "DeepSeek also released deepseek-recipe, a set of Rust libraries with Python bindings for encoding and parsing requests in the model's prompt format."
+      ],
+      "sources": [
+        {
+          "title": "DeepSeek-V4.1-Flash-1214 model card",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "publisher": "DeepSeek on Hugging Face",
+          "published": "2026-12-14"
+        },
+        {
+          "title": "DeepSeek-V4.1-Flash-1017 model card",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+          "publisher": "DeepSeek on Hugging Face",
+          "published": "2026-10-17"
+        }
+      ]
+    },
+    {
+      "slug": "omantel-salalah-1-5bn-ai-data-centre",
+      "channel": "technology",
+      "lead": false,
+      "angle": "A Gulf sovereign-adjacent build that depends on two things nobody has yet: an export licence for the chips, and a market for 150 megawatts in a country with 16 data centres.",
+      "facts": [
+        "Omantel said on 14 December 2026 that it would lead a consortium expected to invest more than 1.5 billion US dollars in an artificial intelligence data centre in Salalah, in southern Oman.",
+        "The consortium includes Radiant, a Brookfield portfolio company, and OQ Alternative Energy, alongside an Omani sovereign fund that Omantel did not name.",
+        "The planned site is 150 megawatts, with the first 50 megawatts due to enter service in the first half of 2028, according to Reuters.",
+        "The National reported the first phase as due in the second half of 2028, a different date from the one Reuters reported.",
+        "Omantel has not given a timeline for the remaining capacity.",
+        "The facility is designed to use Nvidia's Vera Rubin chips, and Omantel is in talks with Nvidia about securing them.",
+        "Omantel chief executive Aladdin Baitfadhil told Reuters the project would need a US export licence and that he was confident it would be granted, citing Oman's relations with Washington.",
+        "Omantel operates ten data centres that connect to more than 20 undersea cable systems.",
+        "Oman has 16 data centres in total, according to the industry tracker Data Centre Map.",
+        "The companies said the facility will host AI training and inference workloads for customers in Oman and across the Gulf.",
+        "Omantel said it will use the new data centre to build AI models and agentic AI tools for businesses and government entities in the country and the region.",
+        "Radiant president and chief executive Mahdi Yahya described Oman as a digital crossroads connecting Asia, Europe and Africa."
+      ],
+      "sources": [
+        {
+          "title": "Omantel-led consortium to build $1.5 billion AI data center designed for Nvidia chips",
+          "url": "https://www.fidelity.com/news/article/default/202612140144RTRSNEWSCOMBINED_L6N47M0JB_1",
+          "publisher": "Reuters",
+          "published": "2026-12-14"
+        },
+        {
+          "title": "Omantel and Brookfield's Radiant team up to build $1.5bn data centre in Salalah",
+          "url": "https://www.thenationalnews.com/future/technology/2026/12/14/omantel-and-brookfields-radiant-team-up-to-build-15bn-data-centre-in-salalah",
+          "publisher": "The National",
+          "published": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "slug": "anticipated-feedback-backprop-occasionally",
+      "channel": "ml",
+      "lead": false,
+      "research": true,
+      "angle": "One researcher trained a 3-billion-parameter model across consumer gaming cards spread over four countries by teaching the layers to predict their own gradients. The wall-clock claim does not survive the paper's own comparison with four datacentre GPUs.",
+      "facts": [
+        "Ondrej Kuchta published a preprint and code repository titled Backprop, Occasionally on 14 December 2026, describing a training method called Anticipated Feedback.",
+        "The method splits a model into groups of layers and attaches a small decoder network to each earlier group.",
+        "On each step the final group passes its prediction error to the other groups, and each decoder learns to predict what that error means for its own layers.",
+        "Full backpropagation runs every ten steps to update all the decoders at once, and the saved answers are replayed between backward passes.",
+        "The author trained AF-124M for 7.79 billion tokens at an estimated 82 per cent more compute per token than ordinary backpropagation, with prediction loss 5.09 per cent higher.",
+        "AF-124M reached a validation loss of 1.20411 bits per byte against 1.14575 for ordinary backpropagation, measured on the FineWeb development split.",
+        "The author trained AF-3B for 3.04 billion tokens at an estimated 13 per cent more compute per token, with prediction loss 10.46 per cent higher.",
+        "AF-3B reached a validation loss of 1.09142 bits per byte against 0.98809 for ordinary backpropagation.",
+        "Each copy of AF-3B was split across four RTX 4090 cards, with peak memory of 19.09 GiB on the busiest card.",
+        "The author trained eight copies of AF-3B in one data centre.",
+        "In a separate test of 150 steps, the model was split across machines in Czechia, Romania, Iceland and the Netherlands.",
+        "The author estimates that 32 RTX 4090 cards trained AF-3B at 2.63 times the projected speed of backpropagation on one B300, extrapolating from four measured B300 cards and assuming linear scaling.",
+        "The four B300 cards finished sooner overall, in 16.39 hours against 25.83 hours for the AF run.",
+        "The repository carries the MIT licence, and the AF-124M and AF-3B weights and a training checkpoint are published on Hugging Face.",
+        "The repository includes a CPU demo that runs 50 training steps on generated text, and an option to disable replay.",
+        "The repository states that the Transformer implementation adapts Andrej Karpathy's llama2.c."
+      ],
+      "sources": [
+        {
+          "title": "Backprop, Occasionally — Anticipated Feedback preprint",
+          "url": "https://ondrejkuchta.github.io/backprop-occasionally/",
+          "publisher": "Ondrej Kuchta",
+          "published": "2026-12-14"
+        },
+        {
+          "title": "OndrejKuchta/backprop-occasionally",
+          "url": "https://github.com/OndrejKuchta/backprop-occasionally",
+          "publisher": "GitHub",
+          "published": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "slug": "aws-edb-singapore-100mw-allocation",
+      "channel": "technology",
+      "lead": false,
+      "angle": "Singapore is allocating power, not land, and the deal is a memorandum rather than a contract. The efficiency numbers AWS published alongside it are the more concrete part.",
+      "facts": [
+        "Amazon Web Services and the Singapore Economic Development Board signed a memorandum of understanding on 14 December 2026 for the proposed allocation of 100 megawatts of additional data centre capacity to AWS in Singapore.",
+        "The two parties said they are working to finalise the terms of the allocation.",
+        "The signing was witnessed by Tan See Leng, Singapore's minister for energy, trade and industry, and Christopher Landau, US deputy secretary of state.",
+        "AWS opened its first Asia Pacific region in Singapore in 2010.",
+        "Amazon invested 11.5 billion Singapore dollars in cloud infrastructure in the country through 2023 and is investing a further 12 billion Singapore dollars from 2024 to 2028.",
+        "AWS said that takes its total investment in Singapore to more than 23 billion Singapore dollars.",
+        "AWS estimates that investment will contribute 23.7 billion Singapore dollars to Singapore's gross domestic product and support more than 12,300 full-time equivalent jobs at local businesses each year through 2028.",
+        "AWS said its data centres in Singapore had an average power usage effectiveness of 1.3 in 2025, against 1.32 in 2024.",
+        "AWS said water usage effectiveness in Singapore was 1.57 litres per kilowatt hour in 2025, against 1.68 litres per kilowatt hour in 2024.",
+        "All AWS-operated data centres in Singapore are cooled with NEWater, the country's reclaimed water, rather than potable freshwater.",
+        "Amazon is the primary off-taker of two local solar projects, with EDPR at 62 megawatts and Sembcorp at 17.6 megawatts.",
+        "Cameron Evans, AWS Asia Pacific director for data centre delivery and planning, said the additional capacity will help alleviate growing demand for cloud and AI services in the region.",
+        "Pee Beng Kong, executive vice president of the Singapore Economic Development Board, said the board welcomes the investment and will build on its partnership with AWS to deepen Singapore's AI capabilities.",
+        "Under the memorandum, AWS and the board will also explore ways to accelerate AI adoption, grow Singapore's AI ecosystem and develop AI talent in support of Singapore's National AI Missions."
+      ],
+      "sources": [
+        {
+          "title": "AWS and EDB sign Memorandum of Understanding on proposed 100MW of new data centre capacity in Singapore",
+          "url": "https://www.prnewswire.com/apac/news-releases/aws-and-edb-sign-memorandum-of-understanding-on-proposed-100mw-of-new-data-centre-capacity-in-singapore-302966351.html",
+          "publisher": "Amazon Web Services, via PR Newswire",
+          "published": "2026-12-14"
+        },
+        {
+          "title": "AWS and EDB sign Memorandum of Understanding on proposed 100MW of new data centre capacity in Singapore",
+          "url": "https://www.tmcnet.com/usubmit/2026/12/14/10495266.htm",
+          "publisher": "TMCnet",
+          "published": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}
