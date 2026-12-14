@@ -34,7 +34,7 @@ gathered for you. Your job is the writing, not the research.
     ---
     title: "Sentence case, 60-95 chars, no colon-clickbait, no question mark"
     dek: "One sentence, 90-200 chars, adds information the title does not repeat"
-    channel: "ai" | "llm" | "ml" | "technology"
+    channel: "ai" | "llm" | "ml" | "technology" | "open-source"
     research: false
     publishedAt: "2026-11-25T04:30:00+05:30"
     readingTime: 4
@@ -68,6 +68,25 @@ it, set `lead: false` on all of them. Copy `sources` exactly from the factpack f
 the same order. Do not invent sources. Copy `publishedAt` from the factpack note, the same instant
 on every story.
 `claimsChecked` stays 0 — a verifier fills it in later.
+
+## The open-source explainer (channel: open-source)
+
+A story filed under `open-source` is not news. It is an explainer on one notable open-source
+repository from the AI field, or a short ranked list of two or three, written for a reader who has
+never heard of it and wants to use it. The factpack for such a story carries the material: what the
+repository is, who maintains it, its licence and scale, the problem it solves, how it works in plain
+words, the exact install and first-run commands, a worked example, what it changes for someone who
+adopts it, and where it stops helping.
+
+Shape the piece to answer those in order: what it is, why it exists, how it works, how to install
+it, how to use it once, what it changes, where it stops helping. 900-1300 words of body, 6-9 `##`
+headings, short paragraphs, a fenced code block for commands and one for the tool's own syntax or
+output. Explain each term the first time it appears; assume no prior knowledge of the project.
+Copy every command verbatim from the factpack and never write a command you inferred. Attribute
+what the project claims about itself to the project, and say plainly when a claim is the
+maintainers' own. Do not repeat the rules above silently: the ban on hype, exclamations, rhetorical
+questions, invented facts and unsourced numbers applies here in full. Set `research: false` unless
+the primary source is a paper, and `lead: false` unless the factpack marks it lead.
 
 ## Output
 
