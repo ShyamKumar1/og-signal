@@ -1,0 +1,237 @@
+{
+  "edition": "night",
+  "date": "2026-12-14",
+  "timezone": "Asia/Kolkata",
+  "note": "Second filing on 14 December 2026, after the 19:10 filing that covered South Korea's AI for All, Omantel, DeepSeek V4.1-Flash, AWS and EDB, and Anticipated Feedback. publishedAt here is the new filing time, 2026-12-14T22:20:00+05:30, and every story carries lead: false so the earlier lead stands. The slot label is bookkeeping only and never reaches the site.",
+  "derived": [
+    "Nvidia / LTN Compute: 2,186 shares at Rs 10 lakh each is 2,186 x 1,000,000 = Rs 2,186,000,000, which is Rs 218.6 crore.",
+    "Nvidia / LTN Compute: 12,385 shares at Rs 10 lakh each is 12,385 x 1,000,000 = Rs 1,238,500,000, which is Rs 1,238.5 crore.",
+    "Nvidia / LTN Compute: the two subscriptions together are 218.6 + 1,238.5 = Rs 1,457.1 crore.",
+    "Nvidia / LTN Compute: 85.96 per cent plus 14.04 per cent is 100 per cent.",
+    "Nvidia / LTN Compute: Reuters put the rupee value of Rs 218.6 crore at $24.1 million, so 218,600,000 / 24,100,000 = 9.07, an implied rate of about Rs 90.7 to the dollar; the Economic Times quoted $1 = Rs 92.18.",
+    "CoreWeave: the four facilities named in the release total 8.5 + 3.1 + 2.6 + 4.3 = $18.5 billion.",
+    "CoreWeave: the weighted average cost of debt went from 12.2 per cent at the March 2025 IPO to 7.9 per cent at the end of Q3 2026, a fall of 12.2 - 7.9 = 4.3 percentage points.",
+    "CoreWeave: the facility is priced at SOFR + 300 basis points, which is 300 / 100 = 3.00 percentage points over SOFR.",
+    "CoreWeave: an implied yield of 7.4 per cent on SOFR + 300 basis points means a SOFR reference of about 7.4 - 3.0 = 4.4 per cent.",
+    "ClickHouse: 25 / 15 = 1.667, so the $25 billion valuation is about 66.7 per cent above the $15 billion Series D valuation of January 2026, a gain of 25 - 15 = $10 billion.",
+    "ClickHouse: $500 million is 500 / 25,000 = 2 per cent of the $25 billion valuation.",
+    "ClickHouse: January 2026 to December 2026 is 11 months.",
+    "Tencent: the report's 4.64 per cent aggregate error rate for Mandarin, against a claimed 2.7 per cent relative reduction, implies a strongest-competitor rate of 4.64 / (1 - 0.027) = 4.77 per cent.",
+    "Tencent: 100 - 4.64 = 95.36 per cent accuracy on the report's aggregate Mandarin benchmark, and 100 - 5.22 = 94.78 per cent for English.",
+    "Tencent: 100 - 5.06 = 94.94 per cent aggregate accuracy for Cantonese.",
+    "Tencent: a 20 percentage point absolute recall gain, written as a relative gain over a general tier, would be at least 20 / 100 = 20 per cent of the general-tier recall if that recall were 100 per cent; the release states the figure only as an absolute gain.",
+    "Physics First Exam: 110 experiments x 0.50 = 55 experiments at the best configuration's 50 per cent completion rate.",
+    "Physics First Exam: 110 experiments x 0.12 = 13.2, so a model below 12 per cent completes at most 13 of the 110 experiments.",
+    "Physics First Exam: the benchmark groups 110 experiments into five disciplines, 110 / 5 = 22 experiments per discipline on average.",
+    "Nvidia / LTN Compute: Rs 1,238.5 crore is written without the decimal as Rs 1,238 crore, and the two subscriptions total Rs 1,457 crore.",
+    "Nvidia / LTN Compute: Rs 15,57,100 in Indian digit grouping is 1,557,100 rupees; the last group of that figure is 57,100.",
+    "Nvidia / LTN Compute: at the Economic Times rate of Rs 92.18 to the dollar, 218,600,000 / 92.18 = 2,371,000 dollars, about $23.7 million, which is below the Reuters figure of $24.1 million."
+  ],
+  "stories": [
+    {
+      "slug": "nvidia-ltn-compute-stake-lt-ai-arm",
+      "channel": "technology",
+      "lead": false,
+      "angle": "Nvidia has taken a minority stake in Larsen and Toubro's AI infrastructure arm, disclosed in an Indian stock exchange filing. The cash is small next to the 1,238.5 crore L&T is putting in alongside it; the significance is that the chip supplier becomes a shareholder in an Indian operator building GPU capacity.",
+      "facts": [
+        "Larsen and Toubro said in a filing to Indian stock exchanges dated 14 December 2026 that its wholly owned subsidiary Vyoma.AI Limited and LTN Compute Private Limited had entered into a share subscription agreement and a shareholders' agreement with Nvidia Corporation.",
+        "Nvidia subscribed to 2,186 equity shares of LTN Compute at Rs 10 lakh apiece, an aggregate cash consideration of Rs 218.6 crore.",
+        "The LTN Compute shares have a face value of Rs 100 each and were allotted through a preferential allotment on a private placement basis.",
+        "Following the allotment Nvidia holds a 14.04 per cent stake in LTN Compute.",
+        "Vyoma.AI subscribed to an additional 12,385 equity shares at Rs 10 lakh apiece, investing Rs 1,238.5 crore.",
+        "Vyoma.AI holds the remaining 85.96 per cent of LTN Compute after the allotment.",
+        "Under the shareholders' agreement Vyoma.AI retains the right to appoint a majority of LTN Compute's directors and to nominate its management team; Nvidia remains a minority shareholder.",
+        "The shareholders' agreement sets out restrictions on the transfer of shares held by Nvidia and Vyoma.AI.",
+        "LTN Compute's paid-up capital stands at Rs 15,57,100 following the allotments, according to CNBC-TV18's reading of the filing.",
+        "LTN Compute develops AI infrastructure, including data centres, computing facilities and cloud capacity in India, and L&T said the investment will help it provide hyperscalers, enterprises and AI research companies with high-performance computing facilities.",
+        "L&T said Nvidia is not a related party to the transaction.",
+        "Reuters reported the investment as 2.19 billion rupees, or $24.1 million, for the 14.04 per cent stake.",
+        "The Economic Times reported that in November 2026 LTN Compute won an order worth between 25 billion rupees and 50 billion rupees for the deployment of Nvidia GPUs.",
+        "The Economic Times quoted an exchange rate of $1 = Rs 92.18.",
+        "Larsen and Toubro is an Indian engineering and construction group; Vyoma.AI is its wholly owned subsidiary and LTN Compute's parent."
+      ],
+      "sources": [
+        {
+          "title": "Nvidia invests Rs 218.6 crore in L&T subsidiary to build AI infrastructure in India",
+          "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/engineering/nvidia-invests-rs-218-6-crore-in-lt-subsidiary-to-build-ai-infrastructure-in-india/articleshow/136733156.cms",
+          "publisher": "The Economic Times",
+          "published": "2026-12-14"
+        },
+        {
+          "title": "L&T's AI subsidiary gets Rs 219 crore investment from Nvidia for India data centre business",
+          "url": "https://cnbctv18.com/market/stocks/lt-share-price-ai-subsidiary-gets-rs-219-crore-investment-from-nvidia-for-india-data-centre-business-20054421.htm",
+          "publisher": "CNBC-TV18",
+          "published": "2026-12-14"
+        },
+        {
+          "title": "Nvidia invests 2.19 billion rupees in India's L&T unit LTN Compute",
+          "url": "https://channelnewsasia.com/business/nvidia-invests-219-billion-rupees-in-indias-lt-unit-ltn-compute-6715476",
+          "publisher": "Reuters, via Channel NewsAsia",
+          "published": "2026-12-14"
+        },
+        {
+          "title": "Nvidia picks up 14% stake in L&T's AI infrastructure arm for Rs 219 crore",
+          "url": "https://fortuneindia.com/business-news/nvidia-picks-up-14-stake-in-lts-ai-infrastructure-arm-for-219-crore/175772",
+          "publisher": "Fortune India",
+          "published": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "slug": "coreweave-4-3bn-investment-grade-facility",
+      "channel": "technology",
+      "lead": false,
+      "angle": "CoreWeave has borrowed $4.3 billion through a second investment-grade, non-recourse facility secured on a single customer contract. The company is pushing its cost of debt down even as investors have been uneasy about how neoclouds finance AI capacity, and the gap between its stated cost of debt and this facility's yield is the detail worth reading.",
+      "facts": [
+        "CoreWeave, Inc. announced on 14 December 2026 that it had closed a $4.3 billion investment-grade rated delayed draw term loan facility, called the DDTL 4.5 Facility.",
+        "The facility is CoreWeave's second non-recourse investment-grade facility and its eighth delayed draw term loan facility.",
+        "It is backed by a long-term contract with an investment-grade customer and is structured to be repaid through customer-contracted cash flows.",
+        "The facility priced at SOFR plus 300 basis points and matures in December 2032.",
+        "The financing carries an implied yield of 7.4 per cent, based on the current 1-month SOFR and including the impact of original issue discount.",
+        "The facility received ratings of A- from Fitch, Baa1 from Moody's and A (low) from DBRS.",
+        "CoreWeave said its weighted average cost of debt was 7.9 per cent at the end of Q3 2026, down from 12.2 per cent at its IPO in March 2025.",
+        "The financing builds on an $8.5 billion investment-grade DDTL 4.0 facility completed in March 2026, a $3.1 billion DDTL 5.0 facility completed in May 2026 and a $2.6 billion DDTL 5.5 facility completed in August 2026.",
+        "CoreWeave said its self-amortising structures had enabled it to repay more than $4 billion of infrastructure financing through 30 September 2026.",
+        "The DDTL 4.5 Facility is secured by substantially all assets of CoreWeave Financing DDTL IV-V, LLC.",
+        "Morgan Stanley and Mitsubishi UFJ Financial Group served as joint lead arrangers and joint bookrunners.",
+        "Brannin McBee, co-founder and chief development officer, said the financing was a sign of lenders' confidence and that CoreWeave's model is underpinned by customer commitments.",
+        "CoreWeave says it is trusted by 9 of the 10 leading foundation model providers, was established in 2017 and listed on Nasdaq under the ticker CRWV in March 2025.",
+        "CoreWeave describes itself as The Essential Cloud for AI and delivers an integrated platform of technology and teams for AI workloads."
+      ],
+      "sources": [
+        {
+          "title": "CoreWeave Closes $4.3 Billion Investment-Grade Financing Facility, Further Capitalizing on the Strength of its Contracted Customer Demand",
+          "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Closes-4-3-Billion-Investment-Grade-Financing-Facility-Further-Capitalizing-on-the-Strength-of-its-Contracted-Customer-Demand",
+          "publisher": "CoreWeave, Inc. (Business Wire)",
+          "published": "2026-12-14"
+        },
+        {
+          "title": "CoreWeave Closes $4.3 Billion Investment-Grade Financing Facility",
+          "url": "https://www.businesswire.com/news/home/20261214713654/en/",
+          "publisher": "Business Wire",
+          "published": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "slug": "clickhouse-500m-series-e-25bn-valuation",
+      "channel": "technology",
+      "lead": false,
+      "angle": "A database company raised at a two-thirds higher valuation in 11 months, led by Goldman Sachs growth equity, on the argument that AI agents multiply query volume and make the data layer the constraint. The customer cost claims are the company's own.",
+      "facts": [
+        "ClickHouse announced a $500 million Series E round on 14 December 2026.",
+        "The round was led by Growth Equity at Goldman Sachs Alternatives, with additional participation from new and existing investors.",
+        "The round values ClickHouse at $25 billion, up from $15 billion at its Series D in January 2026.",
+        "ClickHouse announced that Nikesh Arora, chairman and chief executive of Palo Alto Networks, has joined its board of directors.",
+        "New investors in the round were Qube Research and Technologies and Archerman Capital.",
+        "Existing investors listed include BDT and MSD Partners, Benchmark Capital Advisors, Bessemer Venture Partners, Coatue Management, Hanabi Capital, Index Ventures, J.P. Morgan Private Capital, Lightspeed Venture Partners, 20VC and T. Rowe Price Associates.",
+        "ClickHouse said it will use the capital to increase research and development and accelerate go-to-market investment.",
+        "The company said it will expand investments in ClickHouse Managed Postgres, ClickHouse Observability, Langfuse and ClickHouse Security alongside its core real-time analytics and data warehousing business.",
+        "ClickHouse says it serves more than 5,000 customers, naming Tesla, Meta, Visa, Cisco, Ramp, Lovable and Sierra.",
+        "Aaron Katz, chief executive and co-founder, said a single AI-agent task can trigger hundreds of queries and that multiplying that across millions of agents can make costs get out of hand quickly.",
+        "Katz said Cisco cut infrastructure costs for a major security workload by 75 per cent and that Visa turned multi-day reporting into near-instant answers using AI agents.",
+        "Mike Reilly, managing director in Growth Equity at Goldman Sachs Alternatives, said the data layer is becoming one of the biggest constraints on what enterprises can deploy as AI moves from pilots into production.",
+        "Nikesh Arora has been chairman and chief executive of Palo Alto Networks since 2018, previously served as president and chief operating officer of SoftBank Group, spent a decade at Google and serves on the board of Uber.",
+        "ClickHouse says all its products, including those from its Xata acquisition, run on the same real-time engine and that the platform works with formats such as Apache Iceberg.",
+        "Goldman Sachs Alternatives reported over $706 billion in assets and Goldman Sachs Asset Management about $4.1 trillion in assets under supervision as of 30 September 2026."
+      ],
+      "sources": [
+        {
+          "title": "ClickHouse raises $500 million series E led by Goldman Sachs to unify the enterprise data stack for the agentic AI era",
+          "url": "https://clickhouse.com/blog/clickhouse-raises-500-million-series-e",
+          "publisher": "ClickHouse",
+          "published": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "slug": "tencent-hy-asr-3-dialects",
+      "channel": "llm",
+      "lead": false,
+      "angle": "Tencent's Hunyuan team has put a speech recogniser built on its Hy3 language model into production across its consumer and cloud products, claiming leading accuracy on Mandarin, English, Cantonese and nine Chinese dialect regions. The technical report behind it was published a month earlier, and the accuracy figures are the authors' own.",
+      "facts": [
+        "Tencent Hunyuan released the speech recognition model Hy ASR 3.0 on 14 December 2026.",
+        "Tencent said the model is built on its Hy3 large language model, with an acoustic encoder, an audio adapter and a language model decoder.",
+        "Hy ASR 3.0 supports nine major Chinese dialect regions: Mandarin, Cantonese, Min, Wu, Hakka, Xiang, Jin, Gan and Hui.",
+        "Mandarin support covers eight sub-regions: Southwestern, Northeastern, Jiaoliao, Central Plains, Jilu, Jianghuai, Beijing and Lanyin Mandarin.",
+        "Tencent said an internal human evaluation covered 13 Chinese dialects and 91 regional variants.",
+        "Tencent said Hy ASR 3.0 recorded the lowest aggregate error rate among evaluated models across Mandarin, English, Cantonese and dialects on 24 public test sets.",
+        "The Hy ASR 3.0 technical report, arXiv:2611.14908, was submitted on 11 November 2026.",
+        "The technical report reports aggregate error rates of 4.64 per cent for Mandarin Chinese, 5.22 per cent for English and 5.06 per cent for Cantonese on public benchmarks.",
+        "The report says those figures correspond to relative error rate reductions of about 2.7 per cent, 3.0 per cent and 11.0 per cent over the strongest non-Hy competitors: FunASR Flash, StepAudio 3 ASR Max and Qwen3 ASR Flash respectively.",
+        "The report says Hy ASR 3.0 supports Mandarin Chinese, English and 13 Chinese dialect groups including Cantonese.",
+        "The model supports external context including hotword lists, question-and-answer dialogues and summaries, and uses intra-utterance context to disambiguate homophonic and phonetically similar keywords.",
+        "Tencent said internal robustness tests gave character error rates of 2.35 per cent for long audio, 6.25 per cent for speech from elderly people and children, and 7.49 per cent for low-volume and noisy audio.",
+        "Tencent offers two hotword boosting tiers, a high-recall tier and a general tier; it said the high-recall tier improved recall by an absolute 20 percentage points over the general tier in real business tests on personal vocabulary sets.",
+        "Hy ASR 3.0 is available on Tencent Yuanbao, Tencent Cloud products including TokenHub, Tencent Cloud Speech Recognition, TRTC and Tencent Cloud WAND, as well as WorkBuddy, ima, Tencent Music and Tencent customer service.",
+        "The report says the model was evaluated on long-form speech, children's and older adults' speech, low-volume speech and speech in noisy environments."
+      ],
+      "sources": [
+        {
+          "title": "Tencent Hy — Hy ASR 3.0",
+          "url": "https://hy.tencent.ai",
+          "publisher": "Tencent Hunyuan",
+          "published": "2026-12-14"
+        },
+        {
+          "title": "Hy ASR 3.0 Technical Report",
+          "url": "https://arxiv.org/abs/2611.14908",
+          "publisher": "arXiv",
+          "published": "2026-11-11"
+        },
+        {
+          "title": "腾讯混元发布语音识别模型 Hy ASR 3.0，支持 9 大汉语方言大区的方言识别",
+          "url": "https://m.ithome.com/html/1041750.htm",
+          "publisher": "IT之家",
+          "published": "2026-12-14"
+        },
+        {
+          "title": "Tencent releases Hy ASR 3.0, a speech recognition model covering 9 dialect groups",
+          "url": "https://ai123.com/newshub/20750",
+          "publisher": "AI123",
+          "published": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "slug": "physics-first-exam-agent-benchmark",
+      "channel": "ai",
+      "lead": false,
+      "research": true,
+      "paper": {
+        "title": "Physics First Exam: Can Frontier Agents Complete Foundational Physics Experiments?",
+        "venue": "arXiv preprint",
+        "id": "arXiv:2612.17605",
+        "url": "https://arxiv.org/abs/2612.17605"
+      },
+      "angle": "A benchmark puts agents inside simulated 3D laboratories and asks them to run real experiments end to end, not solve textbook problems. The best model-and-harness pair finishes half the tasks; every open-weight model stays under 12 per cent. The failure analysis is more useful than the headline, and the benchmark tests simulated apparatus, not real hardware.",
+      "facts": [
+        "The paper is titled Physics First Exam: Can Frontier Agents Complete Foundational Physics Experiments? and is arXiv:2612.17605.",
+        "Its authors are Zhengzhou Cai, Yuxin Chen, Jiazhou Xu, Shugui Liu, Rui Wang, Xierui Song, Xiangnan He, Xiang Wang, An Zhang and Tat-Seng Chua.",
+        "The paper was submitted to arXiv on 10 December 2026 and lists Computation and Language, Artificial Intelligence and Computational Engineering, Finance, and Science as subjects.",
+        "Physics First Exam contains 110 foundational experiments from five disciplines.",
+        "Each experiment is reconstructed as an interactive 3D laboratory driven by code.",
+        "The authors say each laboratory reproduces the appearance of real apparatus, evolves under its governing laws with realistic measurement errors, and is operated solely through a unified visual interface without privileged access.",
+        "Given only an experimental goal, agents must design the experiment and obtain a reliable measurement themselves.",
+        "In selected laboratories the authors altered known physical constants so that target quantities must be measured and cannot be recalled from textbook knowledge.",
+        "The paper evaluates nine frontier model-harness pairs.",
+        "The strongest configuration, GPT-6-Astra with Codex, completes 50 per cent of the experiments.",
+        "All open-weight models remain below 12 per cent.",
+        "Failure attribution shows weaker models fail mainly at visual perception and embodied control.",
+        "Stronger models fail at experimental practice, most often by leaving measurement errors uncorrected.",
+        "The authors conclude that reliable experimentation under real-world constraints, described as a prerequisite for discovering physical laws, remains beyond current agents.",
+        "The paper states that existing efforts to evaluate LLM agents for physical law discovery largely focus on theory, solving textbook problems or inferring governing equations from pre-collected data.",
+        "The paper says earlier experimental evaluations typically relied on idealized simulators accessed through programmatic interfaces, leaving unexamined whether agents can conduct an experiment under real-world constraints.",
+        "In a post on the arXiv new listings for 14 December 2026 the paper appears in the Computation and Language category."
+      ],
+      "sources": [
+        {
+          "title": "Physics First Exam: Can Frontier Agents Complete Foundational Physics Experiments?",
+          "url": "https://arxiv.org/abs/2612.17605",
+          "publisher": "arXiv",
+          "published": "2026-12-10"
+        }
+      ]
+    }
+  ]
+}
