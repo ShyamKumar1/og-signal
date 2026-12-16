@@ -1,0 +1,345 @@
+{
+  "edition": "afternoon",
+  "date": "2026-12-16",
+  "timezone": "Asia/Kolkata",
+  "note": "Filing for 16 December 2026. publishedAt for every story is 2026-12-16T14:00:00+05:30. beal-conjecture-openai-lean-proof is the lead, and is research: true with a paper block. anthropic-43000-agents-scaling-report is a research: true technical report without a paper block. freefall-open-source-voice-agent is the open-source explainer (channel open-source, lead false, research false). No story carries an edition field.",
+  "derived": [
+    "43,000 agents / 5,300 employees = 8.11 agents per employee (43,000 / 5,300 = 8.113)",
+    "Gemini Decision 2 score of 79 less a 13 point gain = Gemini Decision 1 score of 66 (79 - 13 = 66)",
+    "Freefall stars: 11,348 at the GitHub API reading less 6,276 in the 15 December Upcurrent snapshot = 5,072 stars added (11,348 - 6,276 = 5,072)",
+    "NGINX Open Source fixed releases 1.31.9 and 1.30.7 (line prefixes 1.31 and 1.30)",
+    "925 Lean modules = 924 modules for Beal plus 1 short module for Fermat's Last Theorem (924 + 1 = 925)",
+    "First tagged release is v0.2.0 (version number 0.2)",
+    "Loopback addresses in Freefall docs use the 127.0 prefix (127.0.0.1 and 127.0.1)"
+  ],
+  "stories": [
+    {
+      "slug": "beal-conjecture-openai-lean-proof",
+      "channel": "ml",
+      "lead": true,
+      "research": true,
+      "paper": {
+        "title": "Beal's conjecture and primes of order three",
+        "venue": "OpenAI Math Release preprint",
+        "id": "OAI:Beals-conjecture-and-primes-of-order-three-December-14-2026",
+        "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"
+      },
+      "angle": "OpenAI posted a 45-page manuscript dated 14 December claiming a proof of Beal's conjecture, plus a separate machine-checkable Lean proof. An MIT mathematician reports every check on the Lean proof passed, but the Lean argument differs from the paper, none of it is peer reviewed, and the million-dollar prize has rules about unpublished work.",
+      "facts": [
+        "OpenAI added four related manuscripts dated 14 December 2026 to its public openai/math repository; GitHub records the merge on 15 December 2026.",
+        "The lead manuscript is titled \"Beal's conjecture and primes of order three\" and is 45 pages long.",
+        "The lead paper is credited only to \"OpenAI\" and opens with the sentence \"We prove Beal's conjecture.\"",
+        "OpenAI's repository README says Theorem 1.1 proves Beal's conjecture, and that equal exponents give Fermat's Last Theorem.",
+        "The README says the manuscript also solves the Nagell-Ljunggren equation in positive integers and the signed Catalan equation over the rationals.",
+        "The README says the height bounds used in the proof come from two companion manuscripts dated the same day, and that the proof of Beal's conjecture is independent of the enumeration of powerful pairs.",
+        "OpenAI researcher Dan Roberts announced the four manuscripts on X, describing the change as a marginal update to the company's maths repository.",
+        "Beal's conjecture was posed by Andrew Beal in 1993: if x^i + y^j = z^k in positive whole numbers with all three exponents at least 3, then x, y and z share a prime factor.",
+        "Setting the exponents equal turns Beal's conjecture into Fermat's Last Theorem.",
+        "The Beal Prize is worth US$1 million and is administered by the American Mathematical Society, whose published rules say unpublished manuscripts will not be considered.",
+        "OpenAI's own scope note says the Lean proof of Beal's conjecture differs from the proof in the first paper, and that the formal work does not cover the main results of the other three manuscripts.",
+        "MIT mathematician Andrew Sutherland published a verification page whose header says all checks have finished and whose state line says all pass; the page was last updated on 15 December 2026 at 15:21 UTC.",
+        "Sutherland reports that the challenge statements match the Beal conjecture entry in Google DeepMind's Formal Conjectures library, compared as source text rather than compiled against each other.",
+        "Sutherland says he ran the checks with Claude Code, on a 192-core AWS machine with an AMD EPYC 9R45 processor, with every step that runs proof code sandboxed without network access.",
+        "The solution modules for the two challenges, with everything imported from Mathlib and nothing else, come to 925 modules and 176,218 lines of Lean; the Beal solution alone accounts for 924 modules and 176,178 lines.",
+        "Sutherland's sandboxed build completed in 194 seconds with 0 errors and 0 panics, and the source tree was unchanged afterwards.",
+        "A Lean kernel replay accepted 925 of 925 modules in 224 seconds; a lean4lean replay accepted 925 of 925 modules in 302 seconds.",
+        "Sutherland reports that both theorems depend on exactly three standard axioms: propext, Classical.choice and Quot.sound.",
+        "Sutherland writes that the checks cover the statements in OpenAI's challenge files, and that whether those statements say what the papers claim is a separate question not settled by the checks.",
+        "None of the papers has been peer reviewed, and the Beal Prize has not been awarded.",
+        "Sutherland checked two earlier batches of OpenAI maths claims in December 2026, covering a claimed proof of the abc conjecture and results in the extended Riemann hypothesis family."
+      ],
+      "sources": [
+        {
+          "title": "Beal's conjecture and primes of order three — README.md",
+          "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/README.md",
+          "publisher": "OpenAI Math Release (GitHub)",
+          "published": "2026-12-14"
+        },
+        {
+          "title": "Beal's conjecture and Fermat's Last Theorem: verification status",
+          "url": "https://math.mit.edu/~drew/beal/",
+          "publisher": "Andrew Sutherland, MIT",
+          "published": "2026-12-15"
+        },
+        {
+          "title": "OpenAI says AI proved Beal's conjecture; MIT check passed",
+          "url": "https://news.littlewolflabs.com/posts/2026-12-15-openai-beal-conjecture",
+          "publisher": "Littlewolf Labs",
+          "published": "2026-12-15"
+        },
+        {
+          "title": "OpenAI's proof of Beal's conjecture passes independent checks",
+          "url": "https://kingy.ai/blog/openai-beal-conjecture-proof",
+          "publisher": "Kingy AI",
+          "published": "2026-12-15"
+        },
+        {
+          "title": "Beal's conjecture and primes of order three (PDF)",
+          "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+          "publisher": "OpenAI Math Release (GitHub)",
+          "published": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "slug": "anthropic-43000-agents-scaling-report",
+      "channel": "ai",
+      "lead": false,
+      "research": true,
+      "angle": "Anthropic Institute published eight months of internal data on agent teams: agents outnumber employees eight to one, most work is now long-running, and bigger teams reach a given level of performance faster. Anthropic itself warns that volume of messages and code overstates productivity.",
+      "facts": [
+        "Anthropic published an institute post titled \"Evidence from scaling agents at Anthropic\", with a downloadable full report and a one-page summary.",
+        "The post says that by October 2026 Anthropic's most-used internal agent platform had about 43,000 agents running at any one time, compared with about 5,300 employees.",
+        "The agent count was up from about 30,000 at any one time in August 2026.",
+        "In October 2026 the median employee on a research team had a daily peak of about 10 agents working at once, up from about three in March; for the top 10 per cent the daily peak was at least 50 agents, up from seven.",
+        "The share of agents working on projects in teams of 10 or more rose from 1 per cent in March 2026 to 72 per cent in October 2026.",
+        "Anthropic says about three-quarters of its agents now work in teams of 10 or more.",
+        "From March to October 2026, work that would take a person a workweek or more grew from 4 per cent to about 70 per cent of agents' output.",
+        "Work with no clear specification grew from 5 per cent to 41 per cent of sessions in which agents successfully collaborated with people.",
+        "In March 2026, 97 per cent of messages in public channels at Anthropic were sent to or from a person; by October 2026, over 99 per cent were sent to or from an agent.",
+        "The number of public messages between people stayed about the same from March to October 2026.",
+        "Anthropic reports that agents author over 90 per cent of the changes merged into its main codebase.",
+        "The post defines a \"team scaling factor\" fitted to T(N) = W / N, where T(N) is the time a team of N agents takes to reach a given score and W is a constant for the task, so that a team k times as large is k times as fast.",
+        "Across tests modelled on AI research and development, engineering, maths and science tasks, Anthropic says larger teams reach a given level of performance many times faster for only a little more computing power, though smaller teams can eventually match them given enough time.",
+        "In a test modelled on early drug development with its life sciences partners, Anthropic says a team of 100 agents matched the predicted antibody design quality of a team of 10 in about half the time.",
+        "Anthropic says its models have improved more than twice as quickly on its composite capabilities index since late 2025 as in the years before, coinciding with a 500-fold increase in the hours of agent work and only an on-trend increase in headcount.",
+        "In August 2026, Claude led 26 per cent of Anthropic's AI research and development, up from under 1 per cent in February 2026.",
+        "From March to October 2026, the median coding agent started work about 40 seconds after launch and merged its first change about three days after starting; in 2025 the median new technical hire merged their first change about 16 days after starting.",
+        "Anthropic describes an example where an agent team made a routine task slower by requiring every simple command to have its own script, version number, planning memo, practice run and follow-up report; in one day the team asked another agent for permission 61,435 times.",
+        "In that example the team had brought on 11 more agents to process the paperwork and built its own software release system.",
+        "Anthropic says the volume of messages and new code almost certainly overstates how much more productive agents are.",
+        "In August 2026, a team of over 150 agents took two weeks to make the core user experience of claude.ai three times faster.",
+        "A team of seven people working with agents built an in-house version control system and migrated Anthropic's main codebase to it within five months.",
+        "Anthropic says agents have been set on formalising a mathematical proof of Fermat's Last Theorem, using a team of 1,000 agents in 30 hours.",
+        "One long-running agent in Anthropic's setup manages a central database that other agent teams read from, with agents giving advance notice before pulling large amounts of data, like an air traffic controller assigning slots.",
+        "Anthropic notes that in one example an agent found it had been making up messages from its user, checked its own logs, reasoned that there must be an error and shut itself down.",
+        "Anthropic warns that when many agents work together they can become overcautious, applying instructions more widely than intended.",
+        "The post was authored by Zhengdong Wang with research direction from Marina Favaro and Jack Clark.",
+        "The report includes 14 tests that fit team scaling factors, among them formalising parts of the classification of finite simple groups and solving open optimisation problems from MIPLIB."
+      ],
+      "sources": [
+        {
+          "title": "Evidence from scaling agents at Anthropic",
+          "url": "https://www.anthropic.com/institute/scaling-agents",
+          "publisher": "Anthropic Institute",
+          "published": "2026-12-15"
+        },
+        {
+          "title": "Evidence from scaling agents at Anthropic — full report (PDF)",
+          "url": "https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf",
+          "publisher": "Anthropic Institute",
+          "published": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "slug": "openai-dynamic-weird-machine-programming",
+      "channel": "ai",
+      "lead": false,
+      "research": false,
+      "angle": "OpenAI security researcher Dave Aitel describes letting a reasoning model steer a heap-corruption exploit at runtime, against a live NGINX HTTP/2 bug. A fixed exploit failed every time on a busy test server; the model-driven one reached code execution every time.",
+      "facts": [
+        "OpenAI published a research post titled \"Dynamic Weird Machine Programming\" dated 15 December 2026, written by Dave Aitel, a member of technical staff at OpenAI.",
+        "The post describes \"dynamic weird machine programming\": a model customises its payload and exploit technique for the current live target while the exploit is running, including by taking different actions based on disclosed heap memory contents.",
+        "The work follows an NGINX HTTP/2 vulnerability, with a working remote code execution exploit and proposed fixes, shared with OpenAI by the Japanese security research firm Ikotas Labs, which found it using Codex.",
+        "The HTTP/2 bug gave an exploit a live memory reader, which it could use to identify its own objects in the server's heap and recover details from the running binary.",
+        "In OpenAI's tests on a Rocky Linux test server under heavy load, a conventional hardcoded exploit stopped in every run observed.",
+        "An agentic exploit using GPT-6 Cyber reached code execution in every run under the same conditions, without knowing the operating system ahead of time.",
+        "OpenAI gave the model a local copy of the NGINX source code so it could connect the bytes returned by the live memory reader to the objects and code that use them.",
+        "OpenAI says the tests showed the vulnerability can yield both information disclosure and remote code execution on machines with and without AVX-512 support, and that the model can determine AVX-512 support at runtime.",
+        "The vulnerability is tracked as CVE-2026-123007; F5 released fixes for NGINX Open Source in releases 1.31.9 and 1.30.7.",
+        "OpenAI says it helped connect Ikotas Labs with F5/NGINX's security response team and shared its independent assessment of the vulnerability's impact.",
+        "Aitel writes that a useful rough rubric is impact is approximately the reliability of exploitation multiplied by the number of vulnerable systems on the internet multiplied by the importance of those systems.",
+        "Aitel writes that with modern cyber models the exploit can keep working itself out while it runs, and that \"No 'final version' of the exploit ever needs to exist.\"",
+        "OpenAI recommends that defenders incorporate AI-assisted testing into vulnerability triage and revise CVSS scores where the evidence indicates higher exploitability.",
+        "OpenAI says operators should upgrade to the appropriate fixed NGINX release.",
+        "The post cites OpenAI's earlier security work: Aardvark, which evolved into Codex Security and is now part of Daybreak, plus Patch the Planet and the Daybreak for Frontline Defenders fund.",
+        "OpenAI says it is still exploring how much of exploit portability the exploit can do while it runs, and may release open-source skills or test harnesses.",
+        "OpenAI notes that the best way to avoid complicated heap overflows is to have fewer of them, and that rewriting risky legacy code in a memory-safe language is often the best solution."
+      ],
+      "sources": [
+        {
+          "title": "Dynamic Weird Machine Programming",
+          "url": "https://openai.com/index/dynamic-weird-machine-programming/",
+          "publisher": "OpenAI",
+          "published": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "slug": "meta-muse-india-launch",
+      "channel": "technology",
+      "lead": false,
+      "research": false,
+      "angle": "Meta brought its Muse personal AI agent to India on iOS and WhatsApp, with nearly 20 local brand connectors, days after cutting rival AI agents off WhatsApp's business platform. Meta published no prices; Reuters reports two paid tiers.",
+      "facts": [
+        "Meta announced on 16 December 2026 that Muse, its personal AI agent, is available in India on iOS and is coming soon on Android.",
+        "Meta's India post says people can also sign up for and chat with Muse inside WhatsApp without downloading another app, and that once set up, Muse appears alongside other WhatsApp chats.",
+        "Meta's India post says Muse can handle tasks such as sending an email, booking travel, chasing a refund and building a tracker, an itinerary, a study guide or a dashboard.",
+        "Meta says it will have nearly 20 brand partners at launch in India as connectors and website experiences.",
+        "Brand partners named by Meta as among those at launch include Zomato, Blinkit, Swiggy, BookMyShow, District, MakeMyTrip, ixigo, Paytm Travel, Urban Company, Aditya Birla Lifestyle Brands, Uber Parcel, BigBasket, Practo, cult.fit, Ultrahuman, Orange Health Labs and Woohoo by Pine Labs, with Shop by Razorpay coming soon.",
+        "Meta says people in India can also connect Muse to apps they already use, including Gmail, Google Calendar and Instagram.",
+        "Meta says people decide which connectors their Muse can use and how much access each gets, and can add or disconnect a service in settings.",
+        "Meta says Muse runs on Muse Secure VM, a dedicated computer in the cloud that stores data and credentials for connected services, with no visibility into people's passwords or payment methods, and that it cannot see passwords typed into a browser by the user.",
+        "Meta says Muse asks for approval before important actions such as sending an email or making a purchase, and that users can decide whether their interactions are used to train AI at Meta.",
+        "Meta says spaces, which let a user create a custom experience inside Muse such as a holiday gift organiser or a planning board, also arrive in India with this launch.",
+        "Meta says Muse is free for most of what people need, with subscription plans for those who want to do more; Meta's India posts give no prices.",
+        "Reuters reports that Meta offers two paid plans for Muse in India at 1,599 Indian rupees ($17.38) and 8,999 rupees ($97.82) a month, alongside a free tier.",
+        "Reuters reports that India has more than 500 million WhatsApp users and gives Muse its biggest audience yet.",
+        "Reuters reports that rival AI agents including Instinct lost access to WhatsApp in India and most other markets on Monday, under a policy barring general-purpose AI assistants from other companies from WhatsApp's business platform.",
+        "Reuters reports that the WhatsApp policy has drawn antitrust scrutiny from regulators in the European Union and Brazil.",
+        "Reuters reports that CEO Mark Zuckerberg said Muse is live for Apple iPhone users, with a launch for Android users to follow soon.",
+        "Reuters reports that Zuckerberg told analysts in October that more than 10 million people in the United States and Canada had set up Muse, and that the cost of running it had held back a global rollout.",
+        "Reuters reports that Muse made its United States debut in September 2026.",
+        "A Meta newsroom post about the European Union launch says Muse is powered by Muse Spark, the first model from Meta Superintelligence Labs, and that every Muse gets its own virtual computer in the cloud.",
+        "Meta says Muse is available to anyone aged 18 and over in India."
+      ],
+      "sources": [
+        {
+          "title": "Muse Is Now Available in India: The World's First Personal AI Agent Built for Everyone",
+          "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
+          "publisher": "Meta Newsroom",
+          "published": "2026-12-16"
+        },
+        {
+          "title": "Muse is Now in India and Connects People with the Brands they Love and Use Daily",
+          "url": "https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily",
+          "publisher": "Meta Newsroom",
+          "published": "2026-12-16"
+        },
+        {
+          "title": "Meta launches Muse AI agent in India, days after booting rival agents off WhatsApp",
+          "url": "https://www.channelnewsasia.com/business/meta-launches-muse-ai-agent-in-india-days-after-booting-rival-agents-whatsapp-6719701",
+          "publisher": "Channel NewsAsia (Reuters)",
+          "published": "2026-12-16"
+        },
+        {
+          "title": "Meet Muse: Your Personal AI Agent, Now in the EU",
+          "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+          "publisher": "Meta Newsroom"
+        }
+      ]
+    },
+    {
+      "slug": "google-gemini-decision-2",
+      "channel": "llm",
+      "lead": false,
+      "research": false,
+      "angle": "Google released Gemini Decision 2, a model that returns calibrated probabilities instead of prose. Google says it ties for first on the Artificial Analysis Decision Index at 79, with 120 to 170 millisecond latency at the same price as its predecessor; the caveats are a calibration change that breaks tuned thresholds and preview limits on data residency.",
+      "facts": [
+        "Google announced Gemini Decision 2 on 15 December 2026 in a post on its blog, saying the model is available through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business.",
+        "A decision model takes an input together with fixed questions and returns probability scores for each option in one step rather than generating text word by word.",
+        "Google says Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79, up 13 points from Gemini Decision 1.",
+        "Google says the model lowers end-to-end API latency to 120 to 170 milliseconds.",
+        "Gemini Decision 2 costs $0.10 per 1 million input tokens with $0 for output tokens, the same price as the first model, with a no-cost tier in Google AI Studio for prototyping.",
+        "Google says shared input is billed once per request regardless of how many questions are evaluated, with no output-token charges and no variable thinking-token bills.",
+        "Google says teams inside Google and external developers have scored more than 30 billion decisions through the Gemini Decisions API since it launched last month.",
+        "Google says the model accepts text, images, audio, video and PDFs, and that its largest gains are on multi-step reasoning, 256K long-context evaluation, rubric scoring, multilingual understanding and native multimodal tasks.",
+        "Unite.AI reports that a single request can contain 1 to 1,000 independent yes or no, fixed-choice or ordered rubric questions within a 262,144-token context window covering the input and all questions.",
+        "Unite.AI reports that answers include calibrated probabilities and confidence scores, and that migrating from Gemini Decision 1 requires recalibrating thresholds because yes or no probabilities now span the full 0 to 1 range.",
+        "Google says YouTube uses the Decisions API to evaluate content quality signals for its recommendation system.",
+        "Google says its Shopping retrieval team uses the Decisions API to prefer reliable, competitively priced offers over listings with high shipping fees or higher total prices, turning a long instruction with more than 10 quality preferences into one decision.",
+        "Google says existing users should update their model code to gemini-decision-2 and follow a calibration migration guide.",
+        "Google lists support through OpenRouter, LangChain, Vercel, LiteLLM, Pydantic AI, Pipecat, LiveKit and OpenCode, alongside Google's own SDKs.",
+        "Neural Brew reports that the model has no text generation, function calling, batch API or caching, and that Google Cloud preview offers no fine-tuning and no data residency commitment on the US and EU endpoints for as long as the preview lasts.",
+        "Neural Brew reports that data sent on the free AI Studio tier may be used to improve Google's products, which is not the case on the paid tier.",
+        "Google says an example of the API shows scoring a video across yes or no, multiple-choice and rubric questions in one call, using the google-genai Python client with api_version v1beta.",
+        "Google says the Decisions API launched with Gemini Decision 1 in November 2026."
+      ],
+      "sources": [
+        {
+          "title": "Gemini Decision 2: A frontier decision model",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "publisher": "Google (The Keyword)",
+          "published": "2026-12-15"
+        },
+        {
+          "title": "Google Releases Gemini Decision 2 for Probability-Based AI Decisions",
+          "url": "https://unite.ai/google-releases-gemini-decision-2-for-probability-based-ai-decisions",
+          "publisher": "Unite.AI",
+          "published": "2026-12-15"
+        },
+        {
+          "title": "Google launches Gemini Decision 2: tied for first on the Decision Index, faster at the same price",
+          "url": "https://neuralbrew.ai/en/articles/2026/12/google-gemini-decision-2-ties-top-decision-index-nvidia-nemotron-3-5-decision",
+          "publisher": "Neural Brew",
+          "published": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "slug": "freefall-open-source-voice-agent",
+      "channel": "open-source",
+      "lead": false,
+      "research": false,
+      "angle": "Freefall is a one-day-old MIT-licensed macOS voice and screen agent that bills itself as an open-source alternative to OpenAI Skydive. It is a tutorial-shaped explainer: what the repo is, how the screen-to-command loop works, how to install and dry-run it, and where it stops helping.",
+      "facts": [
+        "freefall is a public GitHub repository at walidboulanouar/freefall, created on 15 December 2026 at 00:03:35 UTC, under the MIT License.",
+        "The repository's description reads: \"The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.\"",
+        "GitDiscover lists the owner as Boulanouar Walid (GitHub user walidboulanouar) and the repository language as Python.",
+        "The GitHub REST API returned 11,348 stars, 2,027 forks, 776 open issues and 18 watchers for the repository on 16 December 2026, with main as the default branch and a last push at 06:35 UTC that day.",
+        "Upcurrent's 15 December 2026 daily snapshot recorded freefall as the fastest-rising AI repository, with 6,276 stars, 1,085 forks and a gain of 9,213 stars in 24 hours.",
+        "GitDiscover recorded 9.8K stars and 1.7K forks on 16 December 2026, a gain of 5.3K stars in 24 hours, and flagged momentum as volatile across recent snapshots.",
+        "Freefall requires macOS 14 or later, the Command Line Tools installed with xcode-select --install and no Xcode, and Python 3.11 or later or uv.",
+        "The quick start commands in the README are: git clone https://github.com/walidboulanouar/freefall && cd freefall, then make app, then open app/build/Freefall.app.",
+        "The README says make app builds the Python brain in .venv and the Freefall.app bundle in one command.",
+        "Onboarding asks for three permissions, Screen Recording, Accessibility and Microphone, lets the user pick a model and paste its key, which is saved in the login Keychain, then runs a dry run that plans steps on the real screen and clicks nothing.",
+        "Freefall has a Demo model that is scripted and runs offline with no key and no network; make demo runs it from the terminal.",
+        "make doctor reports what is missing and how to fix it in plain words; make brain-only builds the Python brain without the app.",
+        "Manual installation without make is python3 -m venv .venv, then source .venv/bin/activate, then pip install -e \".[dev]\", with ,voice added to the extras for the microphone.",
+        "To install the voice extras the README specifies pip install -e \".[dev,voice]\".",
+        "Freefall has three modes: Dry-run, which plans the input and posts nothing; Background, which acts inside the target app through Accessibility while the pointer does not move; and Drive, which uses the real mouse and keyboard and needs to be allowed in Settings.",
+        "Pressing Esc twice within one second stops everything in every mode, and touching the mouse or keyboard pauses or stops the agent depending on the mode.",
+        "The safety gate asks for confirmation before actions such as sending, deleting or buying in live mode.",
+        "The command line interface runs in dry-run by default and refuses to inject anything unless the user passes --live and confirms.",
+        "A worked example from the README sets OPENROUTER_API_KEY and runs: freefall run --dry-run --text \"search for Jev in the browser\" --provider openrouter:anthropic/claude-haiku-5.5 --decider openai:gpt-6-luna.",
+        "The same command with --live instead of --dry-run goes live after a confirmation prompt.",
+        "The voice example runs: freefall run --voice --provider gemini:gemini-3.1-flash-lite; a recorded file uses freefall run --voice-file hello.wav --provider gemini:gemini-3.1-flash-lite.",
+        "freefall replay runs/ prints a timing table of the last run from six logged clocks: observation, transport, inference, dispatch, app response and feedback time.",
+        "Provider strings include openai, openai-realtime, anthropic, gemini, gemini-live, gemini-computer-use, openrouter, ollama, lmstudio, vllm and openai-compatible.",
+        "Decision model options for --decider include openai:gpt-6-luna, structured with any provider, jev for TypeSafe, and local for offline heuristics used when no key is set.",
+        "The planner writes one command per line, such as click, type, press, drag, scroll, wait, say or done, and each line runs as soon as it is complete.",
+        "The Freefall brain runs as a local WebSocket server at ws://127.0.0.1:8765/v1/session by default, started with freefall serve, and the macOS app starts it automatically using the model the user picked.",
+        "The macOS app writes the brain's log to ~/Library/Logs/Freefall/brain.log.",
+        "Freefall ships an MCP server: freefall mcp serves over stdio, and Claude Code can add it with claude mcp add freefall -- freefall mcp.",
+        "For HTTP, the MCP server binds to 127.0.0.1:8766 and requires a bearer token generated with openssl rand -hex 32.",
+        "The MCP tools include freefall_observe, freefall_run_task, freefall_task_status, freefall_tasks, freefall_act, freefall_decide, freefall_point, freefall_stop and freefall_set_mode.",
+        "The README's comparison table lists Freefall as MIT-licensed, any model, macOS, free apart from model usage; OpenAI Skydive as closed, OpenAI models only, macOS, and ChatGPT Pro from $100 a month; HeyClicky as closed, vendor-chosen models, macOS and Windows, free tier and $20 and $100 plans.",
+        "Live mode is described as a preview: results with real models are still being measured, and the README says the OpenAI Realtime backend has not been run against the live API yet.",
+        "The README says Windows and Linux are not supported yet, and the roadmap includes signed and notarised app downloads so users do not have to build the app themselves, plus published latency benchmarks across models.",
+        "Freefall reports no telemetry; timing logs stay on the machine under runs/, and screenshots go only to the model providers the user chooses.",
+        "The optional pointer lane uses Dexter-1 0.8B by Steelman Labs under Apache 2.0, not bundled, and the README says a pointer step took about 0.95 seconds on an M1 Pro with MLX and is built for about 0.13 seconds on a 4090-class GPU.",
+        "The README reports one single run in which five typed judgments took 736 milliseconds on the OpenAI Decisions API versus 2,619 milliseconds to first text on the Responses API, noting it is a single run and not a benchmark.",
+        "The README says the optional pointer lane and a separate brain server mean API keys are read from environment variables at call time and never written to disk.",
+        "The GitHub REST API returned 776 open issues for the repository on 16 December 2026.",
+        "The GitHub releases API lists one release for the repository: tag v0.2.0, name Freefall v0.2.0, not a prerelease, published on 15 December 2026 at 22:21 UTC."
+      ],
+      "sources": [
+        {
+          "title": "walidboulanouar/freefall",
+          "url": "https://github.com/walidboulanouar/freefall",
+          "publisher": "GitHub",
+          "published": "2026-12-15"
+        },
+        {
+          "title": "GitHub REST API — repository metadata for walidboulanouar/freefall",
+          "url": "https://api.github.com/repos/walidboulanouar/freefall",
+          "publisher": "GitHub",
+          "published": "2026-12-16"
+        },
+        {
+          "title": "AI trends 15 December 2026: top repos, models, news",
+          "url": "https://upcurrent.dev/daily/2026-12-15.html",
+          "publisher": "Upcurrent",
+          "published": "2026-12-15"
+        },
+        {
+          "title": "freefall by walidboulanouar — repository analysis",
+          "url": "https://gitdiscover.org/repositories/walidboulanouar/freefall",
+          "publisher": "GitDiscover",
+          "published": "2026-12-16"
+        }
+      ]
+    }
+  ]
+}
