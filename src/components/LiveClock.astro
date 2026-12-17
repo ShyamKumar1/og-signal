@@ -1,0 +1,91 @@
+---
+/**
+ * LiveClock — the current time in the newsroom's timezone, ticking once a second.
+ * Props: zone? (IANA name, default Asia/Kolkata), label? (default "IST").
+ * Renders a <time> element; the server writes the build-time value and the
+ * script replaces it on the client. Screen readers get a quiet static label,
+ * the ticking digits are aria-hidden.
+ */
+interface Props {
+  zone?: string;
+  label?: string;
+}
+const { zone = 'Asia/Kolkata', label = 'IST' } = Astro.props;
+---
+
+<span class="live-clock" data-live-clock data-zone={zone}>
+  <span class="live-clock__dot" aria-hidden="true"></span>
+  <span class="live-clock__label">{label}</span>
+  <time class="live-clock__time" data-live-clock-time aria-hidden="true">--:--:--</time>
+</span>
+
+<style>
+  .live-clock {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .live-clock__dot {
+    width: 5px;
+    height: 5px;
+    background: var(--signal);
+    animation: clock-pulse 2.4s var(--ease) infinite;
+  }
+
+  .live-clock__time {
+    color: var(--ink);
+  }
+
+  @keyframes clock-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .live-clock__dot {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const initClock = () => {
+    document.querySelectorAll<HTMLElement>('[data-live-clock]').forEach((host) => {
+      if (host.dataset.ready === 'true') return;
+      host.dataset.ready = 'true';
+      const zone = host.dataset.zone || 'Asia/Kolkata';
+      const time = host.querySelector<HTMLElement>('[data-live-clock-time]');
+      if (!time) return;
+
+      const formatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: zone,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      });
+
+      const render = () => {
+        time.textContent = formatter.format(new Date());
+      };
+      render();
+      window.setInterval(render, 1000);
+    });
+  };
+
+  document.addEventListener('astro:page-load', initClock);
+  if (document.readyState !== 'loading') initClock();
+  else document.addEventListener('DOMContentLoaded', initClock);
+</script>

@@ -1,7 +1,8 @@
 ---
 /**
- * StatStrip — four (or more) desk figures divided by hairlines.
+ * StatStrip — desk figures in a hairline-bounded grid, ChainGPT metric style.
  * Props: items ({ label, value, note? }[]). Values must come from real data.
+ * The first cell carries a spectrum rule; numbers use the display face.
  */
 interface Props {
   items: { label: string; value: string | number; note?: string }[];
@@ -28,11 +29,28 @@ const { items } = Astro.props;
   }
 
   .stat-strip__cell {
+    position: relative;
     display: grid;
     align-content: start;
-    gap: 6px;
-    padding: clamp(20px, 2.4vw, 32px) clamp(16px, 2vw, 28px);
+    gap: 10px;
+    padding: clamp(22px, 2.6vw, 36px) clamp(16px, 2vw, 30px);
     border-left: 1px solid var(--line);
+  }
+
+  .stat-strip__cell::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 26px;
+    height: 1px;
+    background: var(--spectrum);
+    opacity: 0;
+    transition: opacity var(--duration) var(--ease);
+  }
+
+  .stat-strip__cell:hover::before {
+    opacity: 1;
   }
 
   .stat-strip__cell:first-child {
@@ -42,9 +60,9 @@ const { items } = Astro.props;
 
   .stat-strip dt {
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-size: var(--text-micro);
+    font-weight: 400;
+    letter-spacing: 0.06em;
     line-height: 1.4;
     text-transform: uppercase;
     color: var(--ink-mute);
@@ -52,18 +70,21 @@ const { items } = Astro.props;
 
   .stat-strip dd {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 3vw, 3.25rem);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.03em;
+    font-size: clamp(2.25rem, 3.4vw, 3.75rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
 
   .stat-strip__note {
     max-width: none;
-    font-size: 0.8125rem;
-    line-height: 1.4;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
     color: var(--ink-mute);
   }
 

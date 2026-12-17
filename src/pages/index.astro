@@ -3,17 +3,22 @@
  * Today — the wire.
  *
  * Sections, in reading order:
- *   1. Hero: the newest lead, plus a panel of everything filed in this update window.
- *   2. The brief: today's stories in one filterable list (topic filter is remembered).
- *   3. Topics: four sections, each carrying its own latest stories, not links to a list.
- *   4. Earlier: what was filed before today, then the archive link.
+ *   1. Headline ticker: what just landed, scrolling.
+ *   2. Hero: the newest lead as an oversized display headline, with the 3D
+ *      signal field beside it and the live desk figures underneath.
+ *   3. Latest updates: everything filed in this update window, hairline rows.
+ *   4. Today's stories: one filterable list (topic filter is remembered).
+ *   5. Topics: five sections, each carrying its own latest stories.
+ *   6. From the papers, earlier stories, and the archive band.
  *
- * There are no editions anywhere on this page. Time is a stamp on a story, not a section.
+ * There are no editions anywhere on this page. Time is a stamp on a story.
  */
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Kicker from '../components/Kicker.astro';
 import SectionHead from '../components/SectionHead.astro';
+import StatStrip from '../components/StatStrip.astro';
+import SignalOrb3D from '../components/SignalOrb3D.astro';
+import Ticker from '../components/Ticker.astro';
 import { CHANNEL_LIST, CHANNELS, SITE, UPDATE_COPY } from '../lib/site';
 import { fmtDate, fmtStamp, fmtTime, isoDay, pad, relTime } from '../lib/format';
 
@@ -72,6 +77,11 @@ const leadExcerpt = (firstBlock ?? '')
   .replace(/\s+/g, ' ')
   .trim();
 
+const tickerItems = wire.map((entry) => entry.data.title);
+const secondary = wire.filter((entry) => entry !== lead).slice(0, 4);
+const shelves = topics.filter((topic) => topic.latest.length > 0);
+const topicTicker = topics.map((topic) => `${topic.label} · ${topic.total}`);
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -84,157 +94,263 @@ const schema = {
 ---
 
 <Base title={SITE.title} description={SITE.description} schema={schema}>
+  <div class="ticker-wrap">
+    <Ticker items={tickerItems.length > 0 ? tickerItems : ['The wire is quiet']} label="Now" speed={52} />
+  </div>
+
   <section class="hero">
-    <div class="container hero__grid">
-      <div class="hero__copy">
-        <p class="dateline">
-          <span>{isToday ? 'Today' : 'Last updated'}, {fmtDate(briefDay)}</span>
-          <span>{brief.length} {brief.length === 1 ? 'story' : 'stories'}{isToday ? ' so far' : ''}</span>
-        </p>
-
-        <h1 class={lead ? 'hero__title hero__title--story' : 'hero__title'}>
-          {lead ? lead.data.title : 'News on AI, checked against its sources.'}
-        </h1>
-
-        <p class="lede">{lead ? lead.data.dek : SITE.tagline}</p>
-
-        {lead && (
-          <p class="hero__meta">
-            <span>{CHANNELS[lead.data.channel].label}</span>
-            <span>{lead.data.readingTime} min read</span>
-            <span>{lead.data.sources.length} sources</span>
-            <span>{relTime(lead.data.publishedAt)}</span>
+    <div class="container">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="dateline">
+            <span class="dateline__live" aria-hidden="true"></span>
+            <span>{isToday ? 'Today' : 'Last updated'}, {fmtDate(briefDay)}</span>
+            <span class="dateline__sep" aria-hidden="true">/</span>
+            <span>{brief.length} {brief.length === 1 ? 'story' : 'stories'}{isToday ? ' so far' : ''}</span>
+            <span class="dateline__sep" aria-hidden="true">/</span>
+            <span>{UPDATE_COPY}</span>
           </p>
-        )}
 
-        <div class="hero__actions">
-          {lead ? (
-            <a class="btn btn--primary" href={`/story/${lead.id}`}>
-              Read the top story
-            </a>
-          ) : (
-            <a class="btn btn--primary" href="/latest">
-              See all stories
-            </a>
+          <h1 class="hero__title">
+            {lead ? (
+              <a href={`/story/${lead.id}`}>
+                <span class="hero__title-index" aria-hidden="true">01</span>
+                <span class="hero__title-text">{lead.data.title}</span>
+              </a>
+            ) : (
+              <span class="hero__title-text">News on AI, <em>checked</em> against its sources.</span>
+            )}
+          </h1>
+
+          <p class="lede hero__lede">
+            {lead ? lead.data.dek : SITE.tagline}
+          </p>
+
+          {lead && (
+            <p class="hero__meta">
+              <span class={`hero__channel hero__channel--${lead.data.channel}`}>
+                <span class="hero__channel-dot" aria-hidden="true"></span>
+                {CHANNELS[lead.data.channel].label}
+              </span>
+              <span>{lead.data.readingTime} min read</span>
+              <span>{lead.data.sources.length} sources</span>
+              <span>{relTime(lead.data.publishedAt)}</span>
+            </p>
           )}
-          {earlier.length > 0 && (
-            <a class="link-arrow" href="#earlier">
-              Earlier stories
+
+          <div class="hero__actions">
+            {lead ? (
+              <a class="btn btn--primary" href={`/story/${lead.id}`}>
+                Read the top story
+                <span aria-hidden="true">→</span>
+              </a>
+            ) : (
+              <a class="btn btn--primary" href="/latest">
+                See all stories
+                <span aria-hidden="true">→</span>
+              </a>
+            )}
+            <a class="link-arrow" href="#brief">
+              Today's brief
               <span aria-hidden="true">→</span>
             </a>
-          )}
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <SignalOrb3D />
+          <p class="hero__visual-caption">
+            <span>Signal field</span>
+            <span aria-hidden="true">/</span>
+            <span>{totals.sources} sources indexed</span>
+          </p>
         </div>
       </div>
 
-      <aside class="wire" aria-labelledby="wire-heading">
-        <div class="wire__head">
-          <h2 id="wire-heading" class="wire__title">Latest updates</h2>
-          <span class="wire__stamp">
-            {lastUpdated ? `Updated ${fmtTime(lastUpdated)} IST` : 'Live'}
-          </span>
-        </div>
-
-        {wire.length === 0 ? (
-          <p class="wire__empty">No stories yet today. The next update is at 06:00 IST.</p>
-        ) : (
-          <ol class="wire__list">
-            {wire.map((entry) => (
-              <li class:list={['wire__item', { 'is-lead': entry === lead }]}>
-                <a href={`/story/${entry.id}`}>
-                  <span class="wire__time">
-                    <time datetime={entry.data.publishedAt.toISOString()}>{fmtTime(entry.data.publishedAt)}</time>
-                    <span class="wire__channel">{CHANNELS[entry.data.channel].short}</span>
-                  </span>
-                  <span class="wire__headline">{entry.data.title}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        )}
-
-        <p class="wire__foot">
-          {isToday ? 'Published today' : `Published ${fmtDate(briefDay)}`} · {sourceCount} sources · {UPDATE_COPY}
-        </p>
-      </aside>
-    </div>
-  </section>
-
-  <section class="section section--tight" id="brief" aria-labelledby="brief-heading">
-    <div class="container">
-      <SectionHead
-        title={isToday ? "Today's stories" : `Stories from ${fmtDate(briefDay)}`}
-        id="brief-heading"
-        action={{ href: '/latest', label: 'All stories' }}
+      <StatStrip
+        items={[
+          { label: 'Stories', value: totals.stories, note: 'Everything stays online' },
+          { label: 'Sources', value: totals.sources, note: 'Each linked from the story' },
+          { label: 'Topics', value: totals.topics, note: 'AI · LLM · ML · Tech · OSS' },
+          {
+            label: 'Last update',
+            value: lastUpdated ? fmtTime(lastUpdated) : '06:00',
+            note: lastUpdated ? `${UPDATE_COPY}` : UPDATE_COPY,
+          },
+        ]}
       />
-
-      <div class="filters" role="group" aria-label="Filter today's stories by topic" data-filters>
-        <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All topics</button>
-        {CHANNEL_LIST.map((channel) => (
-          <button type="button" class="filter" data-filter={channel.slug} aria-pressed="false">
-            {channel.short}
-            <span class="filter__count">
-              {brief.filter((entry) => entry.data.channel === channel.slug).length}
-            </span>
-          </button>
-        ))}
-      </div>
-
-      {brief.length === 0 ? (
-        <p class="empty-note">No stories yet. The first update runs at 06:00 IST.</p>
-      ) : (
-        <ol class="brief" data-brief>
-          {brief.map((entry, index) => (
-            <li class="brief__row" data-channel={entry.data.channel} data-reveal style={`--i:${index}`}>
-              <a href={`/story/${entry.id}`}>
-                <span class="brief__index" aria-hidden="true">{pad(index + 1)}</span>
-                <span class="brief__main">
-                  <span class="brief__top">
-                    <span class="chip chip--line">{CHANNELS[entry.data.channel].short}</span>
-                    <span class="brief__title">{entry.data.title}</span>
-                  </span>
-                  <span class="brief__dek">{entry.data.dek}</span>
-                </span>
-                <span class="brief__meta">
-                  <time datetime={entry.data.publishedAt.toISOString()}>{fmtTime(entry.data.publishedAt)} IST</time>
-                  <span>{entry.data.readingTime} min</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      )}
-
-      <p class="brief__empty-filter" data-empty-filter hidden>No stories in this topic today.</p>
     </div>
   </section>
+
+  <section class="section--tight package-section" aria-labelledby="package-heading">
+    <div class="container">
+      <SectionHead index="01" title="The latest package" id="package-heading" label="What just landed" action={{ href: '/latest', label: 'All stories' }} />
+
+      <div class="package">
+        {secondary.map((entry, index) => (
+          <article class="package__card" data-reveal style={`--i:${index}`}>
+            <a href={`/story/${entry.id}`}>
+              <p class="package__meta">
+                <span class={`package__channel package__channel--${entry.data.channel}`}>
+                  <span class="package__dot" aria-hidden="true"></span>
+                  {CHANNELS[entry.data.channel].short}
+                </span>
+                <span>{fmtTime(entry.data.publishedAt)} IST</span>
+                <span>{entry.data.readingTime} min</span>
+              </p>
+              <h3 class="package__title">{entry.data.title}</h3>
+              <p class="package__dek">{entry.data.dek}</p>
+              <span class="package__more" aria-hidden="true">Read →</span>
+            </a>
+          </article>
+        ))}
+        {secondary.length === 0 && <p class="empty-note">No other stories in this window.</p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight river-section" id="brief" aria-labelledby="brief-heading">
+    <div class="container">
+      <div class="river">
+        <div class="river__main">
+          <SectionHead
+            index="02"
+            title={isToday ? "Today's stories" : `Stories from ${fmtDate(briefDay)}`}
+            label="The full brief"
+            id="brief-heading"
+            action={{ href: '/latest', label: 'All stories' }}
+          />
+
+          <div class="filters" role="group" aria-label="Filter today's stories by topic" data-filters>
+            <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All topics</button>
+            {CHANNEL_LIST.map((channel) => (
+              <button type="button" class="filter" data-filter={channel.slug} aria-pressed="false">
+                {channel.short}
+                <span class="filter__count">
+                  {brief.filter((entry) => entry.data.channel === channel.slug).length}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {brief.length === 0 ? (
+            <p class="empty-note">No stories yet. The first update runs at 06:00 IST.</p>
+          ) : (
+            <ol class="brief" data-brief>
+              {brief.map((entry, index) => (
+                <li class="brief__row" data-channel={entry.data.channel} data-reveal style={`--i:${index}`}>
+                  <a href={`/story/${entry.id}`}>
+                    <span class="brief__index" aria-hidden="true">{pad(index + 1)}</span>
+                    <span class="brief__main">
+                      <span class="brief__top">
+                        <span class={`chip chip--line brief__chip brief__chip--${entry.data.channel}`}>
+                          {CHANNELS[entry.data.channel].short}
+                        </span>
+                        <span class="brief__title">{entry.data.title}</span>
+                      </span>
+                      <span class="brief__dek">{entry.data.dek}</span>
+                    </span>
+                    <span class="brief__meta">
+                      <time datetime={entry.data.publishedAt.toISOString()}>{fmtTime(entry.data.publishedAt)} IST</time>
+                      <span>{entry.data.readingTime} min</span>
+                    </span>
+                    <span class="brief__arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          )}
+
+          <p class="brief__empty-filter" data-empty-filter hidden>No stories in this topic today.</p>
+        </div>
+
+        <aside class="rail" aria-label="More from the wire">
+          <section class="rail__block" aria-labelledby="rail-latest">
+            <h2 class="rail__title" id="rail-latest">Latest updates</h2>
+            <ol class="rail__list">
+              {wire.map((entry, index) => (
+                <li>
+                  <a href={`/story/${entry.id}`}>
+                    <span class="rail__index" aria-hidden="true">{pad(index + 1)}</span>
+                    <span class="rail__body">
+                      <span class="rail__headline">{entry.data.title}</span>
+                      <span class="rail__meta">
+                        {fmtTime(entry.data.publishedAt)} · {CHANNELS[entry.data.channel].short}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section class="rail__block" aria-labelledby="rail-topics">
+            <h2 class="rail__title" id="rail-topics">Topics</h2>
+            <ul class="rail__topics">
+              {topics.map((topic) => (
+                <li class={`rail__topic rail__topic--${topic.slug}`}>
+                  <a href={`/channel/${topic.slug}`}>
+                    <span class="rail__topic-name">
+                      <span class="rail__dot" aria-hidden="true"></span>
+                      {topic.label}
+                    </span>
+                    <span class="rail__topic-count">{topic.total}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section class="rail__block rail__block--note" aria-labelledby="rail-note">
+            <h2 class="rail__title" id="rail-note">The desk</h2>
+            <p class="rail__note">
+              Checked at 06:00, 14:00 and 22:00 IST. Every story carries the sources it was
+              written from.
+            </p>
+            <a class="link-arrow" href="/editorial">
+              How we work
+              <span aria-hidden="true">→</span>
+            </a>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-wrap">
+    <Ticker items={topicTicker} label="Topics" separator="·" reverse speed={60} />
+  </div>
 
   <section class="section topics" id="topics" aria-labelledby="topics-heading">
     <div class="container">
-      <SectionHead title="Browse by topic" id="topics-heading" label="Latest in each topic" />
+      <SectionHead index="03" title="Browse by topic" id="topics-heading" label="Latest in each topic" />
 
-      <div class="topic-grid">
-        {topics.map((topic, index) => (
-          <section class="topic" aria-labelledby={`topic-${topic.slug}`} data-reveal style={`--i:${index}`}>
-            <header class="topic__head">
+      <div class="shelves">
+        {shelves.map((topic, index) => (
+          <section class={`shelf shelf--${topic.slug}`} aria-labelledby={`topic-${topic.slug}`} data-reveal style={`--i:${index}`}>
+            <header class="shelf__head">
               <h3 id={`topic-${topic.slug}`}>
-                <a href={`/channel/${topic.slug}`}>{topic.label}</a>
+                <a href={`/channel/${topic.slug}`}>
+                  <span class="shelf__dot" aria-hidden="true"></span>
+                  {topic.label}
+                </a>
               </h3>
-              <p class="topic__blurb">{topic.blurb}</p>
-              <p class="topic__count">
+              <p class="shelf__count">
                 {topic.total} {topic.total === 1 ? 'story' : 'stories'}
-                {topic.fresh > 0 && <span class="topic__fresh"> · {topic.fresh} today</span>}
+                {topic.fresh > 0 && <span class="shelf__fresh"> · {topic.fresh} today</span>}
               </p>
             </header>
+            <p class="shelf__blurb">{topic.blurb}</p>
 
             {topic.latest.length === 0 ? (
-              <p class="topic__empty">No stories here yet.</p>
+              <p class="shelf__empty">No stories here yet.</p>
             ) : (
-              <ol class="topic__list">
+              <ol class="shelf__list">
                 {topic.latest.map((entry) => (
                   <li>
                     <a href={`/story/${entry.id}`}>
-                      <span class="topic__title">{entry.data.title}</span>
-                      <span class="topic__time">
+                      <span class="shelf__title">{entry.data.title}</span>
+                      <span class="shelf__time">
                         {fmtDate(entry.data.publishedAt)} · {entry.data.readingTime} min
                       </span>
                     </a>
@@ -243,7 +359,7 @@ const schema = {
               </ol>
             )}
 
-            <a class="link-arrow topic__more" href={`/channel/${topic.slug}`}>
+            <a class="link-arrow shelf__more" href={`/channel/${topic.slug}`}>
               All {topic.short}
               <span aria-hidden="true">→</span>
             </a>
@@ -257,6 +373,7 @@ const schema = {
     <section class="section section--tight research-band" id="research" aria-labelledby="research-heading">
       <div class="container">
         <SectionHead
+          index="04"
           title="From the papers"
           id="research-heading"
           label="Studies, preprints and technical reports"
@@ -287,7 +404,7 @@ const schema = {
   {earlier.length > 0 && (
     <section class="section section--tight earlier" id="earlier" aria-labelledby="earlier-heading">
       <div class="container">
-        <SectionHead title="Earlier stories" id="earlier-heading" label="Before today" />
+        <SectionHead index="05" title="Earlier stories" id="earlier-heading" label="Before today" />
 
         <ol class="earlier__list">
           {earlier.map((entry) => (
@@ -295,7 +412,9 @@ const schema = {
               <a href={`/story/${entry.id}`}>
                 <span class="earlier__date">{fmtDate(entry.data.publishedAt)}</span>
                 <span class="earlier__title">{entry.data.title}</span>
-                <span class="earlier__topic">{CHANNELS[entry.data.channel].short}</span>
+                <span class={`earlier__topic earlier__topic--${entry.data.channel}`}>
+                  {CHANNELS[entry.data.channel].short}
+                </span>
               </a>
             </li>
           ))}
@@ -307,6 +426,7 @@ const schema = {
   <section class="section archive-band" aria-labelledby="archive-heading">
     <div class="container archive-band__inner">
       <div>
+        <p class="archive-band__label">Archive</p>
         <h2 id="archive-heading">{totals.stories} stories so far.</h2>
         <p class="archive-band__copy">
           {totals.sources} sources across {totals.topics} topics, the earliest published
@@ -315,7 +435,10 @@ const schema = {
         </p>
       </div>
       <div class="archive-band__actions">
-        <a class="btn btn--primary" href="/latest">See all stories</a>
+        <a class="btn btn--primary" href="/latest">
+          See all stories
+          <span aria-hidden="true">→</span>
+        </a>
         <a class="link-arrow" href="/rss.xml">
           RSS
           <span aria-hidden="true">→</span>
@@ -325,12 +448,20 @@ const schema = {
   </section>
 </Base>
 
+
 <style>
+  /* ---------- shared bits ---------- */
+
+  .ticker-wrap {
+    background: var(--paper);
+  }
+
   /* ---------- hero ---------- */
 
   .hero {
     position: relative;
     overflow: clip;
+    border-bottom: 1px solid var(--line);
   }
 
   .hero::before {
@@ -345,10 +476,10 @@ const schema = {
   .hero__grid {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-    gap: clamp(32px, 5vw, 88px);
-    align-items: start;
-    padding-block: clamp(36px, 6vw, 88px) clamp(40px, 6vw, 80px);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+    padding-block: clamp(40px, 6vw, 96px) clamp(32px, 4vw, 56px);
   }
 
   .hero__copy {
@@ -360,38 +491,120 @@ const schema = {
   .dateline {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 16px;
+    align-items: center;
+    gap: 6px 14px;
     margin: 0;
     color: var(--ink-mute);
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.08em;
+    font-size: var(--text-micro);
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
 
-  .hero__copy h1 {
-    max-width: 18ch;
+  .dateline__live {
+    width: 6px;
+    height: 6px;
+    background: var(--signal);
+    animation: live-pulse 2.4s var(--ease) infinite;
   }
 
-  .hero__title--story {
-    font-size: clamp(32px, 3.15vw + 8px, 58px);
+  .dateline__sep {
+    color: var(--line);
+  }
+
+  @keyframes live-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  .hero__title {
+    display: grid;
+    gap: 14px;
+    max-width: 38ch;
+    font-size: clamp(2.25rem, 2.6vw + 1rem, 4.25rem);
     line-height: 1.04;
-    letter-spacing: -0.025em;
-    max-width: 22ch;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__title a {
+    display: grid;
+    gap: 14px;
+    transition: color var(--duration) var(--ease);
+  }
+
+  .hero__title a:hover .hero__title-text {
+    color: var(--accent);
+  }
+
+  .hero__title-index {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+  }
+
+  .hero__title-text em {
+    color: var(--accent);
+  }
+
+  .hero__title-text {
+    text-wrap: balance;
+  }
+
+  .hero__lede {
+    max-width: 52ch;
   }
 
   .hero__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 20px;
+    align-items: center;
+    gap: 8px 22px;
     max-width: none;
     color: var(--ink-mute);
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.06em;
+    font-size: var(--text-micro);
+    letter-spacing: 0.04em;
     line-height: 1.5;
     text-transform: uppercase;
+  }
+
+  .hero__channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink-soft);
+  }
+
+  .hero__channel-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--ink-mute);
+  }
+
+  .hero__channel--ai .hero__channel-dot {
+    background: var(--c-ai);
+  }
+
+  .hero__channel--llm .hero__channel-dot {
+    background: var(--c-llm);
+  }
+
+  .hero__channel--ml .hero__channel-dot {
+    background: var(--c-ml);
+  }
+
+  .hero__channel--technology .hero__channel-dot {
+    background: var(--c-tech);
+  }
+
+  .hero__channel--open-source .hero__channel-dot {
+    background: var(--c-oss);
   }
 
   .hero__actions {
@@ -402,162 +615,220 @@ const schema = {
     padding-top: var(--space-2);
   }
 
-  /* ---------- the wire ---------- */
-
-  .wire {
+  .hero__visual {
     display: grid;
-    gap: var(--space-3);
-    padding: var(--space-5);
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-card);
+    gap: 10px;
+    min-width: 0;
   }
 
-  .wire__head {
+  .hero__visual-caption {
     display: flex;
-    align-items: baseline;
     justify-content: space-between;
     gap: var(--space-4);
-    padding-bottom: var(--space-3);
+    max-width: none;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* ---------- the latest package: featured grid ---------- */
+
+  .package-section {
     border-bottom: 1px solid var(--line);
   }
 
-  .wire__title {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-
-  .wire__stamp {
-    font-family: var(--font-mono);
-    font-size: var(--text-micro);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-  }
-
-  .wire__list {
+  .package {
     display: grid;
-    gap: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-top: 0;
   }
 
-  .wire__item + .wire__item {
-    border-top: 1px solid var(--line-soft);
-  }
-
-  .wire__item a {
-    display: grid;
-    grid-template-columns: 74px minmax(0, 1fr);
-    gap: var(--space-3);
-    align-items: baseline;
-    padding-block: 12px;
-    min-height: 44px;
+  .package__card {
+    background: var(--paper);
+    min-width: 0;
     transition: background-color var(--duration) var(--ease);
   }
 
-  .wire__item a:hover {
-    background: color-mix(in srgb, var(--paper-band) 55%, transparent);
+  .package__card:hover {
+    background: var(--paper-band);
   }
 
-  .wire__time {
+  .package__card a {
     display: grid;
-    gap: 2px;
+    align-content: start;
+    gap: 14px;
+    height: 100%;
+    padding: clamp(18px, 2vw, 28px);
+  }
+
+  .package__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    max-width: none;
     font-family: var(--font-mono);
     font-size: var(--text-micro);
-    letter-spacing: 0.06em;
-    color: var(--ink-mute);
-  }
-
-  .wire__channel {
-    color: var(--ink-soft);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .wire__headline {
-    font-size: 0.9375rem;
-    line-height: 1.4;
-    color: var(--ink);
-  }
-
-  .wire__item.is-lead .wire__headline {
-    font-weight: 500;
-  }
-
-  .wire__item a:hover .wire__headline {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-
-  .wire__foot,
-  .wire__empty {
-    margin: 0;
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--line);
-    color: var(--ink-mute);
-    font-family: var(--font-mono);
-    font-size: var(--text-micro);
-    line-height: 1.6;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    color: var(--ink-mute);
   }
 
-  /* ---------- filters ---------- */
+  .package__channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-soft);
+  }
+
+  .package__dot {
+    width: 5px;
+    height: 5px;
+    background: currentColor;
+  }
+
+  .package__channel--ai {
+    color: var(--c-ai);
+  }
+
+  .package__channel--llm {
+    color: var(--c-llm);
+  }
+
+  .package__channel--ml {
+    color: var(--c-ml);
+  }
+
+  .package__channel--technology {
+    color: var(--c-tech);
+  }
+
+  .package__channel--open-source {
+    color: var(--c-oss);
+  }
+
+  .package__title {
+    font-size: clamp(1.25rem, 0.6vw + 1.05rem, 1.625rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    transition: color var(--duration) var(--ease);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: calc(3 * 1.1em);
+  }
+
+  .package__card:hover .package__title {
+    color: var(--accent);
+  }
+
+  .package__dek {
+    font-size: var(--text-ui);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink-mute);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .package__more {
+    align-self: end;
+    padding-top: 6px;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    transition: color var(--duration) var(--ease);
+  }
+
+  .package__card:hover .package__more {
+    color: var(--accent);
+  }
+
+  /* ---------- river + rail ---------- */
+
+  .river-section {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .river {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .river__main {
+    min-width: 0;
+  }
+
+  /* filters */
 
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    padding-bottom: var(--space-4);
+    gap: 0;
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--line);
   }
 
   .filter {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    min-height: 38px;
-    padding: 8px 14px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 16px;
+    border-right: 1px solid var(--line);
     background: transparent;
-    color: var(--ink-soft);
+    color: var(--ink-mute);
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.08em;
+    font-size: var(--text-micro);
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     cursor: pointer;
-    transition:
-      border-color var(--duration) var(--ease),
-      color var(--duration) var(--ease),
-      background-color var(--duration) var(--ease);
+    transition: color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+  }
+
+  .filter:first-child {
+    padding-left: 0;
+  }
+
+  .filter:last-child {
+    border-right: 0;
   }
 
   .filter:hover {
-    border-color: var(--ink-mute);
     color: var(--ink);
   }
 
   .filter.is-on {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
+    color: var(--ink);
+  }
+
+  .filter.is-on::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
   }
 
   .filter__count {
-    font-size: var(--text-micro);
-    opacity: 0.65;
+    opacity: 0.55;
   }
 
-  /* ---------- brief ---------- */
-
-  .brief {
-    border-top: 1px solid var(--line);
-  }
+  /* brief rows */
 
   .brief__row {
     border-bottom: 1px solid var(--line);
@@ -569,7 +840,7 @@ const schema = {
 
   .brief__row a {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 120px;
+    grid-template-columns: 44px minmax(0, 1fr) 130px 28px;
     gap: var(--space-4);
     align-items: start;
     padding-block: var(--space-5);
@@ -577,21 +848,20 @@ const schema = {
   }
 
   .brief__row a:hover {
-    background: color-mix(in srgb, var(--paper-band) 60%, transparent);
+    background: var(--paper-band);
   }
 
   .brief__index {
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.06em;
+    font-size: var(--text-micro);
+    letter-spacing: 0.04em;
     color: var(--ink-mute);
     padding-top: 5px;
   }
 
   .brief__main {
     display: grid;
-    gap: 6px;
+    gap: 8px;
     min-width: 0;
   }
 
@@ -599,14 +869,34 @@ const schema = {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+  }
+
+  .brief__chip--ai {
+    color: var(--c-ai);
+  }
+
+  .brief__chip--llm {
+    color: var(--c-llm);
+  }
+
+  .brief__chip--ml {
+    color: var(--c-ml);
+  }
+
+  .brief__chip--technology {
+    color: var(--c-tech);
+  }
+
+  .brief__chip--open-source {
+    color: var(--c-oss);
   }
 
   .brief__title {
     font-family: var(--font-display);
-    font-size: clamp(1.125rem, 0.35vw + 1.05rem, 1.375rem);
-    font-weight: 600;
-    line-height: 1.25;
+    font-size: clamp(1.375rem, 0.5vw + 1.2rem, 1.75rem);
+    font-weight: 500;
+    line-height: 1.12;
     letter-spacing: -0.01em;
     color: var(--ink);
     overflow-wrap: break-word;
@@ -614,14 +904,13 @@ const schema = {
   }
 
   .brief__row a:hover .brief__title {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    color: var(--accent);
   }
 
   .brief__dek {
     max-width: 62ch;
     font-size: var(--text-ui);
+    font-weight: 300;
     line-height: 1.5;
     color: var(--ink-mute);
   }
@@ -631,148 +920,351 @@ const schema = {
     justify-items: end;
     gap: 4px;
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.06em;
+    font-size: var(--text-micro);
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--ink-mute);
-    padding-top: 3px;
+    padding-top: 4px;
     text-align: right;
+  }
+
+  .brief__arrow {
+    justify-self: end;
+    padding-top: 2px;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    color: var(--ink-mute);
+    transition: transform var(--duration) var(--ease), color var(--duration) var(--ease);
+  }
+
+  .brief__row a:hover .brief__arrow {
+    transform: translateX(3px);
+    color: var(--accent);
   }
 
   .brief__empty-filter {
     padding-block: var(--space-6);
     color: var(--ink-mute);
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.06em;
+    font-size: var(--text-micro);
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
 
-  /* ---------- topics ---------- */
+  /* rail */
 
-  .topics {
-    background: var(--paper-band);
-    border-block: 1px solid var(--line);
+  .rail {
+    display: grid;
+    gap: var(--space-6);
+    position: sticky;
+    top: calc(var(--header-h-sm) + 24px);
   }
 
-  .topic-grid {
+  .rail__block {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .rail__title {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .rail__list {
+    display: grid;
+  }
+
+  .rail__list li + li {
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .rail__list a {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 10px;
+    padding-block: 11px;
+    min-height: 44px;
+    align-items: start;
+  }
+
+  .rail__index {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    color: var(--ink-mute);
+    padding-top: 2px;
+  }
+
+  .rail__body {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .rail__headline {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink);
+    transition: color var(--duration) var(--ease);
+  }
+
+  .rail__list a:hover .rail__headline {
+    color: var(--accent);
+  }
+
+  .rail__meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  .rail__topics {
+    display: grid;
+  }
+
+  .rail__topic {
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .rail__topic a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding-block: 8px;
+    font-size: var(--text-ui);
+    color: var(--ink-soft);
+    transition: color var(--duration) var(--ease);
+  }
+
+  .rail__topic a:hover {
+    color: var(--ink);
+  }
+
+  .rail__topic-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rail__dot {
+    width: 5px;
+    height: 5px;
+    background: var(--ink-mute);
+  }
+
+  .rail__topic--ai .rail__dot {
+    background: var(--c-ai);
+  }
+
+  .rail__topic--llm .rail__dot {
+    background: var(--c-llm);
+  }
+
+  .rail__topic--ml .rail__dot {
+    background: var(--c-ml);
+  }
+
+  .rail__topic--technology .rail__dot {
+    background: var(--c-tech);
+  }
+
+  .rail__topic--open-source .rail__dot {
+    background: var(--c-oss);
+  }
+
+  .rail__topic-count {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    color: var(--ink-mute);
+  }
+
+  .rail__block--note {
+    gap: var(--space-4);
+  }
+
+  .rail__note {
+    max-width: none;
+    font-size: var(--text-ui);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink-mute);
+  }
+
+  /* ---------- topics: shelves ---------- */
+
+  .topics {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .shelves {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px;
     background: var(--line);
     border: 1px solid var(--line);
-    border-radius: var(--radius-card);
-    overflow: hidden;
+    border-top: 0;
   }
 
   /* An odd number of topics leaves one cell alone on the last row. */
-  .topic:last-child:nth-child(odd) {
+  .shelf:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 
-  .topic {
+  .shelf {
     display: grid;
     align-content: start;
     gap: var(--space-4);
-    padding: clamp(20px, 2.4vw, 32px);
+    padding: clamp(20px, 2.6vw, 36px);
     background: var(--paper);
+    transition: background-color var(--duration) var(--ease);
   }
 
-  .topic__head {
-    display: grid;
-    gap: 6px;
+  .shelf:hover {
+    background: var(--paper-band);
   }
 
-  .topic__head h3 {
+  .shelf__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .shelf__head h3 {
     margin: 0;
-    font-size: clamp(1.35rem, 0.8vw + 1.2rem, 1.75rem);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
+    font-size: clamp(1.75rem, 1.2vw + 1.4rem, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
   }
 
-  .topic__head h3 a {
+  .shelf__head h3 a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
     transition: color var(--duration) var(--ease);
   }
 
-  .topic__head h3 a:hover {
+  .shelf__dot {
+    width: 7px;
+    height: 7px;
+    background: var(--ink-mute);
+    flex: none;
+  }
+
+  .shelf--ai .shelf__dot {
+    background: var(--c-ai);
+  }
+
+  .shelf--llm .shelf__dot {
+    background: var(--c-llm);
+  }
+
+  .shelf--ml .shelf__dot {
+    background: var(--c-ml);
+  }
+
+  .shelf--technology .shelf__dot {
+    background: var(--c-tech);
+  }
+
+  .shelf--open-source .shelf__dot {
+    background: var(--c-oss);
+  }
+
+  .shelf__head h3 a:hover {
     color: var(--accent);
   }
 
-  .topic__blurb {
+  .shelf__count {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    white-space: nowrap;
+  }
+
+  .shelf__fresh {
+    color: var(--signal);
+  }
+
+  .shelf__blurb {
     margin: 0;
     max-width: 46ch;
     font-size: var(--text-ui);
+    font-weight: 300;
     line-height: 1.5;
     color: var(--ink-soft);
   }
 
-  .topic__count {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-micro);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-  }
-
-  .topic__fresh {
-    color: var(--sage-deep);
-  }
-
-  .topic__list {
+  .shelf__list {
     display: grid;
     border-top: 1px solid var(--line);
   }
 
-  .topic__list li {
+  .shelf__list li {
     border-bottom: 1px solid var(--line-soft);
   }
 
-  .topic__list a {
+  .shelf__list a {
     display: grid;
-    gap: 4px;
+    gap: 5px;
     padding-block: 12px;
     min-height: 44px;
   }
 
-  .topic__title {
+  .shelf__title {
     font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: -0.005em;
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.25;
     color: var(--ink);
   }
 
-  .topic__list a:hover .topic__title {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+  .shelf__list a:hover .shelf__title {
+    color: var(--accent);
   }
 
-  .topic__time {
+  .shelf__time {
     font-family: var(--font-mono);
     font-size: var(--text-micro);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--ink-mute);
   }
 
-  .topic__empty {
+  .shelf__empty {
     margin: 0;
     padding-block: var(--space-4);
     color: var(--ink-mute);
     font-family: var(--font-mono);
-    font-size: var(--text-label);
+    font-size: var(--text-micro);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
   }
 
-  .topic__more {
+  .shelf__more {
     justify-self: start;
   }
 
   /* ---------- research ---------- */
+
+  .research-band {
+    border-bottom: 1px solid var(--line);
+  }
 
   .research-list {
     border-top: 1px solid var(--line);
@@ -784,7 +1276,7 @@ const schema = {
 
   .research-row a {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 220px;
+    grid-template-columns: minmax(0, 1fr) 240px;
     gap: var(--space-4);
     align-items: baseline;
     padding-block: var(--space-4);
@@ -792,34 +1284,32 @@ const schema = {
   }
 
   .research-row a:hover {
-    background: color-mix(in srgb, var(--paper-band) 60%, transparent);
+    background: var(--paper-band);
   }
 
   .research-row__main {
     display: grid;
-    gap: 5px;
+    gap: 6px;
     min-width: 0;
   }
 
   .research-row__title {
     font-family: var(--font-display);
-    font-size: clamp(1.0625rem, 0.3vw + 1rem, 1.25rem);
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
+    font-size: clamp(1.25rem, 0.4vw + 1.1rem, 1.5rem);
+    font-weight: 500;
+    line-height: 1.15;
     color: var(--ink);
     overflow-wrap: break-word;
   }
 
   .research-row a:hover .research-row__title {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    color: var(--accent);
   }
 
   .research-row__dek {
     max-width: 72ch;
     font-size: var(--text-ui);
+    font-weight: 300;
     line-height: 1.5;
     color: var(--ink-mute);
   }
@@ -831,14 +1321,14 @@ const schema = {
     gap: 6px 14px;
     font-family: var(--font-mono);
     font-size: var(--text-micro);
-    letter-spacing: 0.07em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--ink-mute);
     text-align: right;
   }
 
   .research-row__venue {
-    color: var(--sage-deep);
+    color: var(--signal);
   }
 
   @media (max-width: 720px) {
@@ -856,7 +1346,8 @@ const schema = {
   /* ---------- earlier ---------- */
 
   .earlier {
-    padding-top: clamp(40px, 5vw, 64px);
+    padding-top: clamp(48px, 6vw, 96px);
+    border-bottom: 1px solid var(--line);
   }
 
   .earlier__list {
@@ -869,7 +1360,7 @@ const schema = {
 
   .earlier__row a {
     display: grid;
-    grid-template-columns: 130px minmax(0, 1fr) 60px;
+    grid-template-columns: 140px minmax(0, 1fr) 70px;
     gap: var(--space-4);
     align-items: baseline;
     padding-block: var(--space-4);
@@ -877,14 +1368,14 @@ const schema = {
   }
 
   .earlier__row a:hover {
-    background: color-mix(in srgb, var(--paper-band) 60%, transparent);
+    background: var(--paper-band);
   }
 
   .earlier__date,
   .earlier__topic {
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.06em;
+    font-size: var(--text-micro);
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--ink-mute);
   }
@@ -893,46 +1384,66 @@ const schema = {
     text-align: right;
   }
 
+  .earlier__topic--ai {
+    color: var(--c-ai);
+  }
+
+  .earlier__topic--llm {
+    color: var(--c-llm);
+  }
+
+  .earlier__topic--ml {
+    color: var(--c-ml);
+  }
+
+  .earlier__topic--technology {
+    color: var(--c-tech);
+  }
+
+  .earlier__topic--open-source {
+    color: var(--c-oss);
+  }
+
   .earlier__title {
     font-family: var(--font-display);
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.3;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
     color: var(--ink);
   }
 
   .earlier__row a:hover .earlier__title {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    color: var(--accent);
   }
 
   /* ---------- archive band ---------- */
 
   .archive-band {
-    background: var(--paper-deep);
-    border-top: 1px solid var(--line);
+    background: var(--paper);
   }
 
   .archive-band__inner {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-5);
   }
 
   .archive-band h2 {
-    margin: 0;
-    font-size: clamp(1.75rem, 2vw + 1rem, 2.75rem);
+    margin: 10px 0 0;
+    font-size: clamp(2.25rem, 3.2vw + 1.2rem, 4.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
 
   .archive-band__copy {
     max-width: 52ch;
-    margin-top: var(--space-3);
-    color: var(--ink-soft);
+    margin-top: var(--space-4);
+    color: var(--ink-mute);
     font-size: var(--text-ui);
+    font-weight: 300;
   }
 
   .archive-band__actions {
@@ -944,18 +1455,44 @@ const schema = {
 
   /* ---------- responsive ---------- */
 
+  @media (max-width: 1180px) {
+    .package {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 1080px) {
+    .river {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rail {
+      position: static;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+
   @media (max-width: 960px) {
     .hero__grid {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-6);
     }
 
-    .topic-grid {
+    .shelves {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rail {
       grid-template-columns: minmax(0, 1fr);
     }
   }
 
   @media (max-width: 720px) {
+    .package {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .brief__row a {
       grid-template-columns: 32px minmax(0, 1fr);
       gap: var(--space-3);
@@ -970,17 +1507,17 @@ const schema = {
       padding-top: 0;
     }
 
+    .brief__arrow {
+      display: none;
+    }
+
     .earlier__row a {
-      grid-template-columns: minmax(0, 1fr) 52px;
+      grid-template-columns: minmax(0, 1fr) 60px;
       gap: var(--space-2) var(--space-3);
     }
 
     .earlier__date {
       grid-column: 1 / -1;
-    }
-
-    .wire__item a {
-      grid-template-columns: 64px minmax(0, 1fr);
     }
   }
 </style>

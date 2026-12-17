@@ -29,7 +29,6 @@ const schema = {
   isPartOf: { '@type': 'WebSite', name: SITE.title, url: SITE.url },
 };
 ---
-
 <Base
   title="Research"
   description="Papers, preprints and technical reports on AI, language models and machine learning, with what the result does and does not show."
@@ -41,35 +40,33 @@ const schema = {
 
   <section class="research">
     <div class="container">
-      <header class="page-head">
-        <Kicker
-          label="Research"
-          text={`${stories.length} ${stories.length === 1 ? 'paper' : 'papers'} covered`}
-        />
-        <h1>Papers, read closely.</h1>
-        <p class="lede">
-          New studies, preprints and technical reports across AI, language models and machine learning.
-          Each piece says what the result is, what the numbers actually show, and what the authors did
-          not test. The paper itself is linked at the bottom of every story.
+      <header class="research-head">
+        <p class="research-head__label">
+          <span class="research-head__dot" aria-hidden="true"></span>
+          Research
+          <span class="research-head__sep" aria-hidden="true">/</span>
+          {stories.length} {stories.length === 1 ? 'paper' : 'papers'} covered
         </p>
-        <p class="page-head__meta">
-          <span>{sourceCount} sources linked</span>
-          <span>Newest first</span>
-          <span>All times IST</span>
-        </p>
-        <div class="page-head__actions">
-          <a class="link-arrow" href={feed}>
-            Research feed
-            <span aria-hidden="true">→</span>
-          </a>
+        <h1>Papers, <span>read closely.</span></h1>
+        <div class="research-head__foot">
+          <p class="lede">
+            New studies, preprints and technical reports across AI, language models and machine
+            learning. Each piece says what the result is, what the numbers actually show, and what
+            the authors did not test. The paper itself is linked at the bottom of every story.
+          </p>
+          <div class="research-head__actions">
+            <p class="page-head__meta">
+              <span>{sourceCount} sources linked</span>
+              <span>Newest first</span>
+              <span>All times IST</span>
+            </p>
+            <a class="link-arrow" href={feed}>
+              Research feed
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </header>
-
-      <SectionHead
-        title="Latest research"
-        label="Newest first"
-        action={stories.length > 0 ? { href: '/latest', label: 'All stories' } : undefined}
-      />
 
       {stories.length === 0 ? (
         <p class="empty-note">
@@ -85,7 +82,9 @@ const schema = {
                 <span class="paper__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <div class="paper__main">
                   <div class="paper__top">
-                    <span class="chip chip--line">{CHANNELS[story.data.channel].short}</span>
+                    <span class={`chip chip--line paper__chip paper__chip--${story.data.channel}`}>
+                      {CHANNELS[story.data.channel].short}
+                    </span>
                     <h2 class="paper__title">
                       <a href={`/story/${story.id}`}>{story.data.title}</a>
                     </h2>
@@ -126,57 +125,127 @@ const schema = {
     padding-bottom: var(--section-y);
   }
 
+  .research-head {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: clamp(40px, 6vw, 88px) clamp(32px, 4vw, 56px);
+  }
+
+  .research-head__label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  .research-head__dot {
+    width: 6px;
+    height: 6px;
+    background: var(--signal);
+  }
+
+  .research-head__sep {
+    color: var(--line);
+  }
+
+  .research-head h1 {
+    font-size: clamp(2.75rem, 4vw + 1.2rem, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+  }
+
+  .research-head h1 span {
+    color: var(--ink-mute);
+  }
+
+  .research-head__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .research-head__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
   .papers {
+    display: grid;
     border-top: 1px solid var(--line);
   }
 
   .paper {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .paper {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 150px;
+    grid-template-columns: 56px minmax(0, 1fr) 180px;
     gap: var(--space-4);
-    align-items: start;
     padding-block: var(--space-5);
+    border-bottom: 1px solid var(--line);
     transition: background-color var(--duration) var(--ease);
   }
 
   .paper:hover {
-    background: color-mix(in srgb, var(--paper-band) 60%, transparent);
+    background: var(--paper-band);
   }
 
   .paper__index {
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.06em;
+    font-size: var(--text-micro);
+    letter-spacing: 0.04em;
     color: var(--ink-mute);
-    padding-top: 5px;
+    padding-top: 6px;
   }
 
   .paper__main {
     display: grid;
-    gap: 7px;
+    gap: 8px;
     min-width: 0;
   }
 
   .paper__top {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .paper__chip--ai {
+    color: var(--c-ai);
+  }
+
+  .paper__chip--llm {
+    color: var(--c-llm);
+  }
+
+  .paper__chip--ml {
+    color: var(--c-ml);
+  }
+
+  .paper__chip--technology {
+    color: var(--c-tech);
+  }
+
+  .paper__chip--open-source {
+    color: var(--c-oss);
   }
 
   .paper__title {
-    margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1.125rem, 0.35vw + 1.05rem, 1.375rem);
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-    overflow-wrap: break-word;
+    font-size: clamp(1.5rem, 0.6vw + 1.3rem, 2rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin: 0;
     min-width: 0;
   }
 
@@ -184,21 +253,14 @@ const schema = {
     transition: color var(--duration) var(--ease);
   }
 
-  .paper__title a:hover {
+  .paper:hover .paper__title a {
     color: var(--accent);
   }
 
   .paper__dek {
-    margin: 0;
-  }
-
-  .paper__meta {
-    margin: 0;
-  }
-
-  .paper__dek {
-    max-width: 66ch;
+    max-width: 72ch;
     font-size: var(--text-ui);
+    font-weight: 300;
     line-height: 1.5;
     color: var(--ink-mute);
   }
@@ -207,65 +269,65 @@ const schema = {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 16px;
+    max-width: none;
     font-family: var(--font-mono);
     font-size: var(--text-micro);
-    letter-spacing: 0.07em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--ink-mute);
   }
 
   .paper__venue {
-    color: var(--sage-deep);
+    color: var(--signal);
   }
 
   .paper__id {
     color: var(--ink-soft);
-    text-transform: none;
-    letter-spacing: 0.02em;
   }
 
   .paper__aside {
-    display: flex;
-    justify-content: flex-end;
-    padding-top: 3px;
+    display: grid;
+    justify-items: end;
+    align-content: start;
+    padding-top: 4px;
   }
 
   .paper__link {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    min-height: 44px;
     font-family: var(--font-mono);
     font-size: var(--text-micro);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--ink-soft);
-    white-space: nowrap;
+    border-bottom: 1px solid var(--line);
+    transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease);
   }
 
   .paper__link:hover {
     color: var(--accent);
+    border-color: var(--accent);
   }
 
   .paper__meta-right {
     font-family: var(--font-mono);
     font-size: var(--text-micro);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--ink-mute);
-    white-space: nowrap;
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 860px) {
     .paper {
-      grid-template-columns: 32px minmax(0, 1fr);
+      grid-template-columns: 36px minmax(0, 1fr);
       gap: var(--space-3);
-      padding-block: var(--space-4);
     }
 
     .paper__aside {
       grid-column: 2;
-      justify-content: flex-start;
-      padding-top: 2px;
+      justify-items: start;
     }
   }
 </style>

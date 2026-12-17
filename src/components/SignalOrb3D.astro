@@ -1,0 +1,356 @@
+---
+/**
+ * SignalOrb3D — the homepage's 3D centrepiece.
+ *
+ * A field of ~7,480 particles arranged as layered signal waveforms that
+ * curve through space, rendered with Three.js on a transparent canvas.
+ * It drifts slowly, tilts with the pointer, and brightens toward the accent.
+ *
+ * No props. Colours come from the CSS custom properties --ink and --signal,
+ * so the scene follows the theme. The canvas is aria-hidden: it is decoration,
+ * and every number it suggests is stated in the HTML around it.
+ *
+ * Loads only when the element is in view, and degrades to a static hairline
+ * figure when WebGL is unavailable or the visitor asks for reduced motion.
+ */
+---
+
+<div class="orb" data-orb>
+  <canvas data-orb-canvas aria-hidden="true"></canvas>
+  <span class="orb__fallback" aria-hidden="true"></span>
+  <div class="orb__hud" aria-hidden="true">
+    <span class="orb__hud-row"><span>SIGNAL</span><span data-orb-live>· LIVE</span></span>
+    <span class="orb__hud-row orb__hud-row--dim"><span>WEBGL / THREE</span><span>7,480 PTS</span></span>
+  </div>
+  <span class="orb__axis orb__axis--x" aria-hidden="true"></span>
+  <span class="orb__axis orb__axis--y" aria-hidden="true"></span>
+</div>
+
+<style>
+  .orb {
+    position: relative;
+    width: 100%;
+    height: clamp(320px, 40vw, 520px);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .orb canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .orb__fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0 11px,
+      var(--grid-line) 11px 12px
+    );
+  }
+
+  .orb.no-webgl .orb__fallback {
+    display: block;
+  }
+
+  .orb.no-webgl canvas {
+    display: none;
+  }
+
+  .orb__hud {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    pointer-events: none;
+  }
+
+  .orb__hud-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .orb__hud-row--dim {
+    color: var(--ink-mute);
+    opacity: 0.6;
+  }
+
+  .orb__hud-row [data-orb-live] {
+    color: var(--signal);
+  }
+
+  .orb__axis {
+    position: absolute;
+    background: var(--line-soft);
+    pointer-events: none;
+  }
+
+  .orb__axis--x {
+    left: 0;
+    right: 0;
+    bottom: 50%;
+    height: 1px;
+  }
+
+  .orb__axis--y {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+  }
+</style>
+
+<script>
+  type OrbState = { ready?: boolean };
+
+  const initOrb = () => {
+    const host = document.querySelector<HTMLElement>('[data-orb]');
+    if (!host) return;
+    const state = (window as Window & { __ogOrb?: OrbState }).__ogOrb ?? {};
+    if (state.ready) return;
+
+    const canvas = host.querySelector<HTMLCanvasElement>('[data-orb-canvas]');
+    if (!canvas) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      host.classList.add('no-webgl');
+      return;
+    }
+
+    (window as Window & { __ogOrb?: OrbState }).__ogOrb = { ready: true };
+
+    import('three').then((THREE) => {
+      const css = getComputedStyle(document.documentElement);
+      const inkColor = css.getPropertyValue('--ink').trim() || '#efefe5';
+      const signalColor = css.getPropertyValue('--signal').trim() || '#26f4d0';
+      const paperColor = css.getPropertyValue('--paper').trim() || '#0a090f';
+
+      let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+      } catch {
+        host.classList.add('no-webgl');
+        return;
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(paperColor, 0);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+      camera.position.set(0, 1.4, 7.4);
+      camera.lookAt(0, 0, 0);
+
+      /* --- geometry: a signal ribbon ---
+         x spans -5..5; y is a layered waveform; z adds depth so the ribbon
+         twists away from the camera at the edges. Three depth layers of the
+         same wave, offset in z and scale, give the field volume. */
+      const COUNT_X = 110;
+      const COUNT_Y = 34;
+      const LAYERS = 2;
+      const total = COUNT_X * COUNT_Y * LAYERS;
+      const positions = new Float32Array(total * 3);
+      const colors = new Float32Array(total * 3);
+
+      const ink = new THREE.Color(inkColor);
+      const signal = new THREE.Color(signalColor);
+
+      const waveAt = (t: number) => {
+        const envelope = Math.exp(-Math.pow((t - 0.5) * 2.1, 2));
+        const wave =
+          Math.sin(t * Math.PI * 4.2) * 0.9 +
+          Math.sin(t * Math.PI * 11 + 1.7) * 0.28 +
+          Math.sin(t * Math.PI * 23 + 0.4) * 0.1;
+        return { y0: wave * envelope, envelope };
+      };
+
+      let i = 0;
+      for (let layer = 0; layer < LAYERS; layer += 1) {
+        const layerScale = 1 + layer * 0.35;
+        const layerZ = -layer * 1.1;
+        const layerDim = 1 - layer * 0.28;
+
+        for (let ix = 0; ix < COUNT_X; ix += 1) {
+          const t = ix / (COUNT_X - 1);
+          const x = (t - 0.5) * 11;
+          const { y0, envelope } = waveAt(t);
+
+          for (let iy = 0; iy < COUNT_Y; iy += 1) {
+            const v = iy / (COUNT_Y - 1) - 0.5;
+            const jitter = (Math.random() - 0.5) * 0.04;
+            const spread = (0.85 * envelope + 0.12) * layerScale;
+            positions[i * 3] = x + jitter;
+            positions[i * 3 + 1] = y0 * layerScale + v * spread * (0.6 + envelope * 0.9) + jitter;
+            positions[i * 3 + 2] =
+              layerZ + Math.sin(t * Math.PI * 2) * 0.9 - Math.abs(v) * 0.5 + (Math.random() - 0.5) * 0.16;
+
+            // colour: mostly ink, hot toward the crest of the wave
+            const heat = Math.min(1, Math.abs(y0) * 2.2 * envelope + Math.random() * 0.3);
+            const c = ink.clone().lerp(signal, heat * heat).multiplyScalar(layerDim);
+            colors[i * 3] = c.r;
+            colors[i * 3 + 1] = c.g;
+            colors[i * 3 + 2] = c.b;
+
+            i += 1;
+          }
+        }
+      }
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      /* A ShaderMaterial instead of PointsMaterial: round, soft-edged dots with a
+         per-particle alpha falloff, drawn in one cheap pass. Much faster than
+         additive vertex-colour sprites on software WebGL, and it looks better. */
+      const material = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        vertexColors: true,
+        uniforms: {
+          uSize: { value: 14 },
+          uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) },
+        },
+        vertexShader: `
+          uniform float uSize;
+          uniform float uPixelRatio;
+          attribute vec3 color;
+          varying vec3 vColor;
+          varying float vFade;
+          void main() {
+            vColor = color;
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vFade = smoothstep(14.0, 3.0, -mv.z);
+            gl_PointSize = uSize * uPixelRatio * (7.0 / -mv.z);
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vColor;
+          varying float vFade;
+          void main() {
+            vec2 uv = gl_PointCoord - 0.5;
+            float d = length(uv);
+            if (d > 0.5) discard;
+            float core = smoothstep(0.5, 0.02, d);
+            float alpha = (core * 0.9 + core * core * 0.6) * vFade;
+            gl_FragColor = vec4(vColor + core * 0.25, alpha);
+          }
+        `,
+      });
+
+      const points = new THREE.Points(geometry, material);
+      scene.add(points);
+
+      /* --- a wire contour underneath, for structure --- */
+      const contourPts: InstanceType<typeof THREE.Vector3>[] = [];
+      for (let ix = 0; ix < COUNT_X; ix += 1) {
+        const t = ix / (COUNT_X - 1);
+        // the waveform: a slow envelope carrying faster detail
+        const { y0 } = waveAt(t);
+        contourPts.push(
+          new THREE.Vector3((t - 0.5) * 11, y0, Math.sin(t * Math.PI * 2) * 0.9),
+        );
+      }
+      const contourGeo = new THREE.BufferGeometry().setFromPoints(contourPts);
+      const contour = new THREE.Line(
+        contourGeo,
+        new THREE.LineBasicMaterial({ color: signal, transparent: true, opacity: 0.5 }),
+      );
+      scene.add(contour);
+
+      /* --- interaction --- */
+      const target = { x: 0, y: 0 };
+      const current = { x: 0, y: 0 };
+      host.addEventListener('pointermove', (event) => {
+        const rect = host.getBoundingClientRect();
+        target.x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+        target.y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      });
+      host.addEventListener('pointerleave', () => {
+        target.x = 0;
+        target.y = 0;
+      });
+
+      const resize = () => {
+        const { clientWidth: w, clientHeight: h } = host;
+        if (w === 0 || h === 0) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      resize();
+      const observer = new ResizeObserver(resize);
+      observer.observe(host);
+
+      let raf = 0;
+      let running = false;
+      let last = 0;
+      const clock = new THREE.Clock();
+
+      /* Capped at ~30fps and rotation-only: cheap enough to stay smooth on
+         software WebGL without starving the main thread. */
+      const tick = (now: number) => {
+        if (!running) return;
+        raf = requestAnimationFrame(tick);
+        if (now - last < 33) return;
+        last = now;
+        const t = clock.getElapsedTime();
+
+        current.x += (target.x - current.x) * 0.045;
+        current.y += (target.y - current.y) * 0.045;
+
+        points.rotation.y = -0.18 + current.x * 0.22 + Math.sin(t * 0.16) * 0.05;
+        points.rotation.x = current.y * 0.16 + Math.sin(t * 0.11) * 0.03;
+        points.rotation.z = Math.sin(t * 0.07) * 0.02;
+        contour.rotation.copy(points.rotation);
+        contour.position.y = Math.sin(t * 0.9) * 0.015;
+
+        renderer.render(scene, camera);
+      };
+
+      const start = () => {
+        if (running) return;
+        running = true;
+        last = 0;
+        raf = requestAnimationFrame(tick);
+      };
+      const stop = () => {
+        running = false;
+        cancelAnimationFrame(raf);
+      };
+
+      const visibility = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) start();
+            else stop();
+          });
+        },
+        { rootMargin: '120px' },
+      );
+      visibility.observe(host);
+
+      const onPageHide = () => stop();
+      document.addEventListener('astro:before-swap', onPageHide, { once: true });
+    });
+  };
+
+  document.addEventListener('astro:page-load', initOrb);
+  if (document.readyState !== 'loading') initOrb();
+  else document.addEventListener('DOMContentLoaded', initOrb);
+</script>

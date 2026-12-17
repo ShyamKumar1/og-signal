@@ -1,7 +1,7 @@
 ---
 /**
  * SectionHead — section title with an optional mono label and trailing action.
- * Props: title, label?, action? ({ href, label }), id?.
+ * Props: title, label?, action? ({ href, label }), id?, index? (mono section number).
  * The label is used at most once per section; never stack it above every heading.
  */
 interface Props {
@@ -9,13 +9,18 @@ interface Props {
   label?: string;
   action?: { href: string; label: string };
   id?: string;
+  index?: string;
 }
-const { title, label, action, id } = Astro.props;
+const { title, label, action, id, index } = Astro.props;
 ---
 
 <div class="section-head">
   <div class="section-head__lead">
-    {label && <p class="section-head__label">{label}</p>}
+    <p class="section-head__label">
+      {index && <span class="section-head__index">{index}</span>}
+      <span class="section-head__dot" aria-hidden="true"></span>
+      {label && <span>{label}</span>}
+    </p>
     <h2 id={id}>{title}</h2>
   </div>
   {action && (
@@ -32,41 +37,45 @@ const { title, label, action, id } = Astro.props;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: var(--space-3) var(--space-5);
-    padding-bottom: var(--space-4);
+    gap: var(--space-4) var(--space-5);
+    padding-bottom: var(--space-5);
     border-bottom: 1px solid var(--line);
-    margin-bottom: var(--space-5);
+    margin-bottom: 0;
   }
 
   .section-head__lead {
     display: grid;
-    gap: 10px;
+    gap: 14px;
   }
 
   .section-head__label {
     display: flex;
     align-items: center;
-    gap: var(--space-3);
+    gap: 10px;
     max-width: none;
     color: var(--ink-mute);
     font-family: var(--font-mono);
     font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-weight: 400;
+    letter-spacing: 0.04em;
     line-height: 1.5;
     text-transform: uppercase;
   }
 
-  .section-head__label::before {
-    content: "";
-    width: 24px;
-    height: 1px;
-    background: currentColor;
-    flex: none;
+  .section-head__index {
+    color: var(--ink);
+  }
+
+  .section-head__dot {
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--ink-mute);
   }
 
   .section-head h2 {
-    font-size: clamp(1.6rem, 1.4vw + 1.1rem, 2.25rem);
+    font-size: clamp(2.25rem, 2.6vw + 1.4rem, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
   }
 
   .section-head__action {
@@ -74,11 +83,11 @@ const { title, label, action, id } = Astro.props;
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    color: var(--ink-soft);
+    color: var(--ink-mute);
     font-family: var(--font-mono);
     font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-weight: 400;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
     transition: color var(--duration) var(--ease);
   }
@@ -88,10 +97,10 @@ const { title, label, action, id } = Astro.props;
   }
 
   .section-head__action:hover {
-    color: var(--accent);
+    color: var(--ink);
   }
 
   .section-head__action:hover span {
-    transform: translateX(2px);
+    transform: translateX(3px);
   }
 </style>

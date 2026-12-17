@@ -11,7 +11,7 @@ import Chip from '../../components/Chip.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import StoryRow from '../../components/StoryRow.astro';
 import { CHANNELS, SITE } from '../../lib/site';
-import { fmtDate, fmtStamp, fmtTime, hostOf, pad } from '../../lib/format';
+import { fmtDate, fmtStamp, fmtTime, hostOf, pad, relTime } from '../../lib/format';
 
 export async function getStaticPaths() {
   const stories = await getCollection('stories');
@@ -70,12 +70,55 @@ const schema = {
   })),
 };
 ---
-
 <Base title={story.data.title} description={story.data.dek} schema={schema} slug={story.id}>
   <div class="progress" aria-hidden="true"><span data-progress></span></div>
 
   <article class="story" data-article>
     <div class="container">
+      <header class="article-head">
+        <div class="article-head__lead">
+          <p class="article-kicker">
+            <a class={`article-kicker__topic article-kicker__topic--${channel.slug}`} href={`/channel/${channel.slug}`} data-pagefind-meta="channel">
+              <span class="article-kicker__dot" aria-hidden="true"></span>
+              {channel.label}
+            </a>
+            {story.data.research && <a class="article-kicker__tag" href="/research">Research</a>}
+            <span class="article-kicker__sep" aria-hidden="true">/</span>
+            <span>{fmtDate(story.data.publishedAt)}</span>
+            <span>{fmtTime(story.data.publishedAt)} IST</span>
+            <span>{story.data.readingTime} min read</span>
+            <span>{relTime(story.data.publishedAt)}</span>
+          </p>
+
+          <h1 data-pagefind-meta="title">{story.data.title}</h1>
+          <p class="article-dek">{story.data.dek}</p>
+        </div>
+
+        <dl class="article-meta">
+          <div>
+            <dt>By</dt>
+            <dd>{SITE.title}</dd>
+          </div>
+          <div>
+            <dt>Filed</dt>
+            <dd>{fmtTime(story.data.publishedAt)} IST</dd>
+          </div>
+          <div>
+            <dt>Sources</dt>
+            <dd>{story.data.sources.length} linked</dd>
+          </div>
+          <div>
+            <dt>Checked</dt>
+            <dd>
+              <Chip label={chipLabel} tone={story.data.verifiedAt ? 'sage' : 'line'} />
+            </dd>
+          </div>
+          <time class="visually-hidden" datetime={story.data.publishedAt.toISOString()} data-pagefind-meta="date">
+            {fmtDate(story.data.publishedAt)}
+          </time>
+        </dl>
+      </header>
+
       <div class="article-grid">
         <aside class="toc" aria-label="On this page" data-pagefind-ignore>
           {toc.length > 1 && (
@@ -91,28 +134,6 @@ const schema = {
         </aside>
 
         <div class="article-body">
-          <header class="article-head">
-            <p class="article-kicker">
-              <a href={`/channel/${channel.slug}`} data-pagefind-meta="channel">{channel.short}</a>
-              {story.data.research && <a href="/research">Research</a>}
-              <span>{fmtDate(story.data.publishedAt)}</span>
-              <span>{fmtTime(story.data.publishedAt)} IST</span>
-              <span>{story.data.readingTime} min read</span>
-            </p>
-
-            <h1 data-pagefind-meta="title">{story.data.title}</h1>
-            <p class="article-dek">{story.data.dek}</p>
-
-            <div class="byline">
-              <span>{SITE.title}</span>
-              <span>{verifiedLabel}</span>
-              <time class="visually-hidden" datetime={story.data.publishedAt.toISOString()} data-pagefind-meta="date">
-                {fmtDate(story.data.publishedAt)}
-              </time>
-              <Chip label={chipLabel} tone={story.data.verifiedAt ? 'sage' : 'line'} />
-            </div>
-          </header>
-
           <div class="prose" data-pagefind-body>
             <Content />
           </div>
@@ -132,7 +153,7 @@ const schema = {
           )}
 
           <section class="story-sources" aria-labelledby="sources-heading" data-pagefind-ignore>
-            <SectionHead title="Sources" id="sources-heading" />
+            <SectionHead title="Sources" id="sources-heading" label={`${story.data.sources.length} linked`} />
             <div class="source-card">
               {story.data.paper && (
                 <div class="paper-card">
@@ -174,7 +195,7 @@ const schema = {
 
       {related.length > 0 && (
         <section class="related" aria-labelledby="related-heading" data-pagefind-ignore>
-          <SectionHead title={`More in ${channel.label}`} id="related-heading" />
+          <SectionHead title={`More in ${channel.label}`} id="related-heading" action={{ href: `/channel/${channel.slug}`, label: 'All stories' }} />
           <ol class="rows">
             {related.map((entry, index) => (
               <StoryRow story={entry} index={index + 1} showDek={false} />
@@ -212,10 +233,10 @@ const schema = {
 <style>
   .progress {
     position: fixed;
-    top: var(--header-h-sm);
+    top: 0;
     left: 0;
     right: 0;
-    height: 2px;
+    height: 1px;
     z-index: 90;
     pointer-events: none;
   }
@@ -228,50 +249,92 @@ const schema = {
     transform-origin: 0 50%;
   }
 
-  .article-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-content: center;
-    padding-block: clamp(40px, 6vw, 80px) clamp(40px, 5vw, 64px);
-  }
+  /* ---------- head ---------- */
 
   .article-head {
     display: grid;
-    gap: var(--space-4);
-    padding-bottom: clamp(28px, 4vw, 48px);
-    margin-bottom: clamp(28px, 4vw, 48px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: end;
+    padding-block: clamp(40px, 6vw, 88px) clamp(28px, 4vw, 48px);
     border-bottom: 1px solid var(--line);
+  }
+
+  .article-head__lead {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
   }
 
   .article-kicker {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 18px;
+    align-items: center;
+    gap: 6px 16px;
     max-width: none;
     color: var(--ink-mute);
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.06em;
+    font-size: var(--text-micro);
+    font-weight: 400;
+    letter-spacing: 0.05em;
     line-height: 1.5;
     text-transform: uppercase;
   }
 
-  .article-kicker a {
-    color: var(--ink-soft);
-    border-bottom: 1px solid var(--line);
-    transition: border-color var(--duration) var(--ease);
+  .article-kicker__topic {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink);
+    transition: color var(--duration) var(--ease);
   }
 
-  .article-kicker a:hover {
+  .article-kicker__dot {
+    width: 5px;
+    height: 5px;
+    background: currentColor;
+  }
+
+  .article-kicker__topic--ai {
+    color: var(--c-ai);
+  }
+
+  .article-kicker__topic--llm {
+    color: var(--c-llm);
+  }
+
+  .article-kicker__topic--ml {
+    color: var(--c-ml);
+  }
+
+  .article-kicker__topic--technology {
+    color: var(--c-tech);
+  }
+
+  .article-kicker__topic--open-source {
+    color: var(--c-oss);
+  }
+
+  .article-kicker__tag {
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--line);
+    transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease);
+  }
+
+  .article-kicker__tag:hover {
     border-color: var(--accent);
     color: var(--accent);
   }
 
+  .article-kicker__sep {
+    color: var(--line);
+  }
+
   .article-head h1 {
-    font-size: clamp(2.2rem, 2.6vw + 1rem, 4.25rem);
-    line-height: 1.03;
-    max-width: 20ch;
+    max-width: 26ch;
+    font-size: clamp(2.25rem, 3vw + 1rem, 4.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
     overflow-wrap: break-word;
     text-wrap: balance;
     min-width: 0;
@@ -280,20 +343,53 @@ const schema = {
   .article-dek {
     max-width: 58ch;
     font-size: var(--text-lead);
+    font-weight: 300;
     line-height: 1.55;
     color: var(--ink-soft);
   }
 
-  .byline {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 18px;
-    color: var(--ink-mute);
+  /* metadata as a bordered definition grid, the technical-document way */
+  .article-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .article-meta > div {
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    min-width: 0;
+  }
+
+  .article-meta dt {
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.06em;
+    font-size: var(--text-micro);
+    letter-spacing: 0.05em;
     text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  .article-meta dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  /* ---------- grid ---------- */
+
+  .article-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: center;
+    padding-block: clamp(36px, 5vw, 64px) clamp(40px, 5vw, 64px);
   }
 
   .toc {
@@ -304,7 +400,7 @@ const schema = {
     position: sticky;
     top: calc(var(--header-h-sm) + 32px);
     display: grid;
-    gap: 10px;
+    gap: 12px;
     padding-top: 6px;
   }
 
@@ -312,32 +408,39 @@ const schema = {
     max-width: none;
     color: var(--ink-mute);
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-size: var(--text-micro);
+    font-weight: 400;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
 
   .toc ol {
     display: grid;
-    gap: 2px;
-    border-left: 1px solid var(--line);
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .toc li {
+    border-bottom: 1px solid var(--line-soft);
   }
 
   .toc a {
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding: 7px 0 7px 14px;
+    padding: 8px 0;
     color: var(--ink-mute);
     font-size: 0.8125rem;
     line-height: 1.4;
-    transition: color var(--duration) var(--ease);
+    transition: color var(--duration) var(--ease), padding-left var(--duration) var(--ease);
   }
 
   .toc a:hover {
     color: var(--ink);
+    padding-left: 6px;
   }
+
+  /* ---------- timeline ---------- */
 
   .story-timeline {
     margin-top: clamp(40px, 5vw, 64px);
@@ -347,20 +450,31 @@ const schema = {
     display: grid;
     gap: var(--space-5);
     padding-left: var(--space-5);
-    border-left: 1px dashed var(--line);
+    border-left: 1px solid var(--line);
     max-width: var(--measure);
   }
 
   .story-timeline li {
     display: grid;
-    gap: 3px;
+    gap: 4px;
+    position: relative;
+  }
+
+  .story-timeline li::before {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--space-5) - 3px);
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
   }
 
   .story-timeline__at {
     color: var(--ink-mute);
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.06em;
+    font-size: var(--text-micro);
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
 
@@ -370,67 +484,16 @@ const schema = {
     line-height: 1.5;
   }
 
-  .paper-card {
-    display: grid;
-    gap: 4px;
-    padding: var(--space-4);
-    margin-bottom: var(--space-3);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-small);
-    background: var(--paper-band);
-  }
-
-  .paper-card__label {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-micro);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-  }
-
-  .paper-card__title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--ink);
-  }
-
-  .paper-card__meta {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-micro);
-    letter-spacing: 0.06em;
-    color: var(--ink-mute);
-  }
-
-  .paper-card__link {
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 4px;
-    font-family: var(--font-mono);
-    font-size: var(--text-micro);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  .paper-card__link:hover {
-    color: var(--accent);
-  }
+  /* ---------- sources ---------- */
 
   .story-sources {
     margin-top: clamp(48px, 6vw, 80px);
   }
 
   .source-card {
-    background: var(--card);
+    background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: var(--radius-card);
+    border-top: 0;
     overflow: hidden;
   }
 
@@ -444,10 +507,10 @@ const schema = {
 
   .source-card a {
     display: grid;
-    grid-template-columns: 36px minmax(0, 1fr) 24px;
+    grid-template-columns: 40px minmax(0, 1fr) 24px;
     gap: var(--space-3);
     align-items: baseline;
-    padding: 14px 20px;
+    padding: 14px 18px;
     transition: background-color var(--duration) var(--ease);
   }
 
@@ -459,12 +522,12 @@ const schema = {
     color: var(--ink-mute);
     font-family: var(--font-mono);
     font-size: var(--text-micro);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
   }
 
   .source-card__main {
     display: grid;
-    gap: 3px;
+    gap: 4px;
     min-width: 0;
   }
 
@@ -475,16 +538,14 @@ const schema = {
   }
 
   .source-card a:hover .source-card__title {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    color: var(--accent);
   }
 
   .source-card__meta {
     color: var(--ink-mute);
     font-family: var(--font-mono);
     font-size: var(--text-micro);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     line-height: 1.4;
     overflow-wrap: break-word;
   }
@@ -494,23 +555,88 @@ const schema = {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     justify-self: end;
+    transition: transform var(--duration) var(--ease), color var(--duration) var(--ease);
+  }
+
+  .source-card a:hover .source-card__arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
   }
 
   .source-card__foot {
     max-width: none;
-    padding: 12px 20px;
+    padding: 12px 18px;
     border-top: 1px solid var(--line);
-    background: var(--paper);
+    background: var(--paper-band);
     color: var(--ink-mute);
     font-family: var(--font-mono);
     font-size: var(--text-micro);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
+
+  .paper-card {
+    display: grid;
+    gap: 5px;
+    padding: var(--space-4) 18px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-band);
+  }
+
+  .paper-card__label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+
+  .paper-card__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .paper-card__meta {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.04em;
+    color: var(--ink-mute);
+  }
+
+  .paper-card__link {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .paper-card__link:hover {
+    color: var(--accent);
+  }
+
+  /* ---------- related ---------- */
 
   .related {
     padding-top: clamp(40px, 5vw, 64px);
     padding-bottom: clamp(24px, 4vw, 48px);
+  }
+
+  @media (max-width: 900px) {
+    .article-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   @media (min-width: 1180px) {

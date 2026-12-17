@@ -1,9 +1,11 @@
 ---
 /**
- * Footer — night band with the desk promise, RSS pill, and four mono link columns.
- * No props. Links point at the routes planned in Section 2.
+ * Footer — hairline mega-footer in the technical-wire manner: an oversized
+ * display promise, a four-column mono link grid, and a base line with the clock.
+ * No props.
  */
 import { CHANNEL_LIST, SITE } from '../lib/site';
+import LiveClock from './LiveClock.astro';
 
 const year = new Date().getFullYear();
 
@@ -42,11 +44,25 @@ const columns = [
 
 <footer class="site-footer" data-pagefind-ignore>
   <div class="container">
-    <div class="footer-cta">
-      <h2>Every story links its sources.</h2>
-      <a class="btn btn--invert" href="/rss.xml">
-        Subscribe via RSS
+    <div class="footer-top">
+      <a class="footer-mark" href="/" aria-label="OG Signal, home">
+        <svg width="56" height="56" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M1 14 L5 14 L7 6 L10 17 L13 3 L15 11 L19 11" stroke="currentColor" stroke-width="0.9" />
+        </svg>
       </a>
+      <div class="footer-cta">
+        <h2>Every story links <em>its sources.</em></h2>
+        <div class="footer-cta__actions">
+          <a class="btn btn--invert" href="/rss.xml">
+            Subscribe via RSS
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="link-arrow" href="/latest">
+            All stories
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
     </div>
 
     <div class="footer-grid">
@@ -64,16 +80,32 @@ const columns = [
 
     <div class="footer-base">
       <span>© {year} {SITE.owner}</span>
-      <span>{SITE.title} files in IST, Asia/Kolkata</span>
+      <span class="footer-base__clock"><LiveClock /> · files in IST, Asia/Kolkata</span>
+      <span>Built as a static wire · <a href="https://og-signal.netlify.app">og-signal.netlify.app</a></span>
     </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    background: var(--night);
-    color: var(--night-ink);
-    padding-block: clamp(64px, 10vw, 160px) 0;
+    background: var(--paper);
+    color: var(--ink);
+    border-top: 1px solid var(--line);
+    padding-block: clamp(56px, 8vw, 120px) 0;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 80px);
+    align-items: start;
+    padding-bottom: clamp(40px, 5vw, 72px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .footer-mark {
+    color: var(--ink);
+    min-height: 44px;
   }
 
   .footer-cta {
@@ -82,14 +114,26 @@ const columns = [
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-5);
-    padding-bottom: clamp(40px, 5vw, 72px);
-    border-bottom: 1px solid var(--night-line);
   }
 
   .footer-cta h2 {
-    max-width: 16ch;
-    color: var(--night-ink);
-    font-size: clamp(2rem, 1.4vw + 1.6rem, 3.25rem);
+    max-width: 18ch;
+    color: var(--ink);
+    font-size: clamp(2.25rem, 3.4vw + 1.2rem, 4.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+
+  .footer-cta h2 em {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .footer-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5);
   }
 
   .footer-grid {
@@ -101,12 +145,12 @@ const columns = [
 
   .footer-col h3 {
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-size: var(--text-micro);
+    font-weight: 400;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--night-mute);
-    margin-bottom: var(--space-4);
+    color: var(--ink-mute);
+    margin-bottom: var(--space-3);
   }
 
   .footer-col ul {
@@ -117,31 +161,51 @@ const columns = [
   .footer-col a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 40px;
     font-size: var(--text-ui);
-    color: var(--night-ink);
+    color: var(--ink-soft);
     transition: color var(--duration) var(--ease);
   }
 
   .footer-col a:hover {
-    color: var(--cream);
+    color: var(--accent);
   }
 
   .footer-base {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--space-3);
+    gap: var(--space-3) var(--space-5);
     padding-block: var(--space-5);
-    border-top: 1px solid var(--night-line);
+    border-top: 1px solid var(--line);
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.08em;
+    font-size: var(--text-micro);
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--night-mute);
+    color: var(--ink-mute);
+  }
+
+  .footer-base__clock {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer-base a {
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .footer-base a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
   }
 
   @media (max-width: 900px) {
+    .footer-top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .footer-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-6) var(--space-5);

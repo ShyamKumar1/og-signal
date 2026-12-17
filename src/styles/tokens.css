@@ -1,64 +1,72 @@
-/* Hallmark · shape: signal desk · genre: editorial · theme: locked (design/DESIGN.md) · job: subscribe · hero: 52/48 editorial with live edition console · nav: floating mono · footer: night band · imagery: none supplied · signature: the live edition console
- * axes: scale · hairlines · mono labels · bands · grain · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H4 E5 S5 R4 V4 · weakest: R, one accent only; cut shadows, secondary accents and decorative dots */
+/* OG Signal · design DNA: ChainGPT-inspired technical dark
+ * near-black canvas · warm off-white ink · hairline borders at 0 radius
+ * Roboto Mono micro-labels · oversized display type · marquee bands · 3D depth
+ *
+ * Two themes, one DNA:
+ *   dark  (default) #0A090F canvas / #EFEFE5 ink  (measured from chaingpt.org)
+ *   light           #EFEFE5 canvas / #0A090F ink  (the same palette inverted)
+ *
+ * Rules: no rounded cards (radius 0 or 1px), no coloured glows, no gradients
+ * as fills. Depth comes from a WebGL scene and hairlines, not shadows.
+ */
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   /* Colour */
-  --paper: #f7f8f1;
-  --paper-band: #eef1e2;
-  --paper-deep: #e5ebd4;
-  --card: #fffefc;
-  --ink: #14170f;
-  --ink-soft: #3f4436;
-  --ink-mute: #6c7360;
-  --line: #e2e2d5;
-  --line-soft: #eee8dc;
-  --accent: #b65916;
-  --accent-ink: #a84f10;
-  --sage-deep: #3c4c38;
-  --sage: #7a9268;
-  --blue: #157a8e;
-  --cream: #d5b595;
-  --night: #151e19;
-  --night-card: #1d2822;
-  --night-ink: #f3f4ec;
-  --night-mute: #a8b3a2;
-  --night-line: rgba(243, 244, 236, 0.14);
+  --paper: #0a090f;
+  --paper-band: #0e0d14;
+  --paper-deep: #14131b;
+  --card: #0d0c12;
+  --ink: #efefe5;
+  --ink-soft: #d8d8cf;
+  --ink-mute: #9a9a94;
+  --line: #353539;
+  --line-soft: #222226;
+  --accent: #f8cf3e;
+  --accent-soft: #26221a;
+  --signal: #26f4d0;
+  --hot: #fc6756;
+
+  /* Topic colours: one per channel, mono labels only */
+  --c-ai: #26f4d0;
+  --c-llm: #f8cf3e;
+  --c-ml: #fc6756;
+  --c-tech: #9b8cf4;
+  --c-oss: #8fd47e;
+
+  /* Metric gradient (measured on chaingpt.org) */
+  --spectrum: linear-gradient(90deg, #fc6756, #f8cf3e 38%, #26f4d0 52%, #724ce8);
 
   /* Derived surfaces */
-  --chip-cream-bg: #f3eadf;
-  --chip-cream-ink: #6b4a2d;
-  --chip-sage-bg: #e7eddc;
-  --chip-sage-ink: #3c4c38;
-  --overlay: rgba(20, 23, 15, 0.44);
-  --wash: color-mix(in srgb, var(--paper-deep) 72%, transparent);
-  --grain-opacity: 0.035;
+  --overlay: rgba(5, 4, 9, 0.72);
+  --wash: rgba(239, 239, 229, 0.05);
+  --grain-opacity: 0.05;
+  --grid-line: rgba(239, 239, 229, 0.05);
 
   /* Type */
-  --font-display: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-display: "Clash Display", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --text-display: clamp(2.5rem, 1.747rem + 3.21vw, 5rem);
-  --text-h2: clamp(1.75rem, 1.6vw + 1.125rem, 2.875rem);
-  --text-h3: clamp(1.25rem, 0.4vw + 1.15rem, 1.5rem);
-  --text-body: 1.0625rem;
-  --text-lead: clamp(1.125rem, 0.35vw + 1.06rem, 1.25rem);
-  --text-ui: 0.875rem;
-  --text-label: 0.6875rem;
-  --text-micro: 0.625rem;
+  --text-display: clamp(2.875rem, 1.6rem + 5.4vw, 7rem);
+  --text-h2: clamp(2rem, 1.2rem + 3vw, 4rem);
+  --text-h3: clamp(1.375rem, 0.9rem + 1.2vw, 2rem);
+  --text-body: 1rem;
+  --text-lead: clamp(1.0625rem, 0.3vw + 1rem, 1.25rem);
+  --text-ui: 0.9375rem;
+  --text-label: 0.8125rem;
+  --text-micro: 0.6875rem;
 
-  --leading-display: 1.02;
-  --leading-head: 1.08;
-  --leading-body: 1.65;
+  --leading-display: 0.96;
+  --leading-head: 1.04;
+  --leading-body: 1.6;
 
   /* Space and layout */
-  --container: 1360px;
-  --gutter: clamp(20px, 4vw, 40px);
+  --container: 1440px;
+  --gutter: clamp(20px, 3.6vw, 44px);
   --column-gap: 24px;
-  --section-y: clamp(64px, 8vw, 128px);
+  --section-y: clamp(72px, 9vw, 152px);
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -70,47 +78,44 @@
   --measure: 68ch;
   --margin-col: 220px;
   --header-h: 76px;
-  --header-h-sm: 64px;
+  --header-h-sm: 60px;
 
   /* Shape and motion */
-  --radius-card: 20px;
-  --radius-inner: 14px;
-  --radius-pill: 999px;
-  --radius-small: 8px;
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --duration: 280ms;
-  --duration-slow: 550ms;
+  --radius-card: 0px;
+  --radius-inner: 0px;
+  --radius-pill: 0px;
+  --radius-small: 1px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 320ms;
+  --duration-slow: 640ms;
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
+/* Light theme: the same palette inverted, same DNA. */
+:root[data-theme="light"] {
+  color-scheme: light;
 
-  --paper: #14170f;
-  --paper-band: #181c13;
-  --paper-deep: #20261a;
-  --card: #1b1f16;
-  --ink: #f3f4ec;
-  --ink-soft: #c8cdbf;
-  --ink-mute: #9aa28f;
-  --line: #2c3327;
-  --line-soft: #242b20;
-  --accent: #d9772f;
-  --accent-ink: #e28a48;
-  --sage-deep: #a8c294;
-  --sage: #7a9268;
-  --blue: #5bb4c6;
-  --cream: #8a6a4c;
-  --night: #0d1310;
-  --night-card: #141d17;
-  --night-ink: #f3f4ec;
-  --night-mute: #a8b3a2;
-  --night-line: rgba(243, 244, 236, 0.16);
+  --paper: #efefe5;
+  --paper-band: #e8e8dc;
+  --paper-deep: #deded2;
+  --card: #f6f6ee;
+  --ink: #0a090f;
+  --ink-soft: #24232a;
+  --ink-mute: #6b6b66;
+  --line: #c6c6ba;
+  --line-soft: #d9d9cd;
+  --accent: #a8850a;
+  --accent-soft: #efe7c4;
+  --signal: #0a9a82;
+  --hot: #cf4433;
 
-  --chip-cream-bg: #2a2318;
-  --chip-cream-ink: #d8b892;
-  --chip-sage-bg: #202a1c;
-  --chip-sage-ink: #b7cfa6;
-  --overlay: rgba(5, 8, 6, 0.62);
-  --wash: color-mix(in srgb, var(--paper-deep) 64%, transparent);
-  --grain-opacity: 0.05;
+  --c-ai: #0a9a82;
+  --c-llm: #a8850a;
+  --c-ml: #cf4433;
+  --c-tech: #5b48c9;
+  --c-oss: #3f7a2e;
+
+  --overlay: rgba(10, 9, 15, 0.55);
+  --wash: rgba(10, 9, 15, 0.05);
+  --grain-opacity: 0.035;
+  --grid-line: rgba(10, 9, 15, 0.06);
 }

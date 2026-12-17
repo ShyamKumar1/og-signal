@@ -1,0 +1,96 @@
+---
+/**
+ * Ticker — a hairline-bounded marquee band, the technical-wire motif.
+ * Props: items (string[]), separator? (default "✳"), reverse? (scroll the other way),
+ *        speed? (seconds per loop, default 46), label? (fixed mono label on the left).
+ * The text is duplicated once and hidden from assistive tech on the copy, so the
+ * band reads as one sentence to a screen reader. Pauses on hover and on reduced motion.
+ */
+interface Props {
+  items: string[];
+  separator?: string;
+  reverse?: boolean;
+  speed?: number;
+  label?: string;
+}
+
+const { items, separator = '✳', reverse = false, speed = 46, label } = Astro.props;
+const line = items.join(`  ${separator}  `) + `  ${separator}  `;
+---
+
+<div class:list={['ticker', { 'ticker--reverse': reverse }]} style={`--speed:${speed}s`} data-ticker>
+  {label && <span class="ticker__label">{label}</span>}
+  <div class="ticker__viewport">
+    <div class="ticker__track">
+      <span class="ticker__run">{line}</span>
+      <span class="ticker__run" aria-hidden="true">{line}</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ticker {
+    display: flex;
+    align-items: stretch;
+    border-block: 1px solid var(--line);
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  .ticker__label {
+    display: flex;
+    align-items: center;
+    flex: none;
+    padding: 12px 18px;
+    border-right: 1px solid var(--line);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .ticker__viewport {
+    flex: 1;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .ticker__track {
+    display: flex;
+    width: max-content;
+    animation: ticker-run var(--speed) linear infinite;
+  }
+
+  .ticker--reverse .ticker__track {
+    animation-direction: reverse;
+  }
+
+  .ticker:hover .ticker__track {
+    animation-play-state: paused;
+  }
+
+  .ticker__run {
+    display: block;
+    padding-block: 12px;
+    white-space: nowrap;
+  }
+
+  @keyframes ticker-run {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker__track {
+      animation: none;
+    }
+
+    .ticker__viewport {
+      overflow-x: auto;
+    }
+  }
+</style>

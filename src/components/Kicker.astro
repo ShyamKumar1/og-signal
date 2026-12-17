@@ -23,14 +23,13 @@ const Tag = href ? 'a' : 'div';
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    height: 30px;
-    padding: 0 14px 0 4px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
+    gap: 12px;
+    min-height: 28px;
     color: var(--ink);
-    font-size: var(--text-ui);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     line-height: 1;
     width: fit-content;
   }
@@ -44,20 +43,14 @@ const Tag = href ? 'a' : 'div';
   .kicker__label {
     display: inline-flex;
     align-items: center;
-    height: 22px;
+    height: 24px;
     padding: 0 9px;
-    background: var(--ink);
-    color: var(--card);
-    border-radius: var(--radius-pill);
-    font-family: var(--font-mono);
-    font-size: var(--text-micro);
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    border: 1px solid var(--line);
+    color: var(--signal);
   }
 
   .kicker__text {
-    color: var(--ink-soft);
+    color: var(--ink-mute);
     white-space: nowrap;
   }
 
@@ -77,8 +70,8 @@ const Tag = href ? 'a' : 'div';
 
     .kicker {
       height: auto;
-      min-height: 30px;
-      padding-block: 4px;
+      min-height: 28px;
+      padding-block: 2px;
     }
   }
 </style>

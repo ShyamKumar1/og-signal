@@ -1,7 +1,11 @@
 ---
+/**
+ * 404 — the page that does not exist.
+ * An oversized error figure, the way a technical wire would mark a missing
+ * record, plus the routes back in. No Kicker: the number IS the headline.
+ */
 import Base from '../layouts/Base.astro';
-import Kicker from '../components/Kicker.astro';
-import { SITE } from '../lib/site';
+import { CHANNEL_LIST, SITE } from '../lib/site';
 ---
 
 <Base title="Page not found" description={`${SITE.title}: this page does not exist.`}>
@@ -10,28 +14,45 @@ import { SITE } from '../lib/site';
   </Fragment>
 
   <section class="not-found">
-    <div class="container not-found__inner">
-      <Kicker label="404" text="Page not found" />
-      <h1>This page does not exist.</h1>
-      <p class="not-found__copy">
-        The address may have changed, or the story may no longer exist. Here are the ways back in.
-      </p>
-      <div class="not-found__actions">
-        <a class="btn btn--primary" href="/">
-          Back to today
-        </a>
-        <a class="link-arrow" href="/latest">
-          Latest stories
-          <span aria-hidden="true">→</span>
-        </a>
+    <div class="container">
+      <div class="not-found__frame">
+        <p class="not-found__label">
+          <span class="not-found__dot" aria-hidden="true"></span>
+          Error 404
+          <span class="not-found__sep" aria-hidden="true">/</span>
+          No such record
+        </p>
+
+        <p class="not-found__figure" aria-hidden="true">404</p>
+
+        <h1>This page does not exist.</h1>
+        <p class="not-found__copy">
+          The address may have changed, or the story may no longer exist. Here are the ways back in.
+        </p>
+
+        <div class="not-found__actions">
+          <a class="btn btn--primary" href="/">
+            Back to today
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="link-arrow" href="/latest">
+            Latest stories
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="link-arrow" href="/search">
+            Search
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <ul class="not-found__meta">
+          {CHANNEL_LIST.map((channel) => (
+            <li class={`not-found__topic not-found__topic--${channel.slug}`}>
+              <a href={`/channel/${channel.slug}`}>{channel.label}</a>
+            </li>
+          ))}
+        </ul>
       </div>
-      <p class="not-found__meta">
-        <a href="/channel/ai">AI</a>
-        <a href="/channel/llm">Language models</a>
-        <a href="/channel/ml">Machine learning</a>
-        <a href="/channel/technology">Technology</a>
-        <a href="/channel/open-source">Open source</a>
-      </p>
     </div>
   </section>
 </Base>
@@ -39,8 +60,9 @@ import { SITE } from '../lib/site';
 <style>
   .not-found {
     position: relative;
-    padding-block: clamp(72px, 12vw, 160px);
+    padding-block: clamp(32px, 5vw, 72px);
     overflow: clip;
+    border-bottom: 1px solid var(--line);
   }
 
   .not-found::before {
@@ -51,23 +73,60 @@ import { SITE } from '../lib/site';
     pointer-events: none;
   }
 
-  .not-found__inner {
+  .not-found__frame {
     position: relative;
     display: grid;
     justify-items: start;
-    gap: var(--space-5);
-    max-width: 760px;
-    margin-inline: auto;
+    gap: var(--space-4);
+    max-width: 900px;
+    padding: clamp(20px, 3vw, 40px);
+    border: 1px solid var(--line);
+  }
+
+  .not-found__label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  .not-found__dot {
+    width: 6px;
+    height: 6px;
+    background: var(--hot);
+  }
+
+  .not-found__sep {
+    color: var(--line);
+  }
+
+  .not-found__figure {
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 10vw, 9rem);
+    font-weight: 500;
+    line-height: 0.82;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line);
+    user-select: none;
   }
 
   .not-found h1 {
-    max-width: 16ch;
+    max-width: 18ch;
+    font-size: clamp(2rem, 2.4vw + 1.2rem, 3.5rem);
+    line-height: 1;
   }
 
   .not-found__copy {
     max-width: 46ch;
     font-size: var(--text-lead);
-    line-height: 1.6;
+    font-weight: 300;
+    line-height: 1.55;
     color: var(--ink-soft);
   }
 
@@ -76,31 +135,59 @@ import { SITE } from '../lib/site';
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-5);
+    padding-top: var(--space-2);
   }
 
   .not-found__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 18px;
+    gap: 0;
     max-width: none;
-    margin-top: var(--space-6);
-    padding-top: var(--space-5);
+    margin-top: var(--space-5);
     border-top: 1px solid var(--line);
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    border-left: 1px solid var(--line);
   }
 
-  .not-found__meta a {
+  .not-found__topic {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .not-found__topic a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    padding: 8px 16px;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     color: var(--ink-mute);
-    transition: color var(--duration) var(--ease);
+    transition: color var(--duration) var(--ease), background-color var(--duration) var(--ease);
   }
 
-  .not-found__meta a:hover {
-    color: var(--accent);
+  .not-found__topic a:hover {
+    background: var(--paper-band);
+    color: var(--ink);
+  }
+
+  .not-found__topic--ai a:hover {
+    color: var(--c-ai);
+  }
+
+  .not-found__topic--llm a:hover {
+    color: var(--c-llm);
+  }
+
+  .not-found__topic--ml a:hover {
+    color: var(--c-ml);
+  }
+
+  .not-found__topic--technology a:hover {
+    color: var(--c-tech);
+  }
+
+  .not-found__topic--open-source a:hover {
+    color: var(--c-oss);
   }
 </style>
