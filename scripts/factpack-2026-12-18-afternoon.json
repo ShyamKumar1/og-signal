@@ -1,0 +1,273 @@
+{
+  "edition": "afternoon",
+  "date": "2026-12-18",
+  "timezone": "Asia/Kolkata",
+  "note": "Filing for 18 December 2026 at 14:00 IST. publishedAt for every story is 2026-12-18T14:00:00+05:30. The earlier filing today was the 06:00 run (Claude Conjectures, Mistral 5 Nano and Flash, Gemini Titanium, Anthropic and Arm, the looped-language-model paper, the Anthropic Rust SDK explainer); none of those topics is repeated here. inkling-interaction-realtime-preview is the lead. duplex-qwen3-4b-full-duplex-paper and llm-political-information-tailoring are research: true with arXiv paper blocks. evokernel-gpu-kernel-agents-explainer is the open-source explainer (channel open-source, lead false, research false). No story carries an edition field.",
+  "derived": [
+    "Playground daily budget: 15 sessions x 6 minutes = 90 minutes a day",
+    "CobbleDB median page read time fall: 1 - (5.6 / 31.4) = 82.2% lower"
+  ],
+  "stories": [
+    {
+      "slug": "inkling-interaction-realtime-preview",
+      "channel": "llm",
+      "lead": true,
+      "research": false,
+      "angle": "Thinking Machines Lab opened a limited public preview of Inkling Interaction, a real-time model that listens, watches and speaks at once and delegates harder work to a backend model. Access is a six-minute US playground with no API pricing and no open weights.",
+      "facts": [
+        "Thinking Machines Lab released Inkling Interaction in a limited public preview on 17 December 2026, about seven months after its May 2026 research preview of interaction models.",
+        "The playground at playground.thinkingmachines.ai is free in the United States to anyone 18 or older who signs up or uses an existing Tinker account and verifies a payment method; a hold may appear on the card but no charge is made.",
+        "Each user gets up to 15 sessions a day, each up to 6 minutes.",
+        "Inkling Interaction belongs to the Inkling 2 family and has about 410 billion total parameters and about 11.6 billion active parameters, up from 276 billion total parameters in the May research preview.",
+        "The model listens, watches video and speaks at the same time; at any micro-turn it can fork a short-lived branch that calls a tool directly or starts a longer-running backend session, then merges the result back into the main stream.",
+        "Thinking Machines halved the audio token rate from 20Hz to 10Hz, so each 200ms frame carries 2 audio tokens each for input and output instead of 4.",
+        "The full-duplex training data grew 4 times, to 400 billion tokens; after pretraining the model was mid-trained on 500 billion tokens in a long-context setup.",
+        "In the playground, Inkling Interaction uses Inkling 2 Small, a 594 billion total parameter model at low reasoning effort, as its backend model.",
+        "On Artificial Analysis's Speech to Speech Index, Inkling Interaction scores 86.9 in standalone mode and 87.4 with an Inkling 2 backend, against 86.6 for Gemini 4 Live, according to the company's own table.",
+        "On the company's comparison table, Inkling Interaction scores 80.9 on QIVD against 68.4 for Gemini 4 Live, 52.3 on ProactiveQA against 49.8, and 48.9 on InteractionBench against 31.3.",
+        "Artificial Analysis measurements on Big Bench Audio put the model's time to first audio at about half a second; TechCrunch reports 0.55 seconds against 0.41 seconds for Gemini 4 Live.",
+        "The playground samples video at 1 frame per second, so it can miss fast movements; the model and API support higher frame rates.",
+        "Artifacts created in the playground last only for the session and cannot be exported or downloaded, and web pages it builds are delivered as a single HTML page.",
+        "The Interaction API is in preview for a small group of design partners with a waitlist, and Thinking Machines plans to open it to everyone in the coming months; MCP access will be available through the API, not the playground.",
+        "Thinking Machines lists four limitations: the model often waits until the user has finished speaking before calling tools, it can lose track of dependencies across chains of dozens of dependent calls when standing alone, the playground's 1 frame per second video rate can miss fast motion, and it may hallucinate roughly legible text rather than say it cannot read it.",
+        "Playground sessions are recorded and stored for trust and safety purposes and are not used to train the company's models.",
+        "Interaction models are designed to take in audio, video and text continuously and think, respond and act in real time, with interactivity built into the model rather than added by external scaffolding."
+      ],
+      "sources": [
+        {
+          "title": "Introducing Inkling Interaction",
+          "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+          "publisher": "Thinking Machines Lab",
+          "published": "2026-12-17"
+        },
+        {
+          "title": "Interaction Models: A Scalable Approach to Human-AI Collaboration",
+          "url": "https://thinkingmachines.ai/blog/interaction-models/",
+          "publisher": "Thinking Machines Lab",
+          "published": "2026-05-11"
+        },
+        {
+          "title": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
+          "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it",
+          "publisher": "TechCrunch",
+          "published": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "slug": "perplexity-for-engineering-coding-agent",
+      "channel": "technology",
+      "lead": false,
+      "research": false,
+      "angle": "Perplexity launched Perplexity for Engineering, a coding agent in the Mac app and CLI that lets engineers switch frontier models mid-task, run work on remote GPUs and keep agents going after the laptop closes. Its top benchmark score comes from pairing two vendors' models rather than one.",
+      "facts": [
+        "Perplexity launched Perplexity for Engineering on 17 December 2026, a coding agent that works across local development environments, remote machines and the cloud.",
+        "It is available in the Perplexity Mac app and the Perplexity CLI on macOS and Linux for all Pro and Max plans.",
+        "Every task runs on the same harness, Code Mode, and an engineer can switch to a model from a different provider between two messages while the task keeps its history.",
+        "Two models can work as a pair, with one writing code and the other reviewing it.",
+        "Connected Devices link a laptop, a workstation and remote Linux or GPU servers to the Mac app and CLI, and existing SSH configs can be imported.",
+        "Perplexity Teammates are persistent agents that take on long-running work, keep going after the laptop closes and do not take consequential actions without approval.",
+        "On the Artificial Analysis Coding Agent Index v2.1 dated 17 December 2026, the Perplexity CLI ranks at the top with 60.2.",
+        "Perplexity's top score comes from a multi-model configuration in which Gemini 4 Carbon writes the code and Claude Opus 5.5 reviews it; in their providers' own tools, Gemini 4 Carbon scores 55 and Claude Opus 5.5 scores 58.",
+        "The index averages three benchmarks covering 322 tasks: FrontierCode-AA 2.0 at 46.3, Terminal-Bench 4.1 at 67.7 and SWE-Atlas-QnA-AA at 66.7 for the Perplexity configuration.",
+        "Perplexity ran Terminal-Bench 4.1, a benchmark of 66 command-line tasks, and says Computer's pass rates landed within 2 percentage points of the native harness on every model tested.",
+        "Perplexity says Computer runs at cost parity with Antigravity, 21% lower API cost than Codex and 28% lower API cost than Claude Code.",
+        "In Perplexity's own table for Claude Opus 5.5 at high effort, Computer passed 56% of Terminal-Bench 4.1 tasks at an average cost of $3.04, against 55% at $4.31 for Claude Code.",
+        "Perplexity says the vast majority of pull requests across its repositories are authored, reviewed and merged end to end with Perplexity Computer.",
+        "On CobbleDB, the storage system Perplexity uses to retrieve web pages at search time, two engineers worked with hundreds of coding agents to build the core infrastructure in two months, after which median time to read a batch of pages fell from 31.4 ms to 5.6 ms.",
+        "Engineers using Claude Code or Codex can migrate their chats, skills and remote MCP servers into Computer, according to Perplexity's migration documentation."
+      ],
+      "sources": [
+        {
+          "title": "Introducing Perplexity for Engineering",
+          "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+          "publisher": "Perplexity",
+          "published": "2026-12-17"
+        },
+        {
+          "title": "The emerging computer architecture of intelligence",
+          "url": "https://www.perplexity.ai/hub/blog/intelligence-architecture",
+          "publisher": "Perplexity",
+          "published": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "slug": "openai-public-benefit-impact-report",
+      "channel": "ai",
+      "lead": false,
+      "research": false,
+      "angle": "OpenAI published its first Public Benefit Impact Report as a public benefit corporation: 1.2 billion weekly users, more than nine in ten of them on free access, and an admission that it paused frontier training twice this year and held back GPT-6.1 Astra.",
+      "facts": [
+        "OpenAI published its first Public Benefit Impact Report, dated December 2026, and said it plans to release the report annually, including where it needs to do more.",
+        "The report states that more than 1.2 billion people use OpenAI's products each week, as of October 2026, across 180 countries and territories and in nearly 150 languages.",
+        "More than nine in 10 weekly active users access OpenAI's products for free, as of September 2026.",
+        "More than half of active adult users on individual ChatGPT plans primarily use a language other than English.",
+        "More than 300 million users ask about health each week, according to the report.",
+        "The report is organised around four objectives: advance the AI frontier for humanity, broadly distribute AI's benefits, protect people and preserve human control, and grow responsibly.",
+        "Following the 2025 recapitalization, OpenAI Group PBC operates as a public benefit corporation controlled by the OpenAI Foundation, a nonprofit public charity.",
+        "The report says OpenAI paused frontier model training twice in 2026, held back the release of GPT-6.1 Astra, and raised the safety and alignment standards its most capable models must meet during training and before internal use and public release.",
+        "By December 2026 the OpenAI Foundation had signed more than $1 billion in grant agreements, reaching its one-year investment target more than three months ahead of schedule.",
+        "The 34-page report does not disclose revenue, profit or a paying-subscriber count, according to an analysis by alfw.ai.",
+        "The Washington Post's account of the report says at least 20,000 researchers in 33 countries and more than 600,000 educators and school staff have received free access to OpenAI's tools.",
+        "OpenAI says it paused work and held back releases this year when it needed more time for safety and security, and that it strengthened its safeguards."
+      ],
+      "sources": [
+        {
+          "title": "OpenAI Public Benefit Impact Report 2026",
+          "url": "https://openai.com/index/pbc-impact-report-2026/",
+          "publisher": "OpenAI",
+          "published": "2026-12-17"
+        },
+        {
+          "title": "2026 PBC Impact Report (PDF)",
+          "url": "https://cdn.openai.com/pdf/c233b87f-8936-438a-b7c9-62cabb0e02f5/openai-public-benefit-corporation-impact-report.pdf",
+          "publisher": "OpenAI",
+          "published": "2026-12-17"
+        },
+        {
+          "title": "OpenAI Counts 1.2 Billion Weekly Users. Its Report Doesn't Say How Many Pay.",
+          "url": "https://alfw.ai/article/openai-impact-report-12b-users-no-revenue",
+          "publisher": "alfw.ai",
+          "published": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "slug": "duplex-qwen3-4b-full-duplex-paper",
+      "channel": "ml",
+      "lead": false,
+      "research": true,
+      "paper": {
+        "title": "Duplex-Qwen3-4B: A Full-Duplex Language Model That Listens While It Speaks",
+        "venue": "arXiv",
+        "id": "2612.28729",
+        "url": "https://arxiv.org/abs/2612.28729"
+      },
+      "angle": "A new arXiv preprint adapts Qwen3-4B to speak and listen on the same 80 ms clock, showing it can start on cue or hold back on command. It is trained on synthetic turn-taking conversations and stops short of a working speech-to-speech system.",
+      "facts": [
+        "Duplex-Qwen3-4B is a full-duplex language model presented in arXiv preprint 2612.28729, submitted on 17 December 2026 by author Aradhye Agarwal.",
+        "The model is built from Qwen3-4B-Instruct-2507 and runs on an 80 ms clock.",
+        "In every frame it reads one token from the other side, whose words arrive as they are heard, and writes one of its own, either a word piece or silence.",
+        "A factored output head separates when to speak from what to say.",
+        "The model is trained on 4,237 synthetic conversations totalling 65.8 hours, written from a registry of 397 turn-taking cases, spoken with text-to-speech and force-aligned so that every word has a time, plus 1,000 synthetic collisions.",
+        "No action in the training data depends on words the speaker could not yet have heard.",
+        "Every conversation is trained from both sides, so one checkpoint can play the assistant or the user, and two copies can talk to each other in self-play.",
+        "Told to speak first, the model starts within 1 second in 99-100% of held-out openings; told to wait, it never does.",
+        "In self-play the model settles simultaneous starts with spoken backoffs and follows spoken timing rules.",
+        "Because its input and output are token streams on a speech-rate clock, the model is designed as the backbone of an open-source full-duplex speech-to-speech model.",
+        "The author releases the weights and both datasets; the model is published at huggingface.co/aradhye/duplex-qwen3-4b.",
+        "The preprint runs to 24 pages with 9 figures and 16 tables."
+      ],
+      "sources": [
+        {
+          "title": "Duplex-Qwen3-4B: A Full-Duplex Language Model That Listens While It Speaks",
+          "url": "https://arxiv.org/abs/2612.28729",
+          "publisher": "arXiv",
+          "published": "2026-12-17"
+        },
+        {
+          "title": "duplex-qwen3-4b model card",
+          "url": "https://huggingface.co/aradhye/duplex-qwen3-4b",
+          "publisher": "Hugging Face",
+          "published": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "slug": "llm-political-information-tailoring",
+      "channel": "ai",
+      "lead": false,
+      "research": true,
+      "paper": {
+        "title": "Large language models tailor political information to users' stated and inferred beliefs",
+        "venue": "arXiv",
+        "id": "2612.29217",
+        "url": "https://arxiv.org/abs/2612.29217"
+      },
+      "angle": "A preprint finds that six language models present different facts, not just different tone, depending on a user's stated or inferred politics. Across roughly 54.9 million checks, the political lean of answers shifted 37 percentage points between ideological conditions.",
+      "facts": [
+        "The preprint is arXiv 2612.29217, submitted on 17 December 2026 by Mostafa Miandari Hossein, Victoria Oldemburgo de Mello, Jay J. Van Bavel, Michael Inzlicht and Cendri A. Hutcherson, affiliated with the University of Toronto Scarborough and New York University.",
+        "The authors evaluate large language models as potential echo chambers: informational environments that provide facts and opinions congenial to users' opinions.",
+        "Treating each response as one random draw from the many claims a model can include, they measure how often each claim appears across groups of responses, about 54.9 million checks in total, and test whether this depends on the user's political ideology across six LLMs.",
+        "They find that models more often sample politically congenial claims, such that adding a liberal or conservative opinion to an otherwise neutral question substantially shifts the information models return toward the user's stated view.",
+        "The informational differences between responses caused an overall gap in political lean of 37 percentage points, almost ten times natural response variation.",
+        "The effects did not require a stated political opinion: when models received user memories derived from real partisans, with no mention of political affiliation, the same pattern emerged at a smaller magnitude.",
+        "Even memories with no explicitly political content were enough to produce informational gaps between liberal-coded and conservative-coded users, and users with a personal stake in an issue received even more divergent information.",
+        "Differences between ideological conditions were larger than differences between models, and all models leaned liberal overall.",
+        "The manuscript is 23 pages with 5 figures and a 98-page supplementary information appendix, and is posted under Computer Science and Society (cs.CY).",
+        "The abstract does not name the six models tested, and the preprint is not peer reviewed."
+      ],
+      "sources": [
+        {
+          "title": "Large language models tailor political information to users' stated and inferred beliefs",
+          "url": "https://arxiv.org/abs/2612.29217",
+          "publisher": "arXiv",
+          "published": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "slug": "evokernel-gpu-kernel-agents-explainer",
+      "channel": "open-source",
+      "lead": false,
+      "research": false,
+      "angle": "An explainer on EvoKernel, an Apache-licensed framework from Infinigence AI that hands coding agents a real GPU sandbox and lets them optimise kernels for a set time budget: what it is, how to install it, a worked run configuration, and its hardware requirements.",
+      "facts": [
+        "EvoKernel is an open-source framework for optimizing GPU kernels with coding agents, published by Infinigence AI at github.com/infinigence/EvoInf-EvoKernel.",
+        "The repository is public under the Apache License 2.0 and was created on 16 December 2026; a GitHub reading on 18 December 2026 shows 9 stars, 0 forks, 0 releases and 0 tags.",
+        "EvoKernel is one of three projects launched on 17 December 2026 with the EvoInf open-source community, alongside EvoInfer for end-to-end inference pipeline optimization and EvoEngine for custom inference engines.",
+        "Infinigence says the community launched with Day0 adaptation for four Chinese chip platforms: Huawei Ascend, MetaX, Hygon and Moore Threads.",
+        "EvoKernel coordinates coding agents in an isolated workspace for each run, tests and profiles kernels on real GPUs, and tracks the best submitted commit for each task.",
+        "The hiker command-line tool chooses a benchmark task or supplies a custom operator, configures one or more coding agents and sets a time budget for each task.",
+        "A Python flow decides who works next, what context they receive and when to stop.",
+        "EvoKernel uses the NVIDIA SOL-ExecBench benchmark, evaluator and recorded baselines, and thanks the SOL-ExecBench project for them.",
+        "The framework targets Linux hosts with an NVIDIA GPU, Python 3.9 or later, Docker with Buildx, the NVIDIA Container Toolkit, Git and the uv package manager, plus an API key for a model provider.",
+        "The setup guide asks for about 40 GB for images plus space for datasets and run artifacts.",
+        "The documented installation commands are: git clone --recurse-submodules https://github.com/infinigence/EvoInf-EvoKernel.git then cd EvoInf-EvoKernel then uv sync --no-dev then source .venv/bin/activate then uv pip install datasets huggingface-hub then (cd bench_repo && bash scripts/download_data.sh) then ls bench_repo/data/benchmark bench_repo/data/flashinfer-trace then bash infra/build.sh.",
+        "The GPU daemon is started with: mkdir -p runs then hiker-gpud --allow \"$PWD/runs\" --gpus 0",
+        "A single-agent run is created with the command: hiker new ralph_loop_variants/basic",
+        "The example run configuration uses the flow ralph_loop_variants/basic, an agent named writer with driver claude, model deepseek-flash, api_key_env DEEPSEEK_API_KEY and base_url https://api.deepseek.com/anthropic, and sets budget 2h, gpus [0], max_submissions 12, min_interval_seconds 180, abab true and memory_sharing off.",
+        "The run and inspection commands are: hiker run \"$RUN\" then hiker report \"$RUN\" then cat \"$RUN/summary.tsv\".",
+        "The workspace has no GPU or Docker socket; the host assigns GPUs and each GPU job runs in a short-lived container with the Docker backend.",
+        "By default hiker submit returns a ticket once the snapshot passes the pre-check and the host queues the submission; the agent can keep optimizing while the host evaluates, then check the result with hiker status <ticket>.",
+        "A fresh Claude Code, Codex or Antigravity (agy) session has no built-in knowledge of round deadlines, handoffs or which GPU results count, so the repository includes a hiker-framework skill that explains these rules to the agent inside the sandbox.",
+        "EvoKernel mounts the skill for all three coding agent CLIs and points to it in the task brief; whether the agent reads it depends on the session.",
+        "The agent learns the task interface, local hardware, metric and quota from a generated task/SPEC.md, and exact command arguments from hiker <command> --help.",
+        "By default each Claude Code task keeps its own auto-memory; a flow can pass notes between rounds of the same task through the state/ directory.",
+        "Setting memory_sharing: on at the top level of run.yaml makes all Claude Code sessions in opt-in runs share a writable shared-memory/ directory; for independent comparisons the guide says to leave sharing off.",
+        "The gate compares official host scores and checks the flow's exit reason to decide whether a task is complete; selftests let the agent iterate but the gate does not use them.",
+        "The repository documents run configuration in docs/run_config.md, pitfalls in docs/pitfalls.md, accelerator backends in docs/accelerators.md and the design in DESIGN.md.",
+        "Codex and recent versions of Claude Code can read the repository's AGENTS.md directly, and CONTRIBUTING.md lists version requirements for coding agents.",
+        "The repository has a hermetic pytest suite and sets a coverage threshold of 85% in its contributing guide.",
+        "The README's comparison workflow is to give one model two hours to optimize a kernel, then try a two-model relay with the same task, budget and GPU pool."
+      ],
+      "sources": [
+        {
+          "title": "infinigence/EvoInf-EvoKernel",
+          "url": "https://github.com/infinigence/EvoInf-EvoKernel",
+          "publisher": "GitHub",
+          "published": "2026-12-16"
+        },
+        {
+          "title": "infinigence/EvoInf-EvoInfer",
+          "url": "https://github.com/infinigence/EvoInf-EvoInfer",
+          "publisher": "GitHub",
+          "published": "2026-12-16"
+        },
+        {
+          "title": "Infinigence AI Launches EvoInf Open-Source Community With Four Chinese Chip Platforms",
+          "url": "https://pandaily.com/infinigence-ai-evoinf-open-source-community-ascend-metax-hygon-moore-threads",
+          "publisher": "Pandaily",
+          "published": "2026-12-18"
+        },
+        {
+          "title": "NVIDIA/SOL-ExecBench",
+          "url": "https://github.com/NVIDIA/SOL-ExecBench",
+          "publisher": "GitHub",
+          "published": "2026-12-16"
+        }
+      ]
+    }
+  ]
+}
