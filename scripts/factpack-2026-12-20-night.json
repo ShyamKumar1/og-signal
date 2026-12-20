@@ -1,0 +1,337 @@
+{
+  "edition": "night",
+  "date": "2026-12-20",
+  "timezone": "Asia/Kolkata",
+  "note": "Filing for 20 December 2026 at 20:00 IST. publishedAt for every story is 2026-12-20T20:00:00+05:30. The last filing was 19 December at 22:00 IST. Today is a Sunday and the 20 December newswires are carrying the 17-18 December releases that the site has not yet covered, so this batch files those: Anthropic Claude Conjectures (announced 17 December), Meta Muse Glimmer 1.5 (18 December), Prime Intellect INTELLECT-4 (18 December), the SieveTok GPU tokenisation preprint (arXiv, 17 December), and Sharon AI's Brookfield GPU-backed debt facility (18 December). anthropic-claude-conjectures-biology-grants is the lead. sievetok-gpu-tokenization-paper is research: true and carries a paper block. dwarfstar-ds4-local-inference-explainer is the open-source explainer (channel open-source, lead false, research false) with 38 facts and the install and first-run commands verbatim. No story carries an edition field.",
+  "derived": [
+    "Anthropic Conjectures: total value of one accepted project = 120,000 cash + 100,000 credits = 220,000 dollars",
+    "Anthropic Conjectures: number of cash awards that would exhaust a 100,000,000 dollar cap at 120,000 each = 100,000,000 / 120,000 = 833.3",
+    "Sharon AI interest-rate step-up: 12.67% - 9.95% = 2.72 percentage points",
+    "Sharon AI annual interest on a full 400,000,000 dollar draw at 12.67% fixed = 400,000,000 x 0.1267 = 50,680,000 dollars",
+    "Sharon AI debt per GPU: 400,000,000 / 8,000 = 50,000 dollars per GPU",
+    "Prime Intellect mean score margin over Inkling 2 Small: 54.3 - 54.0 = 0.3 percentage points",
+    "Prime Intellect active-parameter share: 13B / 284B = 4.6% of parameters active per token"
+  ],
+  "stories": [
+    {
+      "slug": "anthropic-claude-conjectures-biology-grants",
+      "channel": "ai",
+      "lead": true,
+      "research": false,
+      "angle": "Anthropic published an open catalog of several hundred biology leads found by teams of Claude agents over two months and opened up to 100 million dollars in grants for outside labs to test them. Only four have preliminary lab evidence, the awards are capped at one per conjecture, and applicants must already hold a Claude Team or Enterprise plan.",
+      "facts": [
+        "Anthropic published an open catalog called Claude Conjectures at conjectures.claude.com on 17 December 2026, sharing several hundred candidate biology discoveries and offering up to 100,000,000 dollars in grants.",
+        "Over the past two months, Anthropic's molecular biology team worked with teams of Claude agents to make tens of thousands of candidate discoveries from publicly available genomics data.",
+        "Anthropic ran teams of thousands of Claude agents across publicly available data on genomes and protein structures, usually giving the agents only high-level guidance.",
+        "Anthropic says the agents organized themselves, with some coordinating the work and others brought in briefly for specialist jobs, and that many searches are still running.",
+        "One method Anthropic used is what it calls genome gazing: providing Claude with up to 64,000 letters of raw DNA from public databases and asking it to identify noteworthy patterns without using specialist software.",
+        "Anthropic released a public connector for Claude for mgdb, its database of protein and DNA data that lets agents look up billions of proteins and the DNA around them.",
+        "Anthropic also released VIA-align, an open-source tool that Claude helped develop to compare protein shapes, which Anthropic says matches the accuracy of slow tools at nearly the speed of fast ones.",
+        "Agent leads were critiqued by other agents, which evaluated novelty and evidence, tried to reproduce the analysis and graded importance before posting to a forum monitored by Anthropic's science team.",
+        "Anthropic's human scientists then refined promising leads into conjectures, and the catalog spans bacteria, archaea, viruses, fungi, plants and animals.",
+        "Anthropic uses the term conjectures for statements supported by strong evidence but not confirmed by experiment, describing them as more developed than hypotheses.",
+        "Each conjecture puts forward a specific claim, describes the evidence for it, explains why it could be important and suggests ideas for further research.",
+        "Anthropic said it has begun testing some conjectures in its own lab and has preliminary evidence supporting four of them.",
+        "The four preliminary findings involve a new family of RNA-guided enzymes that cut DNA, which Anthropic has named FRIDGE, the likely role of a bacterial enzyme that has puzzled scientists for 50 years, a DNA-cutting enzyme in corals, and what might be the first described self-splicing proteins in animals.",
+        "Anthropic posted a preprint on bioRxiv the same day reporting the evidence from its own tests of those four conjectures.",
+        "Each accepted project will receive an initial award of 120,000 dollars in cash, which includes up to 20,000 dollars for indirect costs.",
+        "On top of the cash award, each project will receive an additional 100,000 dollars in Claude credits through Anthropic's AI for Science program.",
+        "Anthropic updated the post on 18 December 2026 to clarify that the 120,000 dollar cash award is in addition to the 100,000 dollars in Claude credits.",
+        "Applicants must be affiliated with an academic or nonprofit institution and must have that institution's approval to apply.",
+        "Applicants must also have access to Claude through a Claude Enterprise or Team plan, including the Claude Team plan for scientists.",
+        "One grant will be awarded per conjecture, and Anthropic says it may limit the number of applications per researcher or organization.",
+        "Applications opened on 17 December 2026 with no fixed deadline, and Anthropic said it will start reviewing applications in the first week of January.",
+        "Anthropic asks grantees to share their results publicly, including null results, within six months, and those who do so can apply for additional funding.",
+        "Labs design and run their own experiments and all results belong to them; Anthropic says it has no say over what they publish.",
+        "Anthropic says its scientists noted they would normally be lucky to come up with a handful of comparably strong ideas in a year.",
+        "Anthropic also said it is reopening its guest investigators program, where outside researchers spend eight to 12 weeks working directly with Anthropic's scientists and Claude.",
+        "Anthropic pointed researchers who want Claude's help on conjectures to its Life Sciences Verification Program, which gives verified organizations access to Claude Mythos, Opus and Sonnet models with safeguards adapted for biological research.",
+        "Anthropic says some conjectures will undoubtedly prove false and others may already be known to scientists; the catalog includes about 60 conjectures listed under Nature's gene editors.",
+        "One conjecture suggests viruses that use genetic codes read eight or even 16 letters at a time rather than the standard three, and another suggests a new family of olfactory receptors that might explain sharks' sense of smell.",
+        "SiliconANGLE reported that 270 conjectures were listed in the catalog at launch and that for-profit companies are not eligible for grants.",
+        "Fortune reported that Anthropic said it would have no say over how grantees conduct experiments, what they publish, or claim no credit or intellectual property rights over results."
+      ],
+      "sources": [
+        {
+          "title": "Introducing Claude Conjectures",
+          "url": "https://www.anthropic.com/conjectures",
+          "publisher": "Anthropic",
+          "published": "2026-12-17"
+        },
+        {
+          "title": "Open catalog of biology conjectures",
+          "url": "https://conjectures.claude.com/",
+          "publisher": "Anthropic",
+          "published": "2026-12-17"
+        },
+        {
+          "title": "Anthropic's AI agents make tens of thousands of possible biology discoveries. The company is offering scientists $100 million to test them",
+          "url": "https://fortune.com/2026/12/17/anthropic-claude-ai-agents-biology-discoveries-conjectures-100-million-grants",
+          "publisher": "Fortune",
+          "published": "2026-12-17"
+        },
+        {
+          "title": "Anthropic launches Claude Conjectures biology catalog with up to $100M in grants",
+          "url": "https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants",
+          "publisher": "SiliconANGLE",
+          "published": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "slug": "meta-muse-glimmer-1-5-local-model",
+      "channel": "llm",
+      "lead": false,
+      "research": false,
+      "angle": "Meta released Muse Glimmer 1.5, a 30-billion-parameter open-weight model under Apache 2.0 that Meta says runs a million-token context on a single consumer GPU with a 4-bit KV cache. Meta's own scorecard leads on agentic coding but still trails a rival on factual knowledge, and the headline context number depends on 4-bit quantisation.",
+      "facts": [
+        "Meta released Muse Glimmer 1.5 on 18 December 2026, a 30-billion-parameter open-weight model, with all artifacts released under the Apache 2.0 licence.",
+        "Meta's model card gives total parameters of about 29.6 billion including its vision encoder, and the Hugging Face repository lists the model size as 29.78 billion parameters in BF16 tensors.",
+        "Muse Glimmer 1.5 is a dense causal transformer with 52 layers and a hidden dimension of 6656, built on the Muse Glimmer 1.0 architecture, paired with a perception encoder of about 1.8 billion parameters (ViT-G/14, 50 layers).",
+        "Its attention pattern repeats three local layers to one global layer, with a sliding window of 2048 and 32 query heads against 2 key-value heads.",
+        "It supports 1M+ tokens of context, accepts text, image and video input and outputs text; audio input and output are not supported.",
+        "The model card gives a knowledge cutoff of 28 February 2026 and a vocabulary of 202,048 tokens, with a maximum of 4,096 visual tokens per image.",
+        "Meta releases full-precision BF16 weights, two quantised checkpoints (INT4 and NVFP4) and DFlash-2 speculative-decoding drafters with every checkpoint.",
+        "Meta says with 4-bit KV-cache quantisation, 32 GB of RAM is enough for a million tokens of context.",
+        "In Meta's quantisation table, memory for weights plus a 1M-token KV cache is about 22.1 GiB for INT4 and about 21.8 GiB for NVFP4.",
+        "Meta reports average accuracy degradation of 1.3% for NVFP4 and 2.0% for INT4 against the full-precision model.",
+        "Meta says NVFP4 targets NVIDIA Blackwell-generation GPUs and 4-bit deployment support starts at a 24 GB RTX 4090, RX 7900 XTX or Arc Pro B60 and a 32 GB Mac M4/M5, RTX 5090, Radeon AI PRO R9700 or Arc Pro B70.",
+        "Meta released muse-inference, an open-source local inference engine built on PyTorch, ExecuTorch and Helion, which starts a local HTTP server with tool-calling and multi-session support.",
+        "Meta's documented commands to try muse-inference are: uv pip install muse-inference, then muse-inference pull glimmer_1_5, then muse-inference serve.",
+        "Meta reports decode throughput of 271.8 tokens per second for INT4 and 258.6 tokens per second for NVFP4 on an RTX 5090 at 128 input tokens, and 55.6 tokens per second on an Apple M5 Max.",
+        "Meta reports Muse Glimmer 1.5 (xhigh) scoring 34 on the Artificial Analysis Intelligence Index v5.0.2, against 6 for Muse Glimmer 1.0 (high), 20 for Inkling 2 Mini (xhigh), 20 for Qwen 3.8-27B (xhigh) and 25 for Qwen4-35B-A3B (xhigh).",
+        "Meta reports DeepSWE v1.1 scores of 74.1 for Muse Glimmer 1.5, against 4.4 for Muse Glimmer 1.0, 48.2 for Inkling 2 Mini, 49.1 for Qwen 3.8-27B and 63.0 for Qwen4-35B-A3B, all in Meta's own evaluation table.",
+        "Meta reports OSWorld v2.1 of 32.1, Terminal-Bench 4.1 of 34.9, AutomationBench of 65.0, Agent's Last Exam pass rate of 39.7 and AA-Briefcase v1.1 Elo of 1547 for Muse Glimmer 1.5 at xhigh.",
+        "On AA-Omniscience v1.1, Meta's table scores Muse Glimmer 1.5 at -5.9 and gives the best result in that row to Qwen4-35B-A3B at 2.0; on ScreenSpot Pro with Python, Inkling 2 Mini is best at 87.7 against 83.9.",
+        "On Siren AgentDojo, Meta reports attack pass@5 of 1.3 for Muse Glimmer 1.5 against 32.2 for Muse Glimmer 1.0, and benign pass@5 of 95.9.",
+        "Meta recommends sampling with temperature 1.0, top_p 0.95 and top_k 64, and offers reasoning effort settings from low to xhigh.",
+        "Meta's model card says the model may still make errors in multi-step reasoning, particularly in novel scenarios, may produce inaccurate or biased responses, and has not been evaluated on all languages in its pre-training data.",
+        "Meta says quantised inference may show minor quality differences in edge cases compared with full precision, and recommends human-in-the-loop confirmation for irreversible actions in agentic deployments.",
+        "The model card says the model was post-trained to meet Meta's safety bar and evaluated under the Meta Superintelligence Scaling Framework, with results in the model card.",
+        "Hugging Face's page for the BF16 repository showed 817 likes, 4,645 downloads last month and an update date of 18 December 2026 when read on 20 December 2026.",
+        "Meta's blog describes Muse Glimmer 1.5 as cutting reasoning traces and tool calls to reduce output tokens, and says the DFlash-2 drafters ship with all the checkpoints."
+      ],
+      "sources": [
+        {
+          "title": "Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "publisher": "Meta Superintelligence Labs",
+          "published": "2026-12-18"
+        },
+        {
+          "title": "Muse-Glimmer-1.5-30B model card",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "publisher": "Hugging Face",
+          "published": "2026-12-18"
+        },
+        {
+          "title": "Muse Glimmer 1.5 evaluation methodology",
+          "url": "https://research.meta.ai/static/muse-glimmer-1-5-evaluation-methodology",
+          "publisher": "Meta Superintelligence Labs",
+          "published": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "slug": "prime-intellect-intellect-4",
+      "channel": "llm",
+      "lead": false,
+      "research": false,
+      "angle": "Prime Intellect released INTELLECT-4, a 284-billion-parameter open-weight model post-trained from DeepSeek's base as a recursive language model for long agent runs, under the MIT licence with its training stack. It leads the vendor's table on agentic and knowledge-work tasks but loses to a smaller rival on DeepSWE, and every score was run in Prime Intellect's own harness or taken at the higher of two numbers.",
+      "facts": [
+        "Prime Intellect released INTELLECT-4 on 18 December 2026, a mixture-of-experts model with 284 billion total parameters, 13 billion active parameters and a 1-million-token context window.",
+        "Prime Intellect post-trained INTELLECT-4 from DeepSeek-V4-Flash-Base, doing data generation, supervised fine-tuning, asynchronous reinforcement learning and evaluation itself on its Model Factory platform.",
+        "The model was trained as a recursive language model; inside Prime Agent, Prime Intellect's harness, it writes Python in a persistent kernel, calls tools from code, hands subtasks to sub-agents and compacts its own context.",
+        "The weights are published on Hugging Face under the MIT licence in MXFP8 precision, with a BF16 copy also released; the model is text-only and lists English as its language.",
+        "Prime Intellect released the training stack alongside the weights: prime-rl for asynchronous RL and SFT, verifiers, Prime Agent, nano-rlm and renderers, plus a technical report.",
+        "The reinforcement-learning run took 1,130 steps over 9.5 days on 456 B200 GPUs, with more than 5 million rollouts and over 20,000 in flight.",
+        "Prime Intellect says each rollout runs in its own Prime Sandboxes microVM and that a single agentic rollout can run for up to 48 hours, with more than 60,000 microVMs running at peak.",
+        "One RL run trained three reasoning effort settings, low, high and max, with max as the default.",
+        "Prime Intellect says its Data Factory produced 5.2 million supervised fine-tuning sequences and about 21,400 RL tasks across software engineering, terminal work, enterprise knowledge work and science.",
+        "On DeepSWE, Prime Intellect reports max-effort pass@1 rose from 38.0% to 56.6% during RL, and that low effort ended above the starting max score while using 33% fewer tokens.",
+        "In Prime Intellect's benchmark table, INTELLECT-4 scores 58.0 on DeepSWE 1.1, against 63.7 for GLM-5.3 Flash, 54.4 for DeepSeek-V4-Flash-0731 and a best-in-table 72.1 for Inkling 2 Small.",
+        "INTELLECT-4 scores 81.0 on Terminal-Bench 2.1, where GLM-5.3 Flash is best at 84.3, and 2.35 on SWE-sweep, best in the table.",
+        "INTELLECT-4 leads the table on AutomationBench v1.0.6 at 74.5, on APEX-Agents 1.1 pass@1 at 64.3, and on text-only HLE-Diamond at 68.3 against 63.9 for DeepSeek-V4-Flash-0731.",
+        "Prime Intellect reports a mean benchmark score of 54.3% overall, 43.2% on coding and 62.0% on knowledge work, against 54.0% overall for Inkling 2 Small and 49.3% for GLM-5.3 Flash.",
+        "Prime Intellect evaluated INTELLECT-4 in its native RLM harness while running rival models in production harnesses: Claude Code for GLM-5.3 Flash, DeepSeek Harness for DeepSeek-V4-Flash-0731, and Pi for Inkling 2 and Beam 1.0.",
+        "Prime Intellect says that for each benchmark it reports the higher of the score published by the model or benchmark authors and the score from its own evaluation.",
+        "Two of Prime Intellect's benchmark columns are its own audited variants of external benchmarks, PI-AutomationBench and PI-OfficeQA v2, with corrected task specifications.",
+        "The model card recommends temperature 1.0 and top-p 0.95, sets reasoning effort through low, high or max, and notes INTELLECT-4 has no Jinja chat template and uses a custom renderer instead.",
+        "Prime Intellect's documented serving recipe uses vLLM with tensor-parallel-size 4, an fp8 KV cache and the intellect4 tokenizer, reasoning-parser and tool-call parser; support is on vLLM main and expected in vLLM 0.37.0.",
+        "The model can be used through Prime Agent, Prime Inference (an OpenAI-compatible API) and OpenRouter; Prime Intellect also documents serving the weights with vLLM.",
+        "The Hugging Face repository showed 593 downloads last month, 74 likes and an update date of 19 December 2026 when read on 20 December 2026."
+      ],
+      "sources": [
+        {
+          "title": "INTELLECT-4",
+          "url": "https://www.primeintellect.ai/blog/intellect-4",
+          "publisher": "Prime Intellect",
+          "published": "2026-12-18"
+        },
+        {
+          "title": "PrimeIntellect/INTELLECT-4 model card",
+          "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "publisher": "Hugging Face",
+          "published": "2026-12-18"
+        },
+        {
+          "title": "INTELLECT-4 technical report",
+          "url": "https://primeintellect.ai/papers/intellect-4.pdf",
+          "publisher": "Prime Intellect",
+          "published": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "slug": "sievetok-gpu-tokenization-paper",
+      "channel": "ml",
+      "lead": false,
+      "research": true,
+      "paper": {
+        "title": "SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads",
+        "venue": "arXiv",
+        "id": "arXiv:2612.28884",
+        "url": "https://arxiv.org/abs/2612.28884"
+      },
+      "angle": "A preprint describes a GPU tokeniser that reproduces reference token IDs bit-for-bit across six BPE families while running far faster than the prior exact GPU kernel and a large CPU node. It is an infrastructure result about tokenisation throughput and ID exactness, not about model quality, and generation quality or downstream accuracy is not tested.",
+      "facts": [
+        "SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads is an arXiv preprint, 2612.28884v1, submitted on 17 December 2026 by Zhenyu Zhang and Zhichao Cao.",
+        "The paper is 23 pages with 10 figures and 11 tables, listed primarily under Distributed, Parallel, and Cluster Computing with cross-lists in Computation and Language, Machine Learning and Performance.",
+        "The authors write that tokenization maps UTF-8 text to the token IDs consumed by LLM systems, from corpus pipelines to prefix-aware routers, token-indexed KV caches and long-context prefill.",
+        "Because routers and KV caches hash these IDs, the authors say a tokenizer must be bit-for-bit exact, sustain corpus-scale throughput and encode megabyte prompts quickly.",
+        "The paper says existing fast CPU engines saturate host memory channels, keep unbounded per-worker caches and take milliseconds on megabyte prompts, while prior GPU tokenizers either alter regex splitting or run slower than CPUs.",
+        "SieveTok is described in the abstract as a stateless, bit-for-bit exact GPU tokenizer serving bulk batches and low-latency requests side by side.",
+        "The design builds on two observations: over 90% of regex-split pieces are already single vocabulary tokens found in one lookup, and skipping merges lets a GPU tokenize text three times faster than PCIe can feed it.",
+        "The authors say that second observation leaves two-thirds of the GPU's streaming multiprocessors free for online requests.",
+        "SieveTok splits text with bit-parallel regex masks, resolves hits in one offline-verified L2 lookup, deduplicates misses per batch for length-grouped warp merges, and assigns feed-idle streaming multiprocessors to request lanes isolated across SMs, work queues and copy engines.",
+        "The paper says SieveTok matches plain-text reference IDs bit-for-bit across six BPE families.",
+        "Its kernels are reported to exceed 100 GB/s on modern GPUs, which the authors describe as 13.5 to 19.5 times faster than the prior exact GPU kernel across seven GPU models.",
+        "The authors report sub-millisecond median latency up to 1 MiB prompts.",
+        "An eight-GPU server is reported to deliver 195 to 326 GB/s host-to-host, which the paper equates to 42 to 71 billion tokens per second and 8.1 to 13.5 times a 128-core CPU node.",
+        "Isolated request lanes on one GPU are reported to serve about 40,000 4 KiB requests per second at sub-millisecond p99 latency beside a full-rate batch stream.",
+        "The abstract reports throughput, latency, bit-for-bit ID matching and comparative speed results; it does not report model training runs, model accuracy or downstream task quality for systems built on these token IDs and does not claim evaluation of tokens from prompts with non-plain-text features is complete."
+      ],
+      "sources": [
+        {
+          "title": "SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads",
+          "url": "https://arxiv.org/abs/2612.28884",
+          "publisher": "arXiv",
+          "published": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "slug": "sharon-ai-brookfield-gpu-debt-facility",
+      "channel": "technology",
+      "lead": false,
+      "research": false,
+      "angle": "Sharon AI signed a 400 million dollar GPU-backed loan from Brookfield to finance its Sydney cluster, at a 12.67% fixed rate that is 2.72 points above the GPU loan it closed in October. The filing shows what lenders are charging neoclouds against hardware and customer contracts, with a 50% loan-to-value cap and a 36-month maturity.",
+      "facts": [
+        "SharonAI Holdings Inc. (NASDAQ: SHAZ) announced on 18 December 2026 a 400,000,000 dollar committed senior secured, GPU-backed special-purpose-vehicle debt facility provided by Brookfield as sole lender.",
+        "The facility agreement is dated 17 December 2026 and was signed by SAI AU No. 2 Pty Ltd, an indirect wholly owned Australian subsidiary of SharonAI Holdings, with funds owned or controlled by Brookfield Infrastructure Group.",
+        "The Form 8-K filed on 18 December 2026 splits the facility into Facility A of up to 150,000,000 dollars and Facility B of up to 250,000,000 dollars.",
+        "Facility A is available for drawing for 45 days from the agreement date and Facility B for 12 months, each subject to conditions precedent, and unused commitments are cancelled at the end of the availability period.",
+        "Each facility matures 36 months after financial close, defined in the filing as the date the initial conditions precedent are satisfied or waived and the first Facility A drawdown occurs.",
+        "Both facilities bear interest at a fixed rate of 12.67% per annum, payable monthly in arrears, with default interest of an additional 2.00% per annum on overdue amounts.",
+        "The borrower must pay a commitment fee of 2.46% per annum on undrawn available commitments, accruing from 15 business days after the agreement date.",
+        "Proceeds will finance GPUs and ancillary capital expenditure, fund controlled accounts required by the finance documents, reimburse other subsidiaries of the company and pay transaction costs.",
+        "The company issued a guarantee deed poll covering both facilities, which terminates automatically on the later of 24 months after financial close and the date lenders receive an aggregate 1.0x multiple on invested capital.",
+        "The borrower must keep a net loan-to-value ratio not exceeding 50%, tested quarterly, with asset value set by an agreed GPU depreciation schedule.",
+        "Security covers substantially all assets of the borrower and its immediate holding company, share security over 100% of the borrower's equity, project bank accounts and material project contracts.",
+        "A separate financier direct deed dated 17 December 2026 with the data centre provider gives step-in and cure arrangements, letting the secured enforcing party step in to perform all borrower obligations.",
+        "A change of control causes immediate cancellation of the facilities and makes outstanding loans and accrued interest immediately due and payable.",
+        "Sharon AI said it has deployed the GPU infrastructure for its previously announced 8,000-GPU NVIDIA B300 cluster in a data centre in Sydney, Australia.",
+        "Sharon AI said this is the second in an expected series of GPU financings supporting the scheduled deployment of over 68,000 NVIDIA GPUs through 2026 and 2027.",
+        "Sharon AI describes itself as a global neocloud with Australian and New Zealand operations delivering AI infrastructure; the filing lists James Manning as chief executive officer.",
+        "Sharon AI said the facility is backed by the GPUs and contracted customer cash flows.",
+        "The Next Web reported that Sharon AI's first GPU-backed loan, in October 2026, was for up to 356,000,000 dollars at a fixed 9.95% rate."
+      ],
+      "sources": [
+        {
+          "title": "Sharon AI Secures US$400 Million GPU-Backed Debt Facility with Brookfield",
+          "url": "https://www.prnewswire.com/news-releases/sharon-ai-secures-us400-million-gpu-backed-debt-facility-with-brookfield-302971644.html",
+          "publisher": "PR Newswire",
+          "published": "2026-12-18"
+        },
+        {
+          "title": "SharonAI Holdings Inc. Form 8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/2068385/000149315226057289/form8-k.htm",
+          "publisher": "US Securities and Exchange Commission",
+          "published": "2026-12-18"
+        },
+        {
+          "title": "Sharon AI borrows $400M from Brookfield against its GPUs at 12.67%",
+          "url": "https://thenextweb.com/news/sharon-ai-400m-brookfield-gpu-backed-loan-12-67",
+          "publisher": "The Next Web",
+          "published": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "slug": "dwarfstar-ds4-local-inference-explainer",
+      "channel": "open-source",
+      "lead": false,
+      "research": false,
+      "angle": "An explainer on DwarfStar (antirez/ds4), a MIT-licensed native inference engine that runs DeepSeek, GLM, Mistral and Qwen open-weight models on Macs, DGX Sparks and Strix Halo machines: what it is, how to build it and download a model, the first-run commands and one worked example with measured speeds, and the narrow model support and beta status that limit it.",
+      "facts": [
+        "DwarfStar is a native inference engine published at github.com/antirez/ds4 for running a small set of large language models on consumer hardware.",
+        "The repository is public under the MIT License, was created on 6 May 2026 and, when read on 20 December 2026, showed 24,747 stars, 2,441 forks, 175 watchers, 0 releases and 0 tags on the main branch.",
+        "The README is written in the first person by its author, who signs the introduction 'I (Salvatore)', and the repository sits under the GitHub account antirez.",
+        "The project supports DeepSeek V4 Flash (including an experimental vision model), DeepSeek V4.1 Flash on Metal with text inference on CUDA, Mistral 5 Nano and Flash, GLM 5.2 and 5.3, GLM 5.3 Flash, DeepSeek V4 PRO, Qwen3.8 Flash Next and Qwen4-35B-A3B.",
+        "The README states the code is deliberately narrow and not a general GGUF runner: users must use the GGUF files the project produces.",
+        "Primary target is Metal on Macs with 64 GB for Qwen Flash next and 96 GB or more for DeepSeek and GLM, with SSD streaming on smaller machines.",
+        "On NVIDIA hardware the README names the DGX Spark as the main goal and says the engine supports multi-GPU systems including Ada Lovelace cards; it reports an eight-L40S setup reaching about 126 tokens per second aggregate generation with 16 sessions.",
+        "ROCm is supported on Strix Halo systems such as the Framework Desktop.",
+        "The README says model support is intentionally opportunistic and that a model may be removed when a better replacement arrives.",
+        "The README discloses that the software is developed with strong assistance from AI coding agents while humans lead the ideas, testing and debugging.",
+        "The README says the project exists thanks to llama.cpp and GGML, that ds4.c does not link against GGML, and that the GGML authors copyright notice is kept in the licence file.",
+        "The README describes the code as beta quality and very fast changing, with instabilities and regressions possible.",
+        "The first documented step is: git clone https://github.com/antirez/ds4.git followed by cd ds4.",
+        "Build commands are documented per platform: make for Metal on Apple Silicon, make cuda-spark for DGX Spark, make strix-halo for Strix Halo and make cuda-generic for one or more CUDA cards.",
+        "The Metal guide says to install Apple's command-line developer tools with xcode-select --install, then from the repository root run make, ./download_model.sh ds4f-q2 and ./ds4.",
+        "The same Metal build supports M3 and M5 Macs, with hardware-specific fast paths selected automatically without environment variables.",
+        "The first-run model command ./download_model.sh ds4f-q2 downloads DeepSeek V4 Flash Q2, about 81 GiB, described as the starting point for 96 and 128 GB systems; downloads go into gguf/ and repeating the command resumes an interrupted download.",
+        "The Metal guide lists memory starting points: 64 GB runs Flash Q2 with --ssd-streaming, 96 GB runs Flash Q2, 128 GB runs Flash Q2 or GLM 5.3 Flash Q2, 256 GB runs Flash Q4 or GLM 5.3 Flash Q4, and 512 GB runs larger models including PRO Q2.",
+        "Everyday commands documented in the README are ./ds4, ./ds4 -p \"Explain Redis streams in one paragraph.\", ./ds4-agent and ./ds4-server --ctx 32768.",
+        "The default model is ds4flash.gguf, a link updated by main-model downloads, and the -m FILE flag selects a model explicitly.",
+        "The server listens at http://127.0.0.1:8000 by default.",
+        "The ds4-agent binary runs inference directly without a separate HTTP server, keeps token history and live model state together, shows prefill progress and uses the model's native tool format; /hints on turns on brief explanations of programming choices.",
+        "Chat logs are kept under ~/.ds4/chatlogs/, one file per chat, recording each line with a turn number and speaker while omitting private reasoning and tool output, and are readable only by the user by default.",
+        "Sessions are stored in ~/.ds4/kvcache and managed with /save, /list, /switch <sha>, /del <sha> and /strip <sha>; the documentation says sessions containing images cannot yet be saved.",
+        "The Qwen3.8 Flash Next section of the model guide says ./download_model.sh qwen38-q2 downloads one 137.10 GiB file holding 41.73 GiB of main weights and 95.37 GiB of original BF16 n-grams kept on disk, and starts at 8K context with ./ds4 --ctx 8192 --prefill-chunk 1024.",
+        "The worked example in the README for Qwen4-35B-A3B Q4 uses ./download_model.sh qwen4-35b-q4k followed by ./ds4 -m gguf/Qwen4-35B-A3B-Q4_K-Routed-BF16.gguf.",
+        "In the Q4 version of Qwen4-35B-A3B only the routed experts are quantised; its n-gram table takes 38 GiB of the 62 GiB GGUF file and can be left on the SSD.",
+        "For that worked example, the README reports prompt reading of 1,832 tokens per second on an M5 Max (40 GPU cores, Metal), 2,300 on a DGX Spark (CUDA) and 1,445 on a Gorgon Halo (Radeon 8065S, ROCm).",
+        "Generation on that example is 69.2 tokens per second on the M5 Max, 35.7 on the DGX Spark and 25.5 on the Gorgon Halo, rising with --mtp to 79.3, 40.5 and 30.1 respectively.",
+        "The README says the gain from --mtp depends on the text: on 1,024 tokens of C the Mac went from 71 to 105 tokens per second, the Spark from 36 to 50 and the Gorgon from 26 to 38.",
+        "Vision works by passing an encoder with --vision FILE and using /read image.png in the CLI; the documentation warns the encoder must match the model and that V4 Flash vision encoders do not work with V4.1.",
+        "The model guide states that DwarfStar is not a general GGUF runner and that other GGUF files may have unsupported tensor layouts, metadata or quantisation mixes.",
+        "The model guide says DeepSeek V4.1 Flash text and vision run on Metal, CUDA supports text with Q2 SSD streaming on one Spark, ROCm supports single-host text with SSD streaming, pipeline execution is not implemented for V4.1 and vision requires Metal.",
+        "The model guide says GLM 5.3 Flash Q2 is about 90 GiB before runtime allocations and close to a 128 GB machine's memory budget, and that GLM currently requires --power 100 while DeepSeek V4 Flash and PRO accept --power 70.",
+        "The repository's QA notes say scalar, batched and tensor-parallel execution are not numerically identical, and that Q4 batched prefill shows a small probability-score loss on the short official continuation test with unchanged top-token agreement.",
+        "The Metal guide advises not bypassing the memory guard to make an oversized resident model start, and the model guide says some downloads need the Hugging Face CLI and that authentication is optional for public weights.",
+        "The README asks users with access to coding agents to consider using them as an interface to discover the project and create personalised hardware setups."
+      ],
+      "sources": [
+        {
+          "title": "antirez/ds4: DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
+          "url": "https://github.com/antirez/ds4",
+          "publisher": "GitHub",
+          "published": "2026-12-20"
+        },
+        {
+          "title": "Metal on Apple Silicon (ds4 documentation)",
+          "url": "https://github.com/antirez/ds4/blob/main/docs/METAL.md",
+          "publisher": "GitHub",
+          "published": "2026-12-20"
+        },
+        {
+          "title": "Models and Vision (ds4 documentation)",
+          "url": "https://github.com/antirez/ds4/blob/main/docs/MODELS.md",
+          "publisher": "GitHub",
+          "published": "2026-12-20"
+        }
+      ]
+    }
+  ]
+}
